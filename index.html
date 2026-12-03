@@ -204,6 +204,19 @@
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease); }
   ::view-transition-group(case-title) { animation-duration: 560ms; animation-timing-function: var(--ease); }
 
+  /* Laptop and up: the column sits in the middle of the screen, a touch larger. */
+  @media (min-width: 900px) {
+    body { font-size: 18px; padding-block: 0; }
+    main { margin-inline: auto; max-width: 36rem; }
+    #home { min-height: 100vh; justify-content: center; padding-block: 72px; gap: 2.75rem; }
+    #case { padding-block: 112px 96px; max-width: 40rem; }
+    .name { font-size: 19px; }
+    .spec { font-size: 15px; }
+    .lede { font-size: 36px; }
+    .label { font-size: 14px; }
+    .contact { font-size: 16px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
