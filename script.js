@@ -214,6 +214,35 @@
     s.addEventListener("animationend", () => s.remove());
   });
 
+  // Every case as plain text, visually hidden, so in-browser AI assistants that only read the open page still see it all.
+  (function agentCopy() {
+    const plain = (t) => t.replace(/\[\[|\]\]/g, "");
+    const featText = (f) => ({
+      stat: () => f.prefix + f.to + f.suffix + " " + f.label,
+      timeline: () => f.steps.join(" → ") + (f.note ? ". " + f.note : ""),
+      quote: () => "“" + f.text + "”",
+      layers: () => f.items.map((it) => it[0] + ": " + it[1]).join(". "),
+      choice: () => "Rather than: " + f.no + ". Chose: " + f.yes + ".",
+      ticks: () => f.items.join(", ") + (f.label ? ". " + f.label : ""),
+    }[f.type] || (() => ""))();
+    const box = el("section");
+    box.setAttribute("aria-label", "Plain-text version of the case studies");
+    box.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+    Object.keys(cases).forEach((id) => {
+      const c = cases[id];
+      box.appendChild(el("h2", null, "Case study: " + c.title));
+      box.appendChild(el("p", null, c.summary + " Role: " + c.role + ". When: " + c.when + ". Tools: " + c.tools + "."));
+      c.beats.forEach((b, i) => {
+        box.appendChild(el("h3", null, (i + 1) + ". " + b[0] + ": " + b[1]));
+        b[2].forEach((t) => box.appendChild(el("p", null, plain(t))));
+        if (b[3]) [].concat(b[3]).forEach((f) => { const t = featText(f); if (t) box.appendChild(el("p", null, t)); });
+        const l = c.lessons && c.lessons[i];
+        if (l) box.appendChild(el("p", null, "What I learnt: " + l[0] + " " + l[1]));
+      });
+    });
+    document.body.appendChild(box);
+  })();
+
   window.addEventListener("popstate", () => render(hashId()));
   window.addEventListener("hashchange", () => render(hashId()));
   render(hashId());
