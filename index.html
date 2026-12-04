@@ -151,12 +151,15 @@
   .s.lit { opacity: 1; }
   .reveal { opacity: 0; transform: translateY(10px); transition: opacity 700ms ease, transform 800ms var(--ease); }
   .reveal.lit { opacity: 1; transform: none; }
+  .kicker.reveal, h2.reveal { opacity: 0.14; transform: none; }
+  .kicker.reveal.lit, h2.reveal.lit { opacity: 1; }
   .beat mark { color: inherit; font-weight: 500; padding-inline: 1px; background: linear-gradient(color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 26%, transparent)) no-repeat 0 88% / 0% 0.42em; transition: background-size 900ms var(--ease) 350ms; }
   .s.lit mark { background-size: 100% 0.42em; }
 
   /* One visual moment per beat. Its animation waits until the beat is on screen. */
-  .beat:not(.in) .feature, .beat:not(.in) .feature *, .beat:not(.in) .feature *::before, .beat:not(.in) .feature *::after { animation-play-state: paused !important; }
-  .feature { margin-top: 0.8rem; }
+  .feature:not(.lit), .feature:not(.lit) *, .feature:not(.lit) *::before, .feature:not(.lit) *::after { animation-play-state: paused !important; }
+  .feature { margin-top: 0.8rem; opacity: 0; transform: translateY(10px); transition: opacity 700ms ease, transform 800ms var(--ease); }
+  .feature.lit { opacity: 1; transform: none; }
   .stat { display: flex; flex-direction: column; gap: 0.2rem; }
   .stat .num { font-size: clamp(72px, 19vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; color: var(--accent); font-variant-numeric: tabular-nums; }
   .stat .cap { font-size: 14px; color: var(--muted); }
@@ -598,8 +601,27 @@
   }
 
   function light(target) {
-    target.classList.add(target.classList.contains("beat") ? "in" : "lit");
-    if (target.classList.contains("beat")) countUp(target);
+    target.classList.add("lit");
+    if (target.classList.contains("feature")) countUp(target);
+  }
+
+  // Within a beat, things light strictly in reading order: label, title, sentences, visual, lesson.
+  // Scrolling marks an item (and everything above it) ready; a short stagger then lights them in turn.
+  function pump(sec) {
+    if (sec._busy) return;
+    const next = sec._items.find((el) => !el.classList.contains("lit"));
+    if (!next || !next._ready) return;
+    light(next);
+    sec._busy = true;
+    const wait = next.classList.contains("s") ? 160 : next.classList.contains("feature") ? 450 : 120;
+    setTimeout(() => { sec._busy = false; pump(sec); }, wait);
+  }
+  function ready(el) {
+    const sec = el._beat;
+    if (!sec) { light(el); return; }
+    const i = sec._items.indexOf(el);
+    for (let k = 0; k <= i; k++) sec._items[k]._ready = true;
+    pump(sec);
   }
 
   function buildStory(c) {
@@ -624,10 +646,14 @@
       beatsEl.appendChild(sec);
     });
     if (io) io.disconnect();
-    const targets = casePage.querySelectorAll(".s, .reveal, .beat");
+    const targets = [];
+    beatsEl.querySelectorAll(".beat").forEach((sec) => {
+      sec._items = [...sec.querySelectorAll(".kicker, h2, .s, .feature, .lesson")];
+      sec._items.forEach((el) => { el._beat = sec; targets.push(el); });
+    });
     if (reduce.matches || !("IntersectionObserver" in window)) { targets.forEach(light); return; }
     io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { light(e.target); io.unobserve(e.target); } });
+      entries.forEach((e) => { if (e.isIntersecting) { ready(e.target); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -45% 0px" });
     targets.forEach((t) => io.observe(t));
   }
@@ -637,7 +663,7 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (max > 0 ? Math.min(1, scrollY / max) * 100 : 100) + "%";
     // Near the bottom, lines can't climb to mid-screen, so light whatever is left.
-    if (max - scrollY < 60) casePage.querySelectorAll(".s:not(.lit), .reveal:not(.lit), .beat:not(.in)").forEach(light);
+    if (max - scrollY < 60) casePage.querySelectorAll(".beat").forEach((sec) => { if (sec._items && sec._items.length) ready(sec._items[sec._items.length - 1]); });
   }
   addEventListener("scroll", updateBar, { passive: true });
   addEventListener("resize", updateBar);
