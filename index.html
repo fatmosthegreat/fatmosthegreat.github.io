@@ -654,7 +654,7 @@
     if (reduce.matches || !("IntersectionObserver" in window)) { targets.forEach(light); return; }
     io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { ready(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -45% 0px" });
+    }, { rootMargin: "0px 0px -20% 0px" });
     targets.forEach((t) => io.observe(t));
   }
 
@@ -663,7 +663,7 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (max > 0 ? Math.min(1, scrollY / max) * 100 : 100) + "%";
     // Near the bottom, lines can't climb to mid-screen, so light whatever is left.
-    if (max - scrollY < 60) casePage.querySelectorAll(".beat").forEach((sec) => { if (sec._items && sec._items.length) ready(sec._items[sec._items.length - 1]); });
+    if (max - scrollY < 40) casePage.querySelectorAll(".beat").forEach((sec) => { if (sec._items && sec._items.length) ready(sec._items[sec._items.length - 1]); });
   }
   addEventListener("scroll", updateBar, { passive: true });
   addEventListener("resize", updateBar);
