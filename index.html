@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111213">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amos Ng</title>
 <meta name="description" content="Amos Ng. Cloud, distributed systems and data pipelines.">
@@ -31,6 +33,8 @@
     :root:not([data-theme="light"]) { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
   }
   :root[data-theme="dark"] { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
+  /* Dark only. */
+  :root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
 
   /* Each piece of work keeps its own colour: soil green, honey yellow, Oracle red, wine, and Layover-Pi amber. */
   .c-farm { --accent: var(--green); }
@@ -154,8 +158,8 @@
   .reveal.lit { opacity: 1; transform: none; }
   .kicker.reveal, h2.reveal { opacity: 0.14; transform: none; }
   .kicker.reveal.lit, h2.reveal.lit { opacity: 1; }
-  .beat mark { color: inherit; font-weight: 500; padding-inline: 1px; background: linear-gradient(color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 26%, transparent)) no-repeat 0 88% / 0% 0.42em; transition: background-size 900ms var(--ease) 350ms; }
-  .s.lit mark { background-size: 100% 0.42em; }
+  .beat mark { color: inherit; font-weight: 500; padding: 0.04em 0.18em; margin: 0 -0.06em; border-radius: 0.2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 22%, transparent)) no-repeat 0 50% / 0% 100%; transition: background-size 900ms var(--ease) 350ms; }
+  .s.lit mark { background-size: 100% 100%; }
 
   /* One visual moment per beat. Its animation waits until the beat is on screen. */
   .feature:not(.lit), .feature:not(.lit) *, .feature:not(.lit) *::before, .feature:not(.lit) *::after { animation-play-state: paused !important; }
