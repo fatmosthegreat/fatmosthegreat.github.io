@@ -219,8 +219,7 @@
             "Working demo",
             "Pitch deck",
             "Presented it myself"
-          ],
-          "label": "To my bosses and the school liaison officer"
+          ]
         }
       ]
     ],

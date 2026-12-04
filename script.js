@@ -56,7 +56,8 @@
       box.className = "feature";
       const ul = el("ul", "ticks");
       f.items.forEach((t, k) => { const li = el("li", null, t); li.style.setProperty("--k", k); ul.appendChild(li); });
-      box.append(ul, el("p", "ticks-cap", f.label));
+      box.append(ul);
+      if (f.label) box.appendChild(el("p", "ticks-cap", f.label));
     }
     return box;
   }
@@ -166,8 +167,10 @@
       const nextLink = document.getElementById("case-next");
       nextLink.href = "#" + next;
       nextLink.dataset.case = next;
-      nextLink.className = "ln back case-link " + cases[next].tone;
-      nextLink.innerHTML = "Next: " + cases[next].title + '<span class="g" aria-hidden="true">→</span>';
+      nextLink.className = "next case-link " + cases[next].tone;
+      nextLink.innerHTML = '<span class="label">Next</span><span class="ln"></span>';
+      nextLink.lastChild.append(cases[next].title, el("span", "g", "→"));
+      nextLink.lastChild.lastChild.setAttribute("aria-hidden", "true");
       document.title = c.title + " · Amos Ng";
       restart(casePage);
       requestAnimationFrame(updateBar);
