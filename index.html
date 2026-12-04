@@ -23,20 +23,21 @@
     --wine: #8C1D3B;
     --teal: #0D6F7A;
     --red: #C74634;
+    --amber: #9A6A00;
     --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; color-scheme: dark; }
+    :root:not([data-theme="light"]) { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
   }
-  :root[data-theme="dark"] { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; color-scheme: dark; }
+  :root[data-theme="dark"] { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
 
-  /* Each piece of work keeps its own colour: soil green, honey yellow, Oracle red, wine, and departure-board teal. */
+  /* Each piece of work keeps its own colour: soil green, honey yellow, Oracle red, wine, and Layover-Pi amber. */
   .c-farm { --accent: var(--green); }
   .c-infra { --accent: var(--red); }
   .c-honey { --accent: var(--yellow); }
   .c-wine { --accent: var(--wine); }
-  .c-layover { --accent: var(--teal); }
+  .c-layover { --accent: var(--amber); }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -220,6 +221,13 @@
     .contact { font-size: 16px; }
   }
 
+  /* First visit: the name and line arrive in the middle of the screen, then slide up and the rest follows. */
+  #home.opening .hero { animation: fadeIn 700ms ease both; transition: translate 1100ms cubic-bezier(0.45, 0, 0.15, 1); }
+  #home.opening .after { animation: soft 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  #home.hold .hero, #home.hold .after, #home.wait .after { animation-play-state: paused; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes soft { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
@@ -228,13 +236,13 @@
 </head>
 <body>
 <main id="home">
-  <div class="intro rise" style="--i:0">
+  <div class="intro rise hero" style="--i:0">
     <p class="name">Amos Ng</p>
     <p class="spec">Cloud · Distributed systems · Data pipelines</p>
   </div>
-  <p class="lede rise" style="--i:1">I leave things working a little better than I found them.</p>
+  <p class="lede rise hero" style="--i:1">I leave things working a little better than I found them.</p>
 
-  <div class="group rise" style="--i:2">
+  <div class="group rise after" style="--i:2">
     <span class="label">Work</span>
     <ul class="list work">
       <li><a class="ln case-link c-infra" data-case="legacy" href="#legacy">Modernising a legacy system<span class="g" aria-hidden="true">→</span></a></li>
@@ -242,7 +250,7 @@
     </ul>
   </div>
 
-  <div class="group rise" style="--i:3">
+  <div class="group rise after" style="--i:3">
     <span class="label">Things I made</span>
     <ul class="list">
       <li><a class="ln ext c-wine" href="https://fatmosthegreat.github.io/cellartracker/" target="_blank" rel="noopener">cellartracker<span class="g" aria-hidden="true">↗</span></a></li>
@@ -250,7 +258,7 @@
     </ul>
   </div>
 
-  <ul class="list contact rise" style="--i:4">
+  <ul class="list contact rise after" style="--i:4">
     <li><a class="ln ext" href="https://github.com/fatmosthegreat" target="_blank" rel="noopener">GitHub<span class="g" aria-hidden="true">↗</span></a></li>
     <li><a class="ln ext" href="https://www.linkedin.com/in/amos-ng-ksz" target="_blank" rel="noopener">LinkedIn<span class="g" aria-hidden="true">↗</span></a></li>
     <li><a class="ln" href="mailto:amosngksz@outlook.com" title="amosngksz@outlook.com">Email</a></li>
@@ -278,18 +286,18 @@
   "farming": {
     "tone": "c-farm",
     "title": "Teaching a farm to talk",
-    "summary": "Building an IoT telemetry and control system for Republic Polytechnic's biology research greenhouses and strawberry container in Singapore.",
+    "summary": "An IoT telemetry and control platform for Republic Polytechnic's biology research greenhouses and strawberry container in Singapore.",
     "role": "IoT & Cloud Engineer (Contract)",
     "when": "2023",
     "tools": "Azure, Docker, ThingsBoard, Node-RED, MQTT, Raspberry Pi, JavaScript",
     "beats": [
       [
         "Where it started",
-        "The reading that didn't stop",
+        "The reading that hadn't settled",
         [
-          "While waiting for my NS call-up, a lecturer recommended me for a role on a biology research project at Republic Polytechnic. I started on hardware, calibrating sensors. Not what I wanted, but I didn't complain.",
-          "One day my boss watched me calibrate a soil moisture sensor. The reading slowly rose and hit the expected value. He was satisfied.",
-          "I pushed back. It hadn't settled yet, and we might just be seeing what we expected. We waited. It climbed to [[20% above the target]], so we calibrated against the settled reading."
+          "Between school and National Service, a lecturer recommended me for a role on a biology research project at Republic Polytechnic. I started on the hardware side, calibrating sensors. It wasn't the work I was after, but I took it seriously.",
+          "During one calibration, my lead watched a soil moisture reading climb to its expected value and was ready to accept it.",
+          "I pushed back: the reading hadn't settled, and we risked confirming what we expected to see. So we waited, and it climbed to [[20% above the target]]. We calibrated against the settled value instead."
         ],
         {
           "type": "stat",
@@ -303,27 +311,27 @@
         "The first cloud deployment",
         "Betting on my own idea",
         [
-          "After that, he trusted me with more. I saw he was working on code, which was what I wanted to do, so I asked how I could help.",
-          "He wanted all the sensors on ThingsBoard, an open-source dashboard, viewable from anywhere. He couldn't get it running. We had Azure, and it [[clicked]]: deploy it there. Fresh out of my Oracle internship, this was all new to me.",
-          "Weeks of Docker issues followed, worked through with docs, Reddit and Stack Overflow, before AI. My boss was close to giving up. I insisted it was close. [[A few hours later]], live sensor data was on my phone. My first cloud deployment, and it felt like magic."
+          "That earned me more responsibility. My lead was working on the software side, which was where I wanted to be, so I offered to help.",
+          "The goal was every sensor on ThingsBoard, an open-source dashboard, accessible from anywhere, but it wasn't running. We already had Azure, so I proposed [[hosting it in the cloud]]. Coming straight from my Oracle internship, it was my first time deploying one end to end.",
+          "Weeks of Docker issues followed, worked through from documentation and community forums, well before AI assistants. My lead was ready to call it, but the errors were narrowing, so I pushed to keep going. [[A few hours later]], live sensor data was streaming to my phone: my first cloud deployment, and [[it felt like magic]]."
         ],
         {
           "type": "timeline",
           "steps": [
-            "Asked how I could help",
-            "The Azure idea clicks",
-            "Weeks of Docker issues, before AI",
-            "“It's close”",
+            "Offered to help",
+            "Proposed Azure",
+            "Weeks of Docker issues",
+            "Pushed to keep going",
             "Live data on my phone"
           ]
         }
       ],
       [
         "The hardest problem",
-        "Getting signal into a metal box",
+        "Getting signal out of a metal box",
         [
-          "This was one of the hardest problems on the project. The strawberries grew inside a shipping container, and its metal walls blocked the internet. No amount of code fixes a signal that can't get out.",
-          "So I solved it as a whole system. We planned where the repeaters sat to get a link out without drilling into the container. Pis across the greenhouses each sent their data out differently, all over MQTT to one central Pi, which passed it up to Azure. If the link dropped, it reconnected on its own and went straight back to live data. In the cloud, I [[merged every one of those streams into one]] before it reached the dashboard.",
+          "The hardest problem was connectivity. The strawberries grew inside a shipping container whose metal walls blocked the signal, and no amount of code fixes a link that can't get out.",
+          "So I approached it as a whole system. We planned repeater placement to get a link out without drilling into the container. Pis across the greenhouses each sent data in their own way, all over MQTT to a central Pi that forwarded it to Azure and reconnected on its own whenever the link dropped. In the cloud, I [[merged every stream into one]] before it reached the dashboard.",
           "The dashboard only worked because [[the whole system worked]]."
         ],
         [
@@ -355,11 +363,11 @@
         ]
       ],
       [
-        "Small improvements",
+        "Improvements",
         "A livestream without the plumbing",
         [
-          "Once things settled, I moved to maintenance and improvements. My boss wanted a livestream, planned as video straight to Azure with tunnelling, encryption and data conversion.",
-          "I suggested a YouTube stream instead, shown as an [[embedded YouTube video]] in the dashboard."
+          "Once the platform was stable, I moved into maintenance and improvements. The plan for a livestream was video straight to Azure, which meant tunnelling, encryption and format conversion to build and maintain.",
+          "I proposed a YouTube stream [[embedded in the dashboard]] instead: the same result, with none of that infrastructure."
         ],
         {
           "type": "choice",
@@ -371,8 +379,8 @@
         "Outcome & handover",
         "Strawberries in Singapore",
         [
-          "The system grew strawberries in Singapore by monitoring the aircon, humidity, temperature and soil moisture, switching the pumps and lights from the dashboard, plus a livestream.",
-          "When we hired a full-time staff member, I onboarded him on the Azure setup and how to [[troubleshoot the known issues]]."
+          "The platform grew strawberries in Singapore, monitoring aircon, humidity, temperature and soil moisture, switching pumps and lights from the dashboard, and streaming live video.",
+          "When a full-time hire joined, I onboarded him on the Azure setup and how to [[troubleshoot the known issues]]."
         ],
         {
           "type": "ticks",
@@ -414,7 +422,7 @@
   "legacy": {
     "tone": "c-infra",
     "title": "Modernising a legacy system",
-    "summary": "My part of an Oracle proof of concept for an organisation digitalising a legacy system and building an app, and my first time learning how a multinational works.",
+    "summary": "My part of an Oracle proof of concept for an organisation modernising a legacy system and launching an app, and my introduction to how a multinational operates.",
     "role": "Solutions Engineering Intern, Oracle",
     "when": "2022",
     "tools": "Oracle Cloud Infrastructure (OCI), Oracle Data Integrator (ODI)",
@@ -423,14 +431,14 @@
         "Getting in",
         "The newest person in the room",
         [
-          "I was excited to work for an MNC, but the onboarding was tough: I had to study hard and pass the [[OCI Foundations certification]] before I could start on anything real.",
-          "And from day one, the clock was running, because there was a fixed demo date at the end of the internship."
+          "Joining Oracle was my first experience of a multinational, and the bar was set early: a demanding onboarding, capped by the [[OCI Foundations certification]] before any client work.",
+          "There was also a fixed demo date at the end of the internship, and everything worked back from it."
         ],
         {
           "type": "timeline",
           "steps": [
             "Joined Oracle",
-            "Tough onboarding",
+            "Intensive onboarding",
             "OCI Foundations, passed",
             "Demo date set"
           ]
@@ -440,8 +448,8 @@
         "The team",
         "Learning how a corporation talks",
         [
-          "I got posted to solutions engineering and met my teammates. Working in a corporation was new to me, and I quickly found there's a professional way to share ideas, update people and ask for help, so I had to pick it up fast.",
-          "We broke the ice, figured out how to work with each other, and set our goal: by demo day, [[one cohesive story that sells OCI]]."
+          "I joined the solutions engineering team. Communicating inside a large organisation was a skill in itself: sharing ideas, giving updates and asking for help all follow professional norms, and I adapted to them quickly.",
+          "We built rapport early and agreed how we'd work together, because by demo day we needed [[one cohesive story that sells OCI]]."
         ],
         {
           "type": "quote",
@@ -452,9 +460,9 @@
         "My part",
         "One format for everything",
         [
-          "My part of the proof of concept was data integration with OCI. The client was modernising a legacy system and building an app, which meant data from ATMs, mobile, tellers and more, all arriving in different formats.",
-          "I had to agree on one, and since I was new and didn't know much, I [[went with convention]]: dates as DD MM YYYY, because that was the local norm, and currency to two decimal places.",
-          "It worked... but now I'd do it differently. I'd sit down with the client first and see which format actually fits their business flow and logic, because what seems right to me may not be what they need."
+          "I owned data integration with OCI. The client was modernising a legacy system and launching an app, with data arriving from ATMs, mobile, tellers and more, each in its own format.",
+          "I standardised on one. As a newcomer, I [[defaulted to convention]]: DD MM YYYY dates, the local norm, and currency to two decimal places.",
+          "It worked, but today I'd start with the client, mapping the format to their business flow and logic, because what seems right from the inside may not be what they need."
         ],
         {
           "type": "choice",
@@ -466,9 +474,9 @@
         "Halfway through",
         "A handover with the date fixed",
         [
-          "Then, halfway through, my direct supervisor got transferred. A supervisor overseas took over, and yet the demo date stayed exactly where it was.",
-          "I did the handover over Zoom calls, and it was easy to assume he already knew the background. But he hadn't been there for any of it, so I slowed down and [[explained everything from the start]]: what we were building, why, and every decision so far.",
-          "It took patience, and we kept adapting how we communicated until it worked."
+          "Halfway through, my direct supervisor was transferred and an overseas supervisor took over, while the demo date stayed exactly where it was.",
+          "I led the handover over Zoom. The easy mistake was assuming he already had the context, but he hadn't been there for any of it, so I [[rebuilt it from first principles]]: what we were building, why, and every decision so far.",
+          "It took patience and a shift in how we communicated, and the project stayed on track."
         ],
         {
           "type": "timeline",
@@ -484,8 +492,8 @@
         "Outcome",
         "Presenting the pitch",
         [
-          "By demo day, we had a [[working demo]], a pitch deck and a presentation on how Oracle's data integration and cloud tools (ODI and OCI) could help the client.",
-          "And then it was my turn: I presented it myself to my bosses and the school liaison officer, and the demo landed. But what I really walked away with was bigger: I'd learnt how an MNC works, and how to [[sell a solution, not just build one]]."
+          "By demo day we had a [[working demo]], a pitch deck and a presentation on how Oracle's data integration and cloud tools (ODI and OCI) could support the client.",
+          "I presented it to my managers and the school liaison officer, and the demo landed. The bigger takeaway was how an MNC operates, and how to [[sell a solution, not just build one]]."
         ],
         {
           "type": "ticks",
@@ -747,6 +755,32 @@
   window.addEventListener("popstate", () => render(hashId()));
   window.addEventListener("hashchange", () => render(hashId()));
   render(hashId());
+
+  // On a fresh visit to the home page, open on the name alone, centred, then glide up as the rest fades in.
+  (function heroIntro() {
+    if (!home || home.hidden || reduce.matches) return;
+    const hero = [...home.querySelectorAll(".hero")];
+    const after = [...home.querySelectorAll(".after")];
+    home.classList.add("opening", "hold", "wait");
+    const start = () => {
+      if (start.done) return; start.done = true;
+      const top = hero[0].getBoundingClientRect().top, bottom = hero[hero.length - 1].getBoundingClientRect().bottom;
+      const dy = Math.round(innerHeight / 2 - (top + bottom) / 2);
+      hero.forEach((el) => { el.style.transition = "none"; el.style.translate = "0 " + Math.max(0, dy) + "px"; });
+      after.forEach((el, k) => { el.style.animationDelay = (250 + k * 130) + "ms"; });
+      void home.offsetWidth;
+      hero.forEach((el) => { el.style.transition = ""; });
+      home.classList.remove("hold");
+      setTimeout(() => {
+        hero.forEach((el) => { el.style.translate = "0 0"; });
+        home.classList.remove("wait");
+        setTimeout(() => { after.forEach((el) => { el.style.animationDelay = ""; }); hero.forEach((el) => { el.style.translate = ""; }); }, 2200);
+      }, 850);
+    };
+    // Measure once the typeface has loaded, so the centring is exact (never wait more than a moment).
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    setTimeout(start, 350);
+  })();
 </script>
 
 </body>
