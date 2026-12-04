@@ -1,0 +1,225 @@
+  /* One column, top-left, one typeface. The page is a short letter; the care is in how things move. */
+  :root {
+    --bg: #F7F7F5;
+    --fg: #1B1C1E;
+    --muted: #6A6C70;
+    --line: #D6D6D1;
+    --rule: #E6E6E2;
+    --accent: #1F4FD1;
+    --blue: #1F4FD1;
+    --green: #2E7A3B;
+    --yellow: #876600;
+    --wine: #8C1D3B;
+    --teal: #0D6F7A;
+    --red: #C74634;
+    --amber: #9A6A00;
+    --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
+  /* Dark only. */
+  :root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --rule: #232527; --accent: #8CA8FF; --blue: #8CA8FF; --green: #82C98C; --yellow: #E6C34A; --wine: #E07C95; --teal: #5EC4CD; --red: #F2836B; --amber: #FFB000; color-scheme: dark; }
+
+  /* Each piece of work keeps its own colour: soil green, honey yellow, Oracle red, wine, and Layover-Pi amber. */
+  .c-farm { --accent: var(--green); }
+  .c-infra { --accent: var(--red); }
+  .c-honey { --accent: var(--yellow); }
+  .c-wine { --accent: var(--wine); }
+  .c-layover { --accent: var(--amber); }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { background: var(--bg); color: var(--fg); }
+  body {
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-block: clamp(48px, 12vh, 140px) 64px;
+  }
+  main { max-width: 34rem; display: flex; flex-direction: column; gap: 2.5rem; }
+  h1, h2, p, ul, dl { margin: 0; }
+
+  /* Links: a faint resting rule; on hover an accent line draws in from the left and leaves to the right. */
+  .ln {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--rule), var(--rule));
+    background-size: 0% 1px, 100% 1px;
+    background-position: 100% 100%, 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 520ms var(--ease), color 260ms ease, opacity 320ms ease;
+  }
+  .ln:hover, .ln:focus-visible { color: var(--accent); background-size: 100% 1px, 100% 1px; background-position: 0 100%, 0 100%; }
+  .ln:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  /* A small glyph that slides in: ↗ for live sites, → for case studies. */
+  .ln .g {
+    display: inline-block;
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+    font-size: 0.85em;
+    transform: translate(-4px, 0);
+    transition: width 420ms var(--ease), margin 420ms var(--ease), opacity 300ms ease, transform 420ms var(--ease);
+  }
+  .ln.ext .g { transform: translate(-4px, 4px); }
+  .ln:hover .g, .ln:focus-visible .g { width: 1em; margin-left: 0.2em; opacity: 1; transform: none; }
+
+  /* Within a list, hovering one item quietly steps the others back. */
+  @media (hover: hover) {
+    .list:hover .ln:not(:hover) { opacity: 0.42; }
+  }
+
+  /* Tap: a soft wash blooms from where the finger lands, and the word gives a little. */
+  .ln .tap {
+    position: absolute;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    width: 8px; height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    pointer-events: none;
+    animation: bloom 560ms var(--ease) forwards;
+  }
+  @keyframes bloom { from { transform: scale(0); opacity: 1; } to { transform: scale(18); opacity: 0; } }
+  .ln { -webkit-user-select: none; user-select: none; }
+  .ln:active { transform: translateY(0.5px); }
+
+  /* The name: letters breathe apart a touch on hover. */
+  .name { font-size: 17px; font-weight: 500; letter-spacing: 0; transition: letter-spacing 600ms var(--ease); cursor: default; width: fit-content; }
+  .name:hover { letter-spacing: 0.04em; }
+
+  .intro { display: flex; flex-direction: column; gap: 0.2rem; }
+  .spec { font-size: 14px; color: var(--muted); }
+  .lede { font-size: clamp(22px, 4.6vw, 28px); line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+  .group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .label { font-size: 13px; color: var(--muted); }
+  .list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .list li { min-height: 36px; display: flex; align-items: center; }
+  .work { flex-direction: column; gap: 0.1rem; }
+  .work li { flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; padding-block: 4px; }
+  .contact { font-size: 15px; }
+  .ph { color: var(--muted); }
+
+  /* Arrival: each block settles in, one after another. */
+  .rise { animation: rise 800ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
+  /* Case study */
+  .back { font-size: 15px; color: var(--muted); width: fit-content; }
+  .back .g { transform: translate(4px, 0); }
+  .case-title { font-size: clamp(26px, 5.4vw, 34px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; font-weight: 500; }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-block: 1rem; font-size: 15px; position: relative; }
+  .meta::before, .meta::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line); transform-origin: left; animation: draw 900ms var(--ease) both; animation-delay: 160ms; }
+  .meta::before { top: 0; }
+  .meta::after { bottom: 0; animation-delay: 260ms; }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .meta dt { font-size: 13px; color: var(--muted); }
+  .meta dd { margin: 0; }
+  .meta .wide { grid-column: 1 / -1; }
+  .subtitle { color: var(--muted); font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+
+  /* The story: every beat is on the page; sentences light up as they scroll into reading position. */
+  .beats { display: flex; flex-direction: column; gap: 5.5rem; margin-top: 1rem; }
+  .beat { display: flex; flex-direction: column; gap: 0.7rem; }
+  .kicker { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  .beat h2 { font-size: clamp(24px, 5.6vw, 30px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+  .body { display: flex; flex-direction: column; gap: 1.15rem; }
+  .body p { line-height: 1.72; text-wrap: pretty; }
+  .s { opacity: 0.14; transition: opacity 700ms ease; }
+  .s.lit { opacity: 1; }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 700ms ease, transform 800ms var(--ease); }
+  .reveal.lit { opacity: 1; transform: none; }
+  .kicker.reveal, h2.reveal { opacity: 0.14; transform: none; }
+  .kicker.reveal.lit, h2.reveal.lit { opacity: 1; }
+  .beat mark { color: inherit; font-weight: 500; padding: 0.04em 0.18em; margin: 0 -0.06em; border-radius: 0.2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 22%, transparent)) no-repeat 0 50% / 0% 100%; transition: background-size 900ms var(--ease) 350ms; }
+  .s.lit mark { background-size: 100% 100%; }
+
+  /* One visual moment per beat. Its animation waits until the beat is on screen. */
+  .feature:not(.lit), .feature:not(.lit) *, .feature:not(.lit) *::before, .feature:not(.lit) *::after { animation-play-state: paused !important; }
+  .feature { margin-top: 0.8rem; opacity: 0; transform: translateY(10px); transition: opacity 700ms ease, transform 800ms var(--ease); }
+  .feature.lit { opacity: 1; transform: none; }
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat .num { font-size: clamp(72px, 19vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat .cap { font-size: 14px; color: var(--muted); }
+  .tl { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; display: flex; flex-direction: column; gap: 1rem; font-size: 15px; }
+  .tl::before, .tl::after { content: ""; position: absolute; left: 5px; top: 0.7em; bottom: 0.7em; width: 1px; background: var(--line); }
+  .tl::after { background: var(--accent); transform-origin: top; transform: scaleY(0); animation: grow 1500ms var(--ease) forwards; animation-delay: 300ms; }
+  @keyframes grow { to { transform: scaleY(1); } }
+  .tl li { position: relative; animation: rise 600ms var(--ease) both; animation-delay: calc(300ms + var(--k) * var(--step, 400ms)); }
+  .tl li::before { content: ""; position: absolute; left: -26px; top: 0.45em; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--accent); }
+  .tl li:last-child::before { background: var(--accent); }
+  .tl li:last-child { color: var(--accent); font-weight: 500; }
+  .quote { font-size: clamp(28px, 7vw, 38px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 500; color: var(--accent); text-wrap: balance; animation: rise 900ms var(--ease) both; animation-delay: 200ms; }
+  .layers { gap: 1.25rem; --step: 380ms; }
+  .layers li { display: flex; flex-direction: column; gap: 0.15rem; }
+  .layers li:last-child { color: inherit; font-weight: 400; }
+  .lyr { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+  .tl-note { font-size: 14px; color: var(--muted); margin-top: 0.8rem; }
+  .choice { display: flex; flex-direction: column; gap: 0.6rem; font-size: 16px; }
+  .choice .opt { display: flex; align-items: center; gap: 0.75rem; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+  .choice .mk { width: 1.4em; text-align: center; font-weight: 500; }
+  .choice .no { color: var(--muted); animation: fadeNo 500ms ease forwards; animation-delay: 1200ms; }
+  .choice .no .t { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0% 1px; animation: strike 600ms var(--ease) forwards; animation-delay: 700ms; }
+  @keyframes strike { to { background-size: 100% 1px; } }
+  @keyframes fadeNo { to { opacity: 0.55; } }
+  .choice .yes { border-color: var(--accent); animation: pop 600ms var(--ease) both; animation-delay: 1300ms; }
+  .choice .yes .mk { color: var(--accent); }
+  @keyframes pop { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: none; } }
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.45rem 1rem; font-size: 15px; }
+  .ticks li { display: flex; align-items: center; gap: 0.5rem; animation: rise 500ms var(--ease) both; animation-delay: calc(400ms + var(--k) * 150ms); }
+  .ticks li::before { content: "✓"; color: var(--accent); font-weight: 500; }
+  .ticks-cap { font-size: 14px; color: var(--muted); margin-top: 0.7rem; }
+
+  /* The lesson that closes each beat. */
+  .lesson { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.35rem; }
+  .lesson .lbl { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .lesson p { font-size: 18px; line-height: 1.5; letter-spacing: -0.01em; text-wrap: pretty; }
+  .lesson strong { font-weight: 500; }
+  .lesson .rest { color: var(--muted); }
+
+  /* Reading progress: a thin accent bar along the top edge. */
+  .bar { position: fixed; top: 0; left: 0; right: 0; height: calc(env(safe-area-inset-top, 0px) + 3px); padding-top: env(safe-area-inset-top, 0px); pointer-events: none; z-index: 5; }
+  .bar i { display: block; height: 3px; width: 0; background: var(--accent); transition: width 150ms linear; }
+
+  /* Page change: the clicked words travel into the case title; everything else cross-fades. */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease); }
+  ::view-transition-group(case-title) { animation-duration: 560ms; animation-timing-function: var(--ease); }
+
+  /* Laptop and up: the column sits in the middle of the screen, a touch larger. */
+  @media (min-width: 900px) {
+    body { font-size: 18px; padding-block: 0; }
+    main { margin-inline: auto; max-width: 36rem; }
+    #home { min-height: 100vh; justify-content: center; padding-block: 72px; gap: 2.75rem; }
+    #case { padding-block: 112px 96px; max-width: 40rem; }
+    .name { font-size: 19px; }
+    .spec { font-size: 15px; }
+    .lede { font-size: 36px; }
+    .label { font-size: 14px; }
+    .contact { font-size: 16px; }
+  }
+
+  /* First visit: the name and line arrive in the middle of the screen, then slide up and the rest follows. */
+  #home.opening .hero { animation: fadeIn 700ms ease both; transition: translate 1100ms cubic-bezier(0.45, 0, 0.15, 1); }
+  #home.opening .after { animation: soft 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  #home.hold .hero, #home.hold .after, #home.wait .after { animation-play-state: paused; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes soft { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
