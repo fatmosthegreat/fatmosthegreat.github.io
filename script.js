@@ -163,14 +163,6 @@
       document.getElementById("case-when").textContent = c.when;
       document.getElementById("case-tools").textContent = c.tools;
       buildStory(c);
-      const next = order[(order.indexOf(id) + 1) % order.length];
-      const nextLink = document.getElementById("case-next");
-      nextLink.href = "#" + next;
-      nextLink.dataset.case = next;
-      nextLink.className = "next case-link " + cases[next].tone;
-      nextLink.innerHTML = '<span class="label">Next</span><span class="ln"></span>';
-      nextLink.lastChild.append(cases[next].title, el("span", "g", "→"));
-      nextLink.lastChild.lastChild.setAttribute("aria-hidden", "true");
       document.title = c.title + " · Amos Ng";
       restart(casePage);
       requestAnimationFrame(updateBar);

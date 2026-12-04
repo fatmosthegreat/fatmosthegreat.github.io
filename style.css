@@ -193,28 +193,21 @@
 
   /* Reading progress: a thin accent bar along the top edge. */
   .bar { position: fixed; top: 0; left: 0; right: 0; height: calc(env(safe-area-inset-top, 0px) + 3px); padding-top: env(safe-area-inset-top, 0px); pointer-events: none; z-index: 5; }
-  /* End of a case study: home on the left, the next one on the right. Each whole block is the tap target. */
+  /* End of a case study: a way back home. The whole block is the tap target. */
   .case-nav {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 2rem;
     margin-top: 1rem;
     padding-top: 1.5rem;
     padding-bottom: env(safe-area-inset-bottom, 0px);
     border-top: 1px solid var(--line);
   }
-  .case-nav a { display: block; padding-block: 8px; min-height: 44px; color: inherit; text-decoration: none; -webkit-user-select: none; user-select: none; text-wrap: balance; }
+  .case-nav a { display: block; width: fit-content; padding-block: 8px; min-height: 44px; color: inherit; text-decoration: none; -webkit-user-select: none; user-select: none; }
   .case-nav .label { display: block; margin-bottom: 0.25rem; }
-  .case-nav .next { text-align: right; }
-  .case-nav .ln { font-size: 16px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .case-nav .ln { font-size: 16px; }
   .case-nav a:hover .ln, .case-nav a:focus-visible .ln { color: var(--accent); background-size: 100% 1px, 100% 1px; background-position: 0 100%, 0 100%; }
   .case-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
-  /* Arrows always show (touch screens can't hover); on hover they nudge the way you're going. */
-  .case-nav .g { width: 1em; opacity: 1; transform: none; }
-  .case-nav .prev .g { margin-right: 0.2em; }
-  .case-nav .next .g { margin-left: 0.2em; }
-  .case-nav .prev:hover .g { transform: translateX(-3px); }
-  .case-nav .next:hover .g { transform: translateX(3px); }
+  /* The arrow always shows (touch screens can't hover); on hover it nudges the way you're going. */
+  .case-nav .g { width: 1em; margin-right: 0.2em; opacity: 1; transform: none; }
+  .case-nav a:hover .g { transform: translateX(-3px); }
   .case-nav a:active .ln { transform: translateY(0.5px); }
   .bar i { display: block; height: 3px; width: 0; background: var(--accent); transition: width 150ms linear; }
 

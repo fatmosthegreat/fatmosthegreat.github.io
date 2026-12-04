@@ -1,5 +1,4 @@
-// Case study content. To add one: add an entry to `cases`, then add its key to `order`
-// (the order they appear in, and the "next" link wraps around in this order).
+// Case study content. To add one, add an entry to `cases` and a link to it in index.html.
   const cases = {
   "farming": {
     "tone": "c-farm",
@@ -247,4 +246,3 @@
     ]
   }
 };
-  const order = ["legacy", "farming"];
