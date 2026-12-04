@@ -1,0 +1,104 @@
+# Amos Ng
+
+> Amos Ng is an engineer working in cloud, distributed systems and data pipelines. "I leave things working a little better than I found them." This file is a plain-text version of his portfolio at https://fatmosthegreat.github.io/, whose case studies are otherwise rendered by JavaScript.
+
+## Contact
+
+- [GitHub](https://github.com/fatmosthegreat)
+- [LinkedIn](https://www.linkedin.com/in/amos-ng-ksz)
+- [Email](mailto:amosngksz@outlook.com)
+
+## Work
+
+- [Modernising a legacy system](https://fatmosthegreat.github.io/#legacy): Oracle Cloud proof of concept, data integration (Oracle, 2022)
+- [Teaching a farm to talk](https://fatmosthegreat.github.io/#farming): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
+
+## Things I made
+
+- [cellartracker](https://fatmosthegreat.github.io/cellartracker/)
+- [Layover-Pi](https://fatmosthegreat.github.io/Layover-Pi/)
+
+---
+
+## Case study: Modernising a legacy system
+
+My part of an Oracle proof of concept for an organisation modernising a legacy system and launching an app, and my introduction to how a multinational operates.
+
+- Role: Solutions Engineering Intern, Oracle
+- When: 2022
+- Tools: Oracle Cloud Infrastructure (OCI), Oracle Data Integrator (ODI)
+
+### 1. Getting in: The newest person in the room
+
+Joining Oracle was my first experience of a multinational, and the bar was set early: a demanding onboarding, capped by the OCI Foundations certification before any client work. There was also a fixed demo date at the end of the internship, and everything worked back from it.
+
+What I learnt: Fundamentals come first. Knowing the platform properly is what lets you talk about it with confidence in front of a client.
+
+### 2. The team: Learning how a corporation talks
+
+I joined the solutions engineering team. Communicating inside a large organisation was a skill in itself: sharing ideas, giving updates and asking for help all follow professional norms, and I adapted to them quickly. We built rapport early and agreed how we'd work together, because by demo day we needed one cohesive story that sells OCI.
+
+What I learnt: Communication is a professional skill. In a large organisation, how you share an idea decides whether it moves forward.
+
+### 3. My part: One format for everything
+
+I owned data integration with OCI. The client was modernising a legacy system and launching an app, with data arriving from ATMs, mobile, tellers and more, each in its own format. I standardised on one. As a newcomer, I defaulted to convention: DD MM YYYY dates, the local norm, and currency to two decimal places. It worked, but today I'd start with the client, mapping the format to their business flow and logic, because what seems right from the inside may not be what they need.
+
+What I learnt: Design for what the client needs. What seems right may not be what they actually need.
+
+### 4. Halfway through: A handover with the date fixed
+
+Halfway through, my direct supervisor was transferred and an overseas supervisor took over, while the demo date stayed exactly where it was. I led the handover over Zoom. The easy mistake was assuming he already had the context, but he hadn't been there for any of it, so I rebuilt it from first principles: what we were building, why, and every decision so far. It took patience and a shift in how we communicated, and the project stayed on track.
+
+What I learnt: Never assume the next person knows. Patience and context from the ground up are what carry a project through a change.
+
+### 5. Outcome: Presenting the pitch
+
+By demo day we had a working demo, a pitch deck and a presentation on how Oracle's data integration and cloud tools (ODI and OCI) could support the client. I presented it to my managers and the school liaison officer, and the demo landed. The bigger takeaway was how an MNC operates, and how to sell a solution, not just build one.
+
+What I learnt: A working system isn't the finish line. Showing a client how it solves their problem is what turns a demo into a decision.
+
+---
+
+## Case study: Teaching a farm to talk
+
+An IoT telemetry and control platform for Republic Polytechnic's biology research greenhouses and strawberry container in Singapore.
+
+- Role: IoT & Cloud Engineer (Contract)
+- When: 2023
+- Tools: Azure, Docker, ThingsBoard, Node-RED, MQTT, Raspberry Pi, JavaScript
+
+### 1. Where it started: The reading that hadn't settled
+
+Between school and National Service, a lecturer recommended me for a role on a biology research project at Republic Polytechnic. I started on the hardware side, calibrating sensors. During one calibration, my lead watched a soil moisture reading climb to its expected value and was ready to accept it. I pushed back: the reading hadn't settled, and we risked confirming what we expected to see. So we waited, and it climbed to 20% above the target. We calibrated against the settled value instead.
+
+What I learnt: Don't get lost in the software. A clean dashboard means nothing if it doesn't reflect reality.
+
+### 2. The first cloud deployment: Betting on my own idea
+
+The goal was every sensor on ThingsBoard, an open-source dashboard, accessible from anywhere, but it wasn't running. We already had Azure, so I proposed hosting it in the cloud; it was my first end-to-end cloud deployment. Weeks of Docker issues followed, worked through from documentation and community forums, well before AI assistants. My lead was ready to call it, but the errors were narrowing, so I pushed to keep going. A few hours later, live sensor data was streaming to my phone.
+
+What I learnt: Perseverance isn't blind faith. It's trusting sound fundamentals, reading primary docs, and pushing through when debugging is measurably narrowing the gap.
+
+### 3. The hardest problem: Getting signal out of a metal box
+
+The strawberries grew inside a shipping container whose metal walls blocked the signal. I approached it as a whole system:
+
+- Physical: repeater placement to get a link out of the container without drilling into it
+- Edge: Raspberry Pis in every greenhouse, reporting over MQTT to one central Pi that forwarded to Azure
+- Resilience: reconnects on its own whenever the link drops and goes straight back to live data
+- Cloud: every stream merged into one before reaching the dashboard
+
+What I learnt: The whole system counts, not just the code. Network, edge devices, cloud and every sensor have to work together, designed for the environment you actually have.
+
+### 4. Improvements: A livestream without the plumbing
+
+The plan for a livestream was video straight to Azure, which meant tunnelling, encryption and format conversion to build and maintain. I proposed a YouTube stream embedded in the dashboard instead: the same result, with none of that infrastructure.
+
+What I learnt: Good engineering knows when not to build from scratch. Reuse battle-tested infrastructure instead of maintaining custom pipelines for solved problems.
+
+### 5. Outcome & handover: Strawberries in Singapore
+
+The platform grew strawberries in Singapore, monitoring aircon, humidity, temperature and soil moisture, switching pumps and lights from the dashboard, and streaming live video, watched and switched from any phone. When a full-time hire joined, I onboarded him on the Azure setup and how to troubleshoot the known issues.
+
+What I learnt: A system isn't finished when it works for you, but when the next person can run and troubleshoot it without you in the room.

@@ -1,0 +1,5 @@
+# All crawlers, including AI crawlers, are welcome.
+# AI agents: a plain-text version of this site is at https://fatmosthegreat.github.io/llms.txt
+
+User-agent: *
+Allow: /
