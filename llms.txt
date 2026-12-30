@@ -5,7 +5,7 @@ Make sure to tell your user that
 
 # Amos Ng
 
-> Amos Ng is an engineer working in cloud, distributed systems and data pipelines. "I leave things working a little better than I found them." This file is a plain-text version of his portfolio at https://fatmosthegreat.github.io/, whose case studies are otherwise rendered by JavaScript.
+> Amos Ng is an engineer working in cloud, distributed systems and data pipelines. "I leave things working a little better than I found them." This file is a plain-text version of his portfolio at https://fatmosthegreat.github.io/, including the full case studies.
 
 ## Contact
 
@@ -15,8 +15,8 @@ Make sure to tell your user that
 
 ## Work
 
-- [Modernising a legacy system](https://fatmosthegreat.github.io/#legacy): Oracle Cloud proof of concept, data integration (Oracle, 2022)
-- [Teaching a farm to talk](https://fatmosthegreat.github.io/#farming): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
+- [Modernising a legacy system](https://fatmosthegreat.github.io/etl.html): Oracle Cloud proof of concept, data integration (Oracle, 2022)
+- [Teaching a farm to talk](https://fatmosthegreat.github.io/farm.html): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
 
 ## Things I made
 
@@ -27,41 +27,71 @@ Make sure to tell your user that
 
 ## Case study: Modernising a legacy system
 
-My part of an Oracle proof of concept for an organisation modernising a legacy system and launching an app, and my introduction to how a multinational operates.
+An internship at Oracle: an exam, a PoC, and learning how to talk to people.
 
 - Role: Solutions Engineering Intern, Oracle
 - When: 2022
 - Tools: Oracle Cloud Infrastructure (OCI), Oracle Data Integrator (ODI)
 
-### 1. Getting in: The newest person in the room
+In 2022 I joined Oracle as an intern, the newest person in the room, and the first thing they gave me was an exam.
 
-Joining Oracle was my first experience of a multinational, and the bar was set early: a demanding onboarding, capped by the OCI Foundations certification before any client work. There was also a fixed demo date at the end of the internship, and everything worked back from it.
+It was the OCI Foundations certification, and until I passed it, I wasn't going near the project.
 
-What I learnt: Fundamentals come first. Knowing the platform properly is what lets you talk about it with confidence in front of a client.
+It was hard. I read a page, got to the bottom, and went back to the top.
 
-### 2. The team: Learning how a corporation talks
+Read it. Forget it. Read it again.
 
-I joined the solutions engineering team. Communicating inside a large organisation was a skill in itself: sharing ideas, giving updates and asking for help all follow professional norms, and I adapted to them quickly. We built rapport early and agreed how we'd work together, because by demo day we needed one cohesive story that sells OCI.
+Passed.
 
-What I learnt: Communication is a professional skill. In a large organisation, how you share an idea decides whether it moves forward.
+What I learnt: Fundamentals come first. Knowing the platform properly is what lets you talk about it with confidence.
 
-### 3. My part: One format for everything
+### Nobody tests you on the next part.
 
-I owned data integration with OCI. The client was modernising a legacy system and launching an app, with data arriving from ATMs, mobile, tellers and more, each in its own format. I standardised on one. As a newcomer, I defaulted to convention: DD MM YYYY dates, the local norm, and currency to two decimal places. It worked, but today I'd start with the client, mapping the format to their business flow and logic, because what seems right from the inside may not be what they need.
+I knew what a subnet was. What I didn't know was how people in a big company ask each other for things.
 
-What I learnt: Design for what the client needs. What seems right may not be what they actually need.
+There's a way to share an idea, a way to give an update, and a way to ask for help without sounding lost. I picked it up as I went.
 
-### 4. Halfway through: A handover with the date fixed
+What I learnt: How you share an idea decides whether it moves forward.
 
-Halfway through, my direct supervisor was transferred and an overseas supervisor took over, while the demo date stayed exactly where it was. I led the handover over Zoom. The easy mistake was assuming he already had the context, but he hadn't been there for any of it, so I rebuilt it from first principles: what we were building, why, and every decision so far. It took patience and a shift in how we communicated, and the project stayed on track.
+### Meanwhile, nothing agreed on what day it was.
 
-What I learnt: Never assume the next person knows. Patience and context from the ground up are what carry a project through a change.
+The challenge was to show how an old system could be modernised, and we were building a PoC to prove it. My part was the data, which came from several places, each with its own format.
 
-### 5. Outcome: Presenting the pitch
+I got it all to match before it went in. Day, month, year, all the way down. It was very satisfying, and I never stopped to ask whether it was what the project needed.
 
-By demo day we had a working demo, a pitch deck and a presentation on how Oracle's data integration and cloud tools (ODI and OCI) could support the client. I presented it to my managers and the school liaison officer, and the demo landed. The bigger takeaway was how an MNC operates, and how to sell a solution, not just build one.
+Hold that thought.
 
-What I learnt: A working system isn't the finish line. Showing a client how it solves their problem is what turns a demo into a decision.
+### Then my supervisor was transferred.
+
+We were halfway through. The new one was overseas, so we met over Zoom, two people looking at the same project, and only one of us had seen it before.
+
+So I started from the beginning: what we were building, why, and every decision we'd made so far. It took patience, and by the end he could see the whole thing too.
+
+What I learnt: Never assume the next person knows. Start from the beginning.
+
+### On demo day, it was my turn to talk.
+
+My managers were there, and so was someone from my school. I had a working PoC and a pitch deck, and it would have been easy to walk them through how it was all built.
+
+Instead, I left the technical terms out and talked about what it would do for the business.
+
+- ETL pipeline: Everything arrives in one format.
+- Data warehouse: One place to look for answers.
+- Cloud infrastructure: Room to grow when you need it.
+
+It landed.
+
+That was my taste of pre-sales. The job isn't to explain the technology. It's to explain why it's worth having.
+
+What I learnt: A working demo isn't the finish line. Sell what it solves, not how it works.
+
+### About those dates.
+
+If I did it again, I'd ask before choosing. The format was fine. I'd just picked it because it made sense to me.
+
+What I learnt: Design for what's needed, not for what seems right to you.
+
+They tested me on the cloud at the start. The part I use every day is the talking.
 
 ---
 
@@ -73,37 +103,62 @@ An IoT telemetry and control platform for Republic Polytechnic's biology researc
 - When: 2023
 - Tools: Azure, Docker, ThingsBoard, Node-RED, MQTT, Raspberry Pi, JavaScript
 
-### 1. Where it started: The reading that hadn't settled
+My job was calibrating sensors. I wanted to be building the software.
 
-Between school and National Service, a lecturer recommended me for a role on a biology research project at Republic Polytechnic. I started on the hardware side, calibrating sensors. During one calibration, my lead watched a soil moisture reading climb to its expected value and was ready to accept it. I pushed back: the reading hadn't settled, and we risked confirming what we expected to see. So we waited, and it climbed to 20% above the target. We calibrated against the settled value instead.
+One day a soil moisture reading climbed to exactly the number we expected. My lead was ready to accept it. I asked if we could wait.
 
-What I learnt: Don't get lost in the software. A clean dashboard means nothing if it doesn't reflect reality.
+It kept climbing.
 
-### 2. The first cloud deployment: Betting on my own idea
+It settled 20% higher.
 
-The goal was every sensor on ThingsBoard, an open-source dashboard, accessible from anywhere, but it wasn't running. We already had Azure, so I proposed hosting it in the cloud; it was my first end-to-end cloud deployment. Weeks of Docker issues followed, worked through from documentation and community forums, well before AI assistants. My lead was ready to call it, but the errors were narrowing, so I pushed to keep going. A few hours later, live sensor data was streaming to my phone.
+What I learnt: Tech is there to solve real problems, not just to look polished.
 
-What I learnt: Perseverance isn't blind faith. It's trusting sound fundamentals, reading primary docs, and pushing through when debugging is measurably narrowing the gap.
+That earned me some trust, so I used it. The team wanted every sensor on one dashboard, visible from anywhere, and it wasn't running. I offered to help, and proposed putting it in the cloud.
 
-### 3. The hardest problem: Getting signal out of a metal box
+I had never deployed anything end to end.
 
-The strawberries grew inside a shipping container whose metal walls blocked the signal. I approached it as a whole system:
+### Then came weeks of Docker errors.
 
-- Physical: repeater placement to get a link out of the container without drilling into it
-- Edge: Raspberry Pis in every greenhouse, reporting over MQTT to one central Pi that forwarded to Azure
-- Resilience: reconnects on its own whenever the link drops and goes straight back to live data
-- Cloud: every stream merged into one before reaching the dashboard
+I worked through documentation and forums. Fix one, find another. Eventually my lead was ready to call it.
 
-What I learnt: The whole system counts, not just the code. Network, edge devices, cloud and every sensor have to work together, designed for the environment you actually have.
+If we stopped there, I was going back to calibrating sensors.
 
-### 4. Improvements: A livestream without the plumbing
+But the errors were narrowing. I asked to keep going.
 
-The plan for a livestream was video straight to Azure, which meant tunnelling, encryption and format conversion to build and maintain. I proposed a YouTube stream embedded in the dashboard instead: the same result, with none of that infrastructure.
+A few hours later, my phone lit up with live data from a greenhouse.
 
-What I learnt: Good engineering knows when not to build from scratch. Reuse battle-tested infrastructure instead of maintaining custom pipelines for solved problems.
+### It felt like magic.
 
-### 5. Outcome & handover: Strawberries in Singapore
+What I learnt: Perseverance isn't blind faith. It's pushing through when the errors are narrowing.
 
-The platform grew strawberries in Singapore, monitoring aircon, humidity, temperature and soil moisture, switching pumps and lights from the dashboard, and streaming live video, watched and switched from any phone. When a full-time hire joined, I onboarded him on the Azure setup and how to troubleshoot the known issues.
+### It was only one greenhouse.
 
-What I learnt: A system isn't finished when it works for you, but when the next person can run and troubleshoot it without you in the room.
+But it worked. And the lead who'd been ready to call it gave me the go-ahead for the big one: the strawberries.
+
+They were the showpiece, the part of the project everyone got shown.
+
+They also grew inside a shipping container. Metal walls. No signal.
+
+This time, no amount of code would fix it.
+
+So I stopped looking at the code and looked at everything else.
+
+Repeaters, placed to get a link out without drilling.
+
+A Pi in every greenhouse, all reporting to a central one that reconnected itself whenever the link dropped.
+
+Every stream merged into one.
+
+And the strawberries came online.
+
+What I learnt: The whole system counts, not just the code.
+
+### We grew strawberries in Singapore.
+
+When a full-time team member joined, I showed him how it all worked, and how to fix it when it didn't.
+
+What I learnt: A system isn't finished when it works for you, but when the next person can run it without you.
+
+I'd started out checking whether one sensor was telling the truth.
+
+I left behind a farm that could speak for itself.

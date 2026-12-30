@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111213">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teaching a farm to talk · Amos Ng</title>
+<meta name="description" content="How a job calibrating sensors turned into putting a whole farm online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<script>
+  // Every visual is written in its finished state. Only when motion is welcome do we add "js",
+  // which winds them back to their "before" state, ready to play.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
+</script>
+<style>
+  :root {
+    --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --panel: #18191B;
+    --green: #82C98C; --berry: #FF6B62;
+    --out: cubic-bezier(0.23, 1, 0.32, 1); --inout: cubic-bezier(0.77, 0, 0.175, 1);
+    --pad: max(24px, env(safe-area-inset-left, 0px));
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :where(h1, h2, p, figure, ul) { margin: 0; padding: 0; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.6 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  main { overflow: hidden; overflow: clip; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 4px; }
+  svg { display: block; }
+
+  /* Rhythm: a tight reading column, a few oversized lines, and pictures that run wider than the words. */
+  .col { width: min(100% - 2 * var(--pad), 34rem); margin-inline: auto; }
+  .wide { width: min(100% - 2 * var(--pad), 56rem); margin-inline: auto; }
+  :where(.col > p + p) { margin-top: 1.15rem; }
+  p { text-wrap: pretty; }
+  h1 { font-size: clamp(46px, 13.5vw, 104px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 9.4vw, 60px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+  .loud { font-size: clamp(26px, 7vw, 38px); line-height: 1.18; letter-spacing: -0.025em; font-weight: 500; text-wrap: balance; }
+  .gap-s { margin-top: 2rem; } .gap-m { margin-top: 4rem; } .gap-l { margin-top: clamp(7rem, 20vh, 11rem); }
+
+  .home { display: inline-flex; align-items: center; min-height: 44px; margin-top: max(12px, env(safe-area-inset-top)); font-size: 15px; color: var(--muted); text-decoration: none; }
+  .hero { padding-top: clamp(4rem, 17vh, 10rem); }
+  /* A sprout beside the title: inline on phones, out in the margin on laptops so the text keeps its edge */
+  .titled { display: flex; align-items: center; gap: 0.75rem; }
+  .titled h1 { font-size: clamp(38px, 12.4vw, 104px); }
+  .sprout { flex: none; width: clamp(46px, 15vw, 104px); overflow: visible; }
+  .sprout .stem { fill: none; stroke: #5FA86B; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; }
+  .sprout .l { fill: #5FA86B; transform-origin: 32px 54px; } .sprout .r { fill: var(--green); transform-origin: 33px 36px; }
+  .js .sprout .stem { animation: stem 700ms var(--out) both; }
+  .js .sprout .lf { animation: leaf 900ms var(--out) 350ms both; } .js .sprout .r { animation-delay: 520ms; }
+  @keyframes stem { from { stroke-dashoffset: 1; } }
+  @keyframes leaf { from { opacity: 0; transform: scale(0.4) rotate(14deg); } }
+  .meta { margin-top: 1.5rem; font-size: 15px; color: var(--muted); }
+
+  /* 1. The reading */
+  .chart { width: 100%; overflow: visible; }
+  .chart path { fill: none; stroke: var(--green); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1300ms var(--out); }
+  .chart line { stroke: var(--muted); stroke-dasharray: 4 5; }
+  .chart text { fill: var(--muted); font-size: 11px; }
+  .js .chart:not(.on2) path { stroke-dashoffset: var(--rest, 0.47); }
+  .js .chart:not(.on) path { stroke-dashoffset: 1; transition: none; }
+  .huge { display: block; margin-top: 0.1em; color: var(--green); font-weight: 500; font-size: clamp(56px, 21vw, 200px); line-height: 0.92; letter-spacing: -0.06em; transition: transform 1100ms var(--out), opacity 500ms ease; }
+  .huge small { font-size: 0.36em; letter-spacing: -0.04em; margin-left: 0.3em; }
+  .js .huge:not(.on) { transform: translateY(28%); opacity: 0.2; }
+
+  /* Real photos: a touch darker so they sit in the page, settling into frame as they arrive */
+  .photo { overflow: hidden; border-radius: 14px; }
+  .photo img { display: block; width: 100%; height: auto; filter: brightness(0.9); transition: transform 1400ms var(--out); }
+  .js .photo:not(.on) img { transform: scale(1.07); }
+
+  /* 2. Errors: each one dims as it's fixed, and another turns up */
+  .bugs { display: grid; gap: 9px; }
+  .bugs i { height: 9px; border-radius: 5px; background: var(--line); width: var(--w); margin-left: var(--x); }
+  .bugs i:last-child { background: var(--fg); }
+  .js .bugs:not(.on) i { opacity: 0; }
+  .js .bugs.on i { animation: bug 620ms ease both; animation-delay: calc(var(--k) * 130ms); }
+  .js .bugs.on i:last-child { animation-name: bug-last; }
+  @keyframes bug { from { opacity: 0; transform: translateX(-10px); background: var(--fg); } 25%, 45% { opacity: 1; transform: none; background: var(--fg); } to { opacity: 1; background: var(--line); } }
+  @keyframes bug-last { from { opacity: 0; transform: translateX(-10px); } }
+  .narrow { display: grid; gap: 9px; }
+  .narrow i { height: 9px; border-radius: 5px; background: var(--fg); clip-path: inset(0 calc((100% - var(--w)) / 2) round 5px); transition: clip-path 800ms var(--inout); transition-delay: calc(var(--k) * 60ms); }
+  .js .narrow:not(.on) i { clip-path: inset(0 0 round 5px); }
+
+  /* 3. The dashboard, shared by the phone and the climax */
+  .tile { position: relative; overflow: hidden; padding: 14px 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .tile header { display: flex; align-items: center; gap: 9px; font-weight: 500; font-size: 16px; line-height: 1.3; }
+  .tile .st { position: relative; font-size: 13px; color: var(--muted); height: 1.6em; }
+  .tile .st span { position: absolute; left: 0; top: 0; white-space: nowrap; transition: opacity 400ms ease; }
+  .trace { height: 62px; width: 100%; }
+  .trace path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; transition: opacity 500ms ease; }
+  .trace .wave { stroke: var(--c, var(--green)); animation: run 3.2s linear infinite; }
+  .trace .flat { stroke: var(--line); stroke-dasharray: 4 6; }
+  @keyframes run { to { transform: translateX(-100px); } }
+  .tile.live .no, .tile.live .flat, .tile:not(.live) .yes, .tile:not(.live) .wave { opacity: 0; }
+  .tile.live .yes { color: var(--c, var(--green)); }
+  .tile.berry { --c: var(--berry); }
+  .ico { width: 22px; height: 22px; flex: none; color: var(--muted); --fill: transparent; --seed: transparent; transition: color 500ms ease; }
+  .live .ico { color: var(--c, var(--green)); }
+  .live.berry .ico { --fill: var(--berry); --seed: var(--bg); }
+
+  .split { display: grid; gap: 3rem; align-items: center; }
+  .phone { position: relative; width: min(100%, 290px); margin-inline: auto; padding: 46px 14px 54px; border: 1.5px solid var(--line); border-radius: 42px; background: #0B0C0D; }
+  .phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 16px; margin-left: -37px; border-radius: 9px; background: var(--line); }
+  .phone .glow { position: absolute; inset: -34%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 26%, transparent), transparent); transition: opacity 1400ms ease, transform 1400ms var(--out); pointer-events: none; }
+  .phone .screen { display: grid; gap: 10px; transition: opacity 500ms ease; }
+  .js .phone:not(.on) .screen { opacity: 0; }
+  .js .phone:not(.on) .glow { opacity: 0; transform: scale(0.8); }
+
+  /* 4. The metal box: every pulse dies at the wall */
+  .box { width: 100%; }
+  .box .wall { fill: none; stroke: var(--muted); stroke-width: 3; }
+  .box .rib { stroke: var(--line); stroke-width: 2; }
+  .box circle { fill: none; stroke: var(--green); stroke-width: 2; vector-effect: non-scaling-stroke; transform-origin: 320px 130px; animation: pulse 3s linear infinite; animation-delay: calc(var(--k) * -1s); }
+  @keyframes pulse { from { transform: scale(0.12); opacity: 1; } 75% { opacity: 0.7; } to { transform: scale(1); opacity: 0.1; } }
+  .box .ico, .sys .ico { --fill: var(--bg); }
+
+  /* 5. The whole system, assembled as soon as it is seen, in the order the words below name it */
+  .sys { width: 100%; max-width: 30rem; margin-inline: auto; }
+  .sys text { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+  .sys .node { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
+  .sys .wire { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 800ms var(--inout); }
+  .sys .flow { fill: none; stroke: var(--fg); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 22; animation: flow 1.1s linear infinite; transition: opacity 500ms ease 500ms; }
+  @keyframes flow { to { stroke-dashoffset: -22.1; } }
+  .sys .rep { fill: var(--green); transition: transform 400ms var(--out), opacity 300ms ease; transform-box: fill-box; transform-origin: center; }
+  .sys .rep + .rep { transition-delay: 120ms; }
+  .sys .trunk { stroke-width: 7; opacity: 0.35; transition: stroke-dashoffset 800ms var(--inout); }
+  .sys { overflow: visible; }
+  .sys .fx { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .sys .half { stroke: var(--green); stroke-dasharray: 1; }
+  .sys .ghost { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 6; }
+  .sys .try { stroke-dasharray: 1; filter: drop-shadow(0 0 5px #fff); }
+  .sys .ring { stroke-width: 1.5; stroke: var(--green); }
+  .sys .surge { stroke-width: 4; stroke-dasharray: 0.3 2; filter: drop-shadow(0 0 5px var(--green)); }
+  .js .sys:not(.s1) .rep { opacity: 0; transform: scale(0.6); }
+  .js .sys:not(.s1) .w1, .js .sys:not(.s2) .w2, .js .sys:not(.s3) .trunk { stroke-dashoffset: 1; }
+  .js .sys:not(.s1) .f1, .js .sys:not(.s2) .f2 { opacity: 0; }
+  .cut { display: block; margin: 0.5rem auto 0; min-height: 44px; padding: 8px 18px; font: inherit; font-size: 15px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; transition: transform 160ms var(--out), color 160ms ease, border-color 160ms ease, background-color 300ms ease, box-shadow 600ms ease; }
+  .cut { min-width: 9.5rem; }
+  .cut:active { transform: scale(0.97); }
+  .cut.busy { cursor: default; transform: none; }
+  /* Reconnected: a green flare that settles into a steady glow until the link can be cut again */
+  .cut.back, .cut.back:hover { color: var(--bg); background-color: var(--green); border-color: var(--green); box-shadow: 0 0 24px 2px rgb(130 201 140 / 0.45); animation: shine 1100ms var(--out); }
+  @keyframes shine { 0% { background-color: #E4FBE7; box-shadow: 0 0 0 0 rgb(130 201 140 / 0.9); } 30% { background-color: #B9EDC0; box-shadow: 0 0 46px 10px rgb(130 201 140 / 0.75); } }
+  /* Blinks white to invite a tap, and stops for good after the first one. */
+  .cut:not(.used, .busy) { color: var(--fg); border-color: var(--fg); animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%, 40%, 100% { background: transparent; color: var(--fg); box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } 60%, 80% { background: #fff; color: var(--bg); box-shadow: 0 0 22px 2px rgb(255 255 255 / 0.35); } }
+  .js .sys:not(.s2) + .cut { visibility: hidden; }
+  html:not(.js) .cut { display: none; }
+  .steps { margin-top: 2rem; }
+
+  /* 6. The climax. Red has been kept off the page until now. */
+  .online { position: relative; padding-block: clamp(5rem, 14vh, 9rem); }
+  .online::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60rem 32rem at 50% 50%, color-mix(in srgb, var(--berry) 22%, transparent), transparent 75%); transition: opacity 1600ms ease; }
+  .online .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .online .say { margin-top: 2.5rem; font-size: clamp(40px, 14.4vw, 124px); line-height: 0.96; letter-spacing: -0.05em; font-weight: 500; text-wrap: balance; }
+  .field { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); justify-items: center; row-gap: 16px; padding-inline: 12px; height: 176px; overflow: hidden; }
+  .field svg { width: 34px; height: 48px; color: var(--berry); --fill: var(--berry); --seed: var(--bg); transition: color 450ms ease, transform 700ms var(--out); transition-delay: var(--d, 0ms); }
+  .field use { transition: fill 450ms ease; }
+  .js .online:not(.on)::before { opacity: 0; }
+  .js .field:not(.on) svg { color: var(--line); --fill: transparent; --seed: transparent; transform: translateY(8px) scale(0.86); }
+
+  /* What each part taught me: headline plus this line is the whole story for anyone skimming */
+  .learnt { position: relative; padding-left: 20px; color: var(--green); font-size: clamp(22px, 5.8vw, 26px); line-height: 1.28; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
+  .learnt small { display: block; margin-bottom: 0.45rem; font-size: 14px; letter-spacing: 0; font-weight: 400; line-height: 1.4; color: var(--muted); }
+  .learnt::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--green); transform-origin: top; transition: transform 900ms var(--out); }
+  .js .learnt:not(.on)::before { transform: scaleY(0); }
+
+  /* 7. Quiet again */
+  .links { list-style: none; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .links a { display: flex; justify-content: space-between; align-items: center; min-height: 52px; text-decoration: none; }
+  .links a span { color: var(--green); transition: transform 200ms var(--out); }
+  .links .prev { justify-content: flex-start; gap: 0.6rem; }
+  .tools { font-size: 15px; color: var(--muted); }
+  footer { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+
+  /* Reached by a jump, not a scroll: be finished, don't perform. */
+  .now, .now *, .now::before { transition: none !important; }
+  .now i { animation: none !important; }
+  /* Loops rest while off screen. */
+  .away, .away * { animation-play-state: paused !important; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home:hover, .cut.used:hover { color: var(--fg); } .cut.used:hover { border-color: var(--muted); }
+    .links a:hover { color: var(--green); } .links a:hover span { transform: translateX(3px); } .links .prev:hover span { transform: translateX(-3px); }
+  }
+  @media (max-width: 370px) { .tile { padding-inline: 11px; } .tile header { gap: 5px; font-size: 13.5px; } .ico { width: 18px; height: 18px; } }
+  @media (min-width: 900px) {
+    /* Laptops: one 42rem page with generous margins. Text and pictures share its left edge. */
+    .wide, .col, .field { width: 42rem; }
+    .col { padding-right: 8rem; }
+    h1, .titled h1 { font-size: 76px; } .titled { position: relative; } .sprout { position: absolute; right: calc(100% + 18px); bottom: 14px; width: 84px; } h2 { font-size: 44px; } .loud { font-size: 30px; }
+    .huge { font-size: 132px; } .online .say { font-size: 84px; }
+    .field { margin-inline: auto; padding-inline: 0; }
+    .split { grid-template-columns: 1fr 250px; gap: 3rem; }
+    .tile header { font-size: 17px; }
+    .online .duo { gap: 20px; } .online .trace { height: 84px; }
+    .sys { max-width: 30rem; }
+    .chart path { stroke-width: 2; } .chart text { font-size: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .sys .flow { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="berry" viewBox="0 0 24 24">
+    <path d="M12 22C7 19 3.5 14.6 3.5 10.4c0-2.7 2.1-3.9 4.5-3.7 1.6.1 2.9.6 4 .6s2.4-.5 4-.6c2.4-.2 4.5 1 4.5 3.7C20.500 14.600 17 19 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" style="fill:var(--fill)"/>
+    <path d="M12 7.200C10.600 4.900 8.400 4.200 6.500 4.700M12 7.200c1.400-2.300 3.600-3 5.500-2.500M12 7.200V2.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/>
+    <path d="M8.500 11v.8M12 10.800v.8M15.500 11v.8M10.200 14.500v.8M13.800 14.500v.8M12 18v.6" stroke-width="1.400" stroke-linecap="round" style="stroke:var(--seed)"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M12 21v-9M12 14C12 9.500 8.500 7 4 7c0 4.500 3.500 7 8 7ZM12 11c0-4.500 3.500-7 8-7 0 4.500-3.500 7-8 7Z" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+
+<main>
+  <div class="wide">
+    <a class="home" href="index.html">← Amos Ng</a>
+    <div class="hero titled">
+      <svg class="sprout" viewBox="0 0 64 80" aria-hidden="true"><path class="stem" pathLength="1" d="M32 78C32 62 31 50 33 34"/><path class="lf l" d="M32 54C30 38 19 29 3 29C4 45 15 55 32 54Z"/><path class="lf r" d="M33 36C33 19 43 6 61 3C63 21 52 36 33 36Z"/></svg>
+      <h1>Teaching a farm to talk</h1>
+    </div>
+    <p class="meta">IoT &amp; Cloud Engineer (Contract) · Republic Polytechnic, Singapore · 2023</p>
+  </div>
+
+  <section class="col gap-m">
+    <p class="loud">My job was calibrating sensors. I wanted to be building the software.</p>
+    <p class="gap-s">One day a soil moisture reading climbed to exactly the number we expected. My lead was ready to accept it. I asked if we could wait.</p>
+  </section>
+  <figure class="wide gap-s" aria-hidden="true">
+    <!-- To scale: the settled value sits 20% higher above the baseline than the target does. -->
+    <svg class="chart" id="chart" data-cue viewBox="0 44 320 148"><line x1="0" x2="320" y1="75" y2="75"/><text x="0" y="66">Expected</text><path pathLength="1" d="M0 190C40 110 90 88 160 75C200 67.600 240 52 320 52"/></svg>
+  </figure>
+  <div class="wide gap-s">
+    <p class="loud" data-cue="chart:on2">It kept climbing.</p>
+    <p class="gap-s">It settled <strong class="huge" data-cue>20%<small>higher.</small></strong></p>
+  </div>
+  <div class="col gap-m"><p class="learnt" data-cue><small>What I learnt</small>Tech is there to solve real problems, not just to look polished.</p></div>
+  <section class="col gap-m">
+    <p>That earned me some trust, so I used it. The team wanted every sensor on one dashboard, visible from anywhere, and it wasn't running. I offered to help, and proposed putting it in the cloud.</p>
+    <p class="loud gap-m">I had never deployed anything end to end.</p>
+  </section>
+
+  <section class="gap-l">
+    <h2 class="col">Then came weeks of Docker errors.</h2>
+    <p class="col gap-s">I worked through documentation and forums. Fix one, find another. Eventually my lead was ready to call it.</p>
+    <div class="wide bugs gap-m" data-cue aria-hidden="true">
+      <i style="--k:0;--w:62%;--x:0%"></i><i style="--k:1;--w:44%;--x:6%"></i><i style="--k:2;--w:78%;--x:6%"></i><i style="--k:3;--w:35%;--x:12%"></i><i style="--k:4;--w:70%;--x:0%"></i><i style="--k:5;--w:52%;--x:6%"></i><i style="--k:6;--w:84%;--x:6%"></i><i style="--k:7;--w:40%;--x:0%"></i><i style="--k:8;--w:66%;--x:12%"></i><i style="--k:9;--w:48%;--x:0%"></i>
+    </div>
+    <p class="col loud gap-m">If we stopped there, I was going back to calibrating sensors.</p>
+    <p class="col gap-m">But the errors were narrowing. I asked to keep going.</p>
+    <div class="col narrow gap-s" data-cue aria-hidden="true">
+      <i style="--k:0;--w:100%"></i><i style="--k:1;--w:66%"></i><i style="--k:2;--w:38%"></i><i style="--k:3;--w:17%"></i><i style="--k:4;--w:9px"></i>
+    </div>
+  </section>
+
+  <section class="wide split gap-l">
+    <div>
+      <p>A few hours later, my phone lit up with live data from a greenhouse.</p>
+      <h2 class="gap-s" style="color:var(--green)">It felt like magic.</h2>
+    </div>
+    <div class="phone" data-cue data-loop aria-hidden="true">
+      <div class="glow"></div>
+      <div class="screen">
+        <div class="tile live"><header><svg class="ico"><use href="#leaf"/></svg>Greenhouse</header><div class="st"><span class="yes">Live</span></div>
+          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="wave" d="M0 32C12 32 14 18 25 18S40 44 52 44 66 26 76 26 90 32 100 32 114 18 125 18 140 44 152 44 166 26 176 26 190 32 200 32 214 18 225 18 240 44 252 44 266 26 276 26 290 32 300 32"/></svg></div>
+        <div class="tile berry"><header><svg class="ico"><use href="#berry"/></svg>Strawberries</header><div class="st"><span class="no">Not connected</span></div>
+          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="flat" d="M0 32H200"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="col gap-m"><p class="learnt" data-cue><small>What I learnt</small>Perseverance isn't blind faith. It's pushing through when the errors are narrowing.</p></div>
+
+  <section class="gap-l">
+    <h2 class="col">It was only one greenhouse.</h2>
+    <figure class="wide photo gap-s" data-cue><img src="img/farm-dashboard.webp" width="1280" height="645" loading="lazy" decoding="async" alt="A wall screen showing the greenhouse dashboard, with temperature, humidity and pH readings, beside a window onto the greenhouse"></figure>
+    <div class="col gap-s">
+      <p>But it worked. And the lead who'd been ready to call it gave me the go-ahead for the big one: the strawberries.</p>
+      <p style="margin-top:1.15rem">They were the showpiece, the part of the project everyone got shown.</p>
+      <p style="margin-top:1.15rem">They also grew inside a shipping container. Metal walls. No signal.</p>
+    </div>
+    <svg class="wide box gap-m" data-loop viewBox="0 0 640 260" aria-hidden="true">
+      <clipPath id="in"><rect x="42" y="32" width="556" height="196"/></clipPath>
+      <g class="rib"><path d="M80 32V228M120 32V228M160 32V228M200 32V228M240 32V228M400 32V228M440 32V228M480 32V228M520 32V228M560 32V228"/></g>
+      <g clip-path="url(#in)"><circle style="--k:0" cx="320" cy="130" r="300"/><circle style="--k:1" cx="320" cy="130" r="300"/><circle style="--k:2" cx="320" cy="130" r="300"/></g>
+      <rect class="wall" x="40" y="30" width="560" height="200" rx="4"/>
+      <use class="ico" href="#berry" x="284" y="94" width="72" height="72"/>
+    </svg>
+    <p class="col loud gap-m">This time, no amount of code would fix it.</p>
+  </section>
+
+  <section class="gap-l">
+    <p class="col">So I stopped looking at the code and looked at everything else.</p>
+    <figure class="col gap-s" data-loop>
+      <svg class="sys" id="sys" data-cue="sys:s1" data-at="0.9" viewBox="0 0 360 300" aria-hidden="true">
+        <path class="wire w2" pathLength="1" d="M60 232C60 180 110 146 168 146"/><path class="flow f2" d="M60 232C60 180 110 146 168 146"/>
+        <path class="wire w2" pathLength="1" d="M180 232V150"/><path class="flow f2" d="M180 232V150"/>
+        <path class="wire w1" pathLength="1" d="M300 232C300 180 250 146 192 146"/><path class="flow f1" d="M300 232C300 180 250 146 192 146"/>
+        <circle class="rep" cx="292" cy="196" r="6"/><circle class="rep" cx="261" cy="164" r="6"/>
+        <g id="up"><path class="wire trunk" pathLength="1" d="M180 134V56"/><path class="wire w2" pathLength="1" d="M180 134V56"/><path class="flow f2" d="M180 134V56"/></g>
+        <g id="fx">
+          <path class="fx ghost" d="M180 130V58"/>
+          <path class="fx half" pathLength="1" d="M180 56V95"/><path class="fx half" pathLength="1" d="M180 134V95"/>
+          <path class="fx spark" d="M170 95h-9M190 95h9M173 88l-6-6M187 88l6-6M173 102l-6 6M187 102l6 6"/>
+          <circle class="fx ring" cx="180" cy="146" r="46"/><circle class="fx ring" cx="180" cy="146" r="46"/><circle class="fx ring" cx="180" cy="146" r="46"/>
+          <path class="fx try" pathLength="1" d="M180 134V56"/>
+          <circle class="fx burst" cx="180" cy="38" r="56"/><circle class="fx burst" cx="180" cy="38" r="56"/>
+          <path class="fx surge" pathLength="1" d="M168 146C110 146 60 180 60 232"/><path class="fx surge" pathLength="1" d="M180 150V232"/><path class="fx surge" pathLength="1" d="M192 146C250 146 300 180 300 232"/>
+        </g>
+        <path class="node" id="cloud" d="M158 56a14 14 0 0 1-2-27.800 21 21 0 0 1 40-5 17 17 0 0 1 8 32.800Z"/><text x="244" y="44">Cloud</text>
+        <rect class="node" x="162" y="132" width="36" height="28" rx="6"/><text x="180" y="180" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px">Central Pi</text>
+        <rect class="node" x="34" y="228" width="52" height="40" rx="8"/><use class="ico" href="#leaf" x="49" y="237" width="22" height="22"/><text x="60" y="288">Greenhouse</text>
+        <rect class="node" x="154" y="228" width="52" height="40" rx="8"/><use class="ico" href="#leaf" x="169" y="237" width="22" height="22"/><text x="180" y="288">Greenhouse</text>
+        <rect class="node" x="268" y="228" width="64" height="40" rx="2" style="stroke-width:3"/><use class="ico" href="#berry" x="289" y="237" width="22" height="22"/><text x="300" y="288">Container</text>
+      </svg>
+      <button class="cut" id="cut" type="button">Cut the link</button>
+    </figure>
+    <div class="col steps">
+      <p>Repeaters, placed to get a link out without drilling.</p>
+      <p data-cue="sys:read">A Pi in every greenhouse, all reporting to a central one that reconnected itself whenever the link dropped.</p>
+      <p>Every stream merged into one.</p>
+    </div>
+  </section>
+
+  <section class="online gap-l" id="online" data-loop>
+    <div class="wide">
+      <div class="duo" aria-hidden="true">
+        <div class="tile live"><header><svg class="ico"><use href="#leaf"/></svg>Greenhouse</header><div class="st"><span class="yes">Live</span></div>
+          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="wave" d="M0 32C12 32 14 18 25 18S40 44 52 44 66 26 76 26 90 32 100 32 114 18 125 18 140 44 152 44 166 26 176 26 190 32 200 32 214 18 225 18 240 44 252 44 266 26 276 26 290 32 300 32"/></svg></div>
+        <div class="tile berry live" id="berryTile"><header><svg class="ico"><use href="#berry"/></svg>Strawberries</header><div class="st"><span class="no">Not connected</span><span class="yes">Live</span></div>
+          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="flat" d="M0 32H200"/><path class="wave" d="M0 30C10 30 16 42 28 42S44 14 56 14 72 36 82 36 92 30 100 30 116 42 128 42 144 14 156 14 172 36 182 36 192 30 200 30 216 42 228 42 244 14 256 14 272 36 282 36 292 30 300 30"/></svg></div>
+      </div>
+      <p class="say" data-cue="online:on" data-at="0.62">And the strawberries came online.</p>
+    </div>
+    <div class="field" id="field" data-cue aria-hidden="true"></div>
+  </section>
+
+  <div class="col"><p class="learnt" data-cue><small>What I learnt</small>The whole system counts, not just the code.</p></div>
+
+  <section class="gap-l">
+    <h2 class="col">We grew strawberries in Singapore.</h2>
+    <figure class="wide photo gap-s" data-cue><img src="img/farm-strawberries.webp" width="1280" height="900" loading="lazy" decoding="async" alt="Two ripe red strawberries hanging from their stems under purple grow lights"></figure>
+  </section>
+  <section class="col gap-s">
+    <p>When a full-time team member joined, I showed him how it all worked, and how to fix it when it didn't.</p>
+    <p class="learnt gap-m" data-cue><small>What I learnt</small>A system isn't finished when it works for you, but when the next person can run it without you.</p>
+    <p class="gap-m">I'd started out checking whether one sensor was telling the truth.</p>
+    <p class="loud" style="margin-top:1.15rem">I left behind a farm that could speak for itself.</p>
+  </section>
+  <figure class="wide photo gap-s" data-cue><img src="img/farm-amos.webp" width="960" height="960" loading="lazy" decoding="async" alt="Amos smiling between tall racks of strawberry plants inside the container"></figure>
+</main>
+
+<footer class="col gap-m">
+  <p class="tools">Built with Azure, Docker, ThingsBoard, Node-RED, MQTT, Raspberry Pi and JavaScript.</p>
+  <ul class="links gap-s">
+    <li><a href="etl.html">Modernising a legacy system<span aria-hidden="true">→</span></a></li>
+    <li><a class="prev" href="index.html"><span aria-hidden="true">←</span>Back to home</a></li>
+  </ul>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const moving = root.classList.contains("js");
+
+  // A field of strawberries, ripening outward from the middle.
+  const field = $("field");
+  field.innerHTML = '<svg><use href="#berry"/></svg>'.repeat(120);
+  function ripple() {
+    const mid = field.clientWidth / 2;
+    [...field.children].forEach((s) => {
+      const r = s.getBoundingClientRect(), f = field.getBoundingClientRect();
+      s.style.setProperty("--d", Math.round(Math.hypot(r.left + r.width / 2 - mid, r.top - f.top) * 1.6) + "ms");
+    });
+  }
+
+  // The link up to the cloud snaps. The central Pi tries, tries again, gets through,
+  // and the good news runs back down every wire.
+  const cut = $("cut");
+  let dropping = null;
+  function drop(delay) {
+    if (!moving || dropping) return;
+    const BACK = 2650, END = 3700, READY = BACK + 3200;
+    const all = (sel) => [...$("fx").querySelectorAll(sel)];
+    const play = (el, frames, at, duration, easing = "cubic-bezier(0.23, 1, 0.32, 1)") => el.animate(frames, { delay: delay + at, duration, easing });
+    const say = (text, at) => setTimeout(() => { cut.textContent = text; }, delay + at);
+
+    dropping = $("up").animate([{ opacity: 0 }, { opacity: 0, offset: BACK / END, easing: "step-end" }, { opacity: 1, offset: BACK / END }, { opacity: 1 }], { delay, duration: END });
+    // Snap: a spark, and both ends spring back.
+    setTimeout(() => { cut.classList.add("busy"); cut.setAttribute("aria-disabled", "true"); }, delay);
+    setTimeout(() => cut.classList.add("back"), delay + BACK);
+    // Stay green for a while; only then can the link be cut again.
+    setTimeout(() => { cut.classList.remove("busy", "back"); cut.removeAttribute("aria-disabled"); dropping = null; }, delay + READY);
+    say("Link dropped", 0);
+    all(".half").forEach((h) => play(h, [{ opacity: 1, strokeDashoffset: 0 }, { opacity: 1, strokeDashoffset: 1 }], 0, 420));
+    play(all(".spark")[0], [{ opacity: 1, transform: "scale(0.6)" }, { opacity: 0, transform: "scale(1.7)" }], 0, 480);
+    play($("cloud"), [{ stroke: "#9A9C9F" }, { stroke: "#34363A", offset: 0.1 }, { stroke: "#34363A", offset: 0.98 }, { stroke: "#fff" }], 0, BACK, "linear");
+    play(all(".ghost")[0], [{ opacity: 0 }, { opacity: 0.8, offset: 0.15 }, { opacity: 0.8, offset: 0.95 }, { opacity: 0 }], 200, BACK - 200, "linear");
+    // Two attempts fall short, the third connects. Each sends a ring out from the Pi.
+    say("Reconnecting…", 700);
+    const line = all(".try")[0], inout = "cubic-bezier(0.77, 0, 0.175, 1)";
+    [[750, 0.62], [1450, 0.3]].forEach(([at, reach]) => play(line, [{ opacity: 0.9, strokeDashoffset: 1 }, { opacity: 0.9, strokeDashoffset: reach, offset: 0.55 }, { opacity: 0, strokeDashoffset: 1 }], at, 620, "ease-out"));
+    play(line, [{ opacity: 1, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0, offset: 0.5 }, { opacity: 0, strokeDashoffset: 0 }], 2250, 800, inout);
+    all(".ring").forEach((c, i) => play(c, [{ opacity: 0.9, transform: "scale(0.35)" }, { opacity: 0, transform: "scale(1.15)" }], 750 + i * 720, 900));
+    // Through: the cloud flashes, and a surge runs down to every greenhouse.
+    say("Back online", BACK);
+    play($("cloud"), [{ stroke: "#fff", fill: "#82C98C" }, { stroke: "#9A9C9F", fill: "#18191B" }], BACK, 900, "ease-out");
+    all(".burst").forEach((c, i) => play(c, [{ opacity: 0.9, transform: "scale(0.5)" }, { opacity: 0, transform: "scale(1.35)" }], BACK + i * 130, 850));
+    all(".surge").forEach((w) => play(w, [{ opacity: 1, strokeDashoffset: 0.3 }, { opacity: 1, strokeDashoffset: -0.7, offset: 0.8 }, { opacity: 0, strokeDashoffset: -1 }], BACK + 120, 850, inout));
+    say("Cut the link", READY);
+  }
+  cut.onclick = () => { if (!dropping) { cut.classList.add("used"); drop(0); } };
+
+  if (moving) {
+    const tile = $("berryTile");
+    tile.classList.remove("live");
+    ripple();
+    // The curve pauses exactly where it meets the expected value.
+    const path = $("chart").querySelector("path");
+    const first = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    first.setAttribute("d", path.getAttribute("d").split("C").slice(0, 2).join("C"));
+    const whole = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    whole.setAttribute("d", path.getAttribute("d"));
+    $("chart").style.setProperty("--rest", 1 - first.getTotalLength() / whole.getTotalLength());
+
+    // data-cue: when this element scrolls into reading position, switch on itself, or "id:class".
+    let cues = [...document.querySelectorAll("[data-cue]")].map((el) => {
+      const [id, cls] = el.dataset.cue.split(":");
+      return { el, target: id ? $(id) : el, cls: cls || "on" };
+    });
+    let built = 0;
+    const check = () => {
+      const end = root.scrollHeight - innerHeight - scrollY < 4;
+      cues = cues.filter(({ el, target, cls }) => {
+        const r = el.getBoundingClientRect();
+        const at = Math.min(r.top + r.height * 0.5, r.top + 160);
+        if (at > innerHeight * (el.dataset.at || 0.8) && !end) return true;
+        const passed = target.getBoundingClientRect().bottom < 0;
+        if (passed) target.classList.add("now");
+        target.classList.add(cls);
+        // The diagram builds itself in one go; the link then drops as its sentence is reached.
+        if (cls === "s1") {
+          built = performance.now() + 1900;
+          if (passed) target.classList.add("s2", "s3");
+          else { setTimeout(() => target.classList.add("s2"), 450); setTimeout(() => target.classList.add("s3"), 1000); }
+        }
+        if (cls === "read" && !passed) drop(Math.max(300, built - performance.now()));
+        if (target.id === "online") tile.classList.add("live");
+        return false;
+      });
+      if (!cues.length) removeEventListener("scroll", check);
+    };
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", () => { ripple(); check(); });
+    check();
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("away", !e.isIntersecting)));
+    document.querySelectorAll("[data-loop]").forEach((e) => io.observe(e));
+  }
+</script>
+</body>
+</html>

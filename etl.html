@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111213">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modernising a legacy system · Amos Ng</title>
+<meta name="description" content="An internship at Oracle: an exam, a PoC, and learning how to talk to people.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<script>
+  // Every visual is written in its finished state. Only when motion is welcome do we add "js",
+  // which winds them back to their "before" state, ready to play.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
+</script>
+<style>
+  :root {
+    --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --panel: #18191B; --red: #F2836B;
+    --out: cubic-bezier(0.23, 1, 0.32, 1); --inout: cubic-bezier(0.77, 0, 0.175, 1);
+    --pad: max(24px, env(safe-area-inset-left, 0px));
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  :where(h1, h2, p, figure, ul, ol) { margin: 0; padding: 0; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.6 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  main { overflow: hidden; overflow: clip; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 4px; }
+  svg { display: block; }
+
+  .col { width: min(100% - 2 * var(--pad), 34rem); margin-inline: auto; }
+  .wide { width: min(100% - 2 * var(--pad), 42rem); margin-inline: auto; }
+  :where(.col > p + p) { margin-top: 1.15rem; }
+  p { text-wrap: pretty; }
+  h1 { font-size: clamp(42px, 12.4vw, 76px); line-height: 1; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
+  h2 { font-size: clamp(31px, 8.4vw, 44px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+  .loud { font-size: clamp(26px, 7vw, 30px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 500; text-wrap: balance; }
+  .gap-s { margin-top: 2rem; } .gap-m { margin-top: 4rem; } .gap-l { margin-top: clamp(7rem, 20vh, 11rem); }
+  .home { display: inline-flex; align-items: center; min-height: 44px; margin-top: max(12px, env(safe-area-inset-top)); font-size: 15px; color: var(--muted); text-decoration: none; }
+  .hero { padding-top: clamp(4rem, 17vh, 10rem); }
+  /* A database that stacks itself up beside the title: inline on phones, in the margin on laptops */
+  .titled { display: flex; align-items: center; gap: 0.7rem; }
+  .titled h1 { font-size: clamp(33px, 10.6vw, 76px); }
+  .stacked { flex: none; width: clamp(42px, 13.5vw, 92px); overflow: visible; }
+  .disc { stroke: var(--bg); stroke-width: 2.5; stroke-linejoin: round; }
+  .disc path { fill: #B9583F; } .disc ellipse { fill: var(--red); }
+  .js .disc { animation: disc 750ms var(--out) both; } .js .d2 { animation-delay: 170ms; } .js .d3 { animation-delay: 340ms; }
+  @keyframes disc { from { opacity: 0; transform: translateY(-22px); } }
+  .meta { margin-top: 1.5rem; font-size: 15px; color: var(--muted); }
+
+  /* 1. The wall of notes: your own scrolling weaves it, and it slowly starts to make sense */
+  .wall { margin-top: 5rem; }
+  .rows { overflow: hidden; overflow: clip; }
+  .row { position: relative; left: 50%; width: max-content; transform: translateX(-50%); white-space: nowrap; font-size: clamp(21px, 5.6vw, 30px); line-height: 1.62; letter-spacing: -0.02em; font-weight: 500; will-change: transform; }
+  .row i { font-style: normal; color: #36383C; margin-right: 0.7em; }
+  .row i.lit { color: var(--red); }
+  .drift { padding-block: 4.5rem; text-align: center; }
+  .passed { padding-block: 52vh 6vh; text-align: center; font-size: clamp(60px, 18vw, 112px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 500; }
+  /* A slow breath out: it comes into focus and settles, nothing more */
+  .passed span { display: inline-block; transition: opacity 1300ms ease, filter 1300ms ease, transform 1800ms var(--out); }
+  .js .passed:not(.on) span { opacity: 0; filter: blur(8px); transform: translateY(14px) scale(0.97); }
+
+  /* 2. The message */
+  .compose { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: end; padding: 14px 14px 14px 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); }
+  .stack { display: grid; } .stack > * { grid-area: 1 / 1; }
+  .ghost { visibility: hidden; }
+  .caret::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -0.18em; background: var(--red); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .send { width: 34px; height: 34px; border-radius: 50%; background: var(--line); color: var(--fg); display: grid; place-items: center; }
+
+  /* 3. Extract, transform, load */
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 14px; color: var(--fg); }
+  .steps li { padding-top: 8px; border-top: 2px solid var(--red); transition: color 300ms ease, border-color 300ms ease; }
+  .js .elt:not(.s1) .steps li:nth-child(1), .js .elt:not(.s2) .steps li:nth-child(2), .js .elt:not(.s3) .steps li:nth-child(3) { color: var(--muted); border-color: var(--line); }
+  .stage { position: relative; height: 446px; margin-top: 18px; container-type: inline-size; }
+  .src { position: absolute; top: 0; width: 62px; height: 34px; margin-left: -31px; border: 1.5px solid var(--muted); border-radius: 8px; background: var(--panel); }
+  .src::before { content: ""; position: absolute; inset: 9px 12px auto; height: 1.5px; background: var(--muted); box-shadow: 0 6px 0 var(--muted); }
+  .src::after { content: ""; position: absolute; left: 50%; top: 35px; height: 112px; border-left: 1.5px dashed var(--line); }
+  /* A cylinder: the usual way to draw a store of data */
+  .house { position: absolute; left: 50%; width: 196px; margin-left: -98px; bottom: 26px; height: 210px; border: 1.5px solid var(--muted); border-radius: 50% / 15px; background: var(--panel); }
+  .house::before { content: ""; position: absolute; inset: -1.5px -1.5px auto; height: 30px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--bg); }
+  .name { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .chip { position: absolute; left: 50%; top: 0; z-index: 2; width: 9.5em; margin-left: -4.75em; text-align: center; font-size: 16px; line-height: 24px; white-space: pre; font-variant-numeric: tabular-nums; transform: translateY(calc(380px - var(--k) * 22px)); transition: transform 480ms var(--out), opacity 300ms ease; }
+  /* Out of the sources in a jumble, one at a time through the gate, then down into a neat stack */
+  .js .elt .chip:not(.landed) { transform: translateY(163px); transition: transform 280ms var(--inout); }
+  .js .elt .chip:not(.gate) { transform: translate(calc(var(--lx) * 1cqw), calc(var(--y) * 1px)) rotate(var(--r)); transition: transform 650ms var(--out) calc(var(--k) * 60ms), opacity 300ms ease calc(var(--k) * 60ms); }
+  .js .elt:not(.s1) .chip { transform: translate(calc(var(--sx) * 1cqw), 10px) scale(0.9); opacity: 0; }
+  .gateway { position: absolute; left: 50%; top: 156px; width: 136px; height: 38px; margin-left: -68px; border: 2px solid var(--red); border-radius: 10px; background: var(--bg); z-index: 1; transition: background 200ms ease; }
+  .gateway::after { content: ""; position: absolute; left: 50%; top: 38px; height: 14px; border-left: 1.5px dashed var(--red); }
+  .gateway.busy { background: color-mix(in srgb, var(--red) 20%, var(--bg)); }
+
+  /* The date, kept in mind until the end of the story */
+  .hold { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
+  .thought { display: flex; align-items: center; gap: 4px; transform: translateY(-9px); }
+  .thought i { width: 5px; height: 5px; border-radius: 50%; background: var(--red); transform: translateY(10px); }
+  .thought i + i { width: 8px; height: 8px; transform: translateY(5px); }
+  .thought b { font-weight: 400; font-size: 13px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 9px 11px; border: 1.5px solid var(--red); border-radius: 99px; }
+  .thought > * { transition: opacity 350ms ease, scale 600ms var(--out); }
+  .thought i + i { transition-delay: 160ms; } .thought b { transition-delay: 340ms; transform-origin: 0 100%; }
+  .js .hold:not(.on) .thought > * { opacity: 0; scale: 0.7; }
+  .js .hold.on .thought b { animation: float 4s ease-in-out 1s infinite; }
+  @keyframes float { 50% { transform: translateY(-5px); } }
+
+  /* 4. The call */
+  .call { padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: #0B0C0D; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .seat { position: relative; border-radius: 12px; background: var(--panel); padding: 14px 14px 0; overflow: hidden; }
+  .seat .who { width: 74px; margin: 12px auto 0; color: var(--line); }
+  .plan { width: 100%; }
+  .plan .pc { stroke: var(--fg); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity 600ms ease, transform 700ms var(--out); }
+  .plan .hot { stroke: var(--red); }
+  .js .theirs .pc:not(.in) { opacity: 0; transform: translateY(6px); }
+  .hang { grid-column: 1 / -1; display: flex; justify-content: center; gap: 10px; }
+  .hang i { width: 26px; height: 26px; border-radius: 50%; background: var(--line); } .hang i:last-child { background: var(--red); width: 40px; border-radius: 13px; }
+
+  /* Demo day: the jargon gets crossed out, and what it means takes its place */
+  .plain { margin-bottom: 0; }
+  .plain div { padding-block: 16px; border-top: 1px solid var(--line); }
+  .plain div:last-child { border-bottom: 1px solid var(--line); }
+  .plain dt { font-size: 15px; color: var(--muted); transition: color 400ms ease; }
+  .plain dt span { background: linear-gradient(var(--red), var(--red)) no-repeat 0 55% / 100% 1.5px; transition: background-size 500ms var(--inout); }
+  .plain dd { margin: 2px 0 0; font-size: clamp(20px, 5.4vw, 24px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; transition: opacity 600ms ease, transform 700ms var(--out); }
+  .plain dt, .plain dt span { transition-delay: calc(300ms + var(--k) * 550ms); }
+  .plain dd { transition-delay: calc(600ms + var(--k) * 550ms); }
+  .js .plain:not(.on) dt { color: var(--fg); }
+  .js .plain:not(.on) dt span { background-size: 0 1.5px; }
+  .js .plain:not(.on) dd { opacity: 0; transform: translateY(8px); }
+
+  /* 5. The warehouse, once more */
+  .again { display: grid; gap: 26px; }
+  .again .stage { height: 188px; margin: 0; }
+  .again .house { height: 162px; bottom: 26px; }
+  .again .chip { transform: translateY(calc(38px + var(--k) * 22px)); transition: none; }
+  .ask { font-size: 20px; line-height: 1.4; }
+  @media (max-width: 899px) { .ask { justify-content: center; } }
+
+  /* What each part taught me: headline plus this line is the whole story for anyone skimming */
+  .learnt { position: relative; padding-left: 20px; color: var(--red); font-size: clamp(22px, 5.8vw, 26px); line-height: 1.28; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
+  .learnt small { display: block; margin-bottom: 0.45rem; font-size: 14px; letter-spacing: 0; font-weight: 400; line-height: 1.4; color: var(--muted); }
+  .learnt::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--red); transform-origin: top; transition: transform 900ms var(--out); }
+  .js .learnt:not(.on)::before { transform: scaleY(0); }
+
+  .links { list-style: none; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .links a { display: flex; justify-content: space-between; align-items: center; min-height: 52px; text-decoration: none; }
+  .links a span { color: var(--red); transition: transform 200ms var(--out); }
+  .links .prev { justify-content: flex-start; gap: 0.6rem; }
+  .tools { font-size: 15px; color: var(--muted); }
+  footer { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+
+  /* Reached by a jump, not a scroll: be finished, don't perform. */
+  .now, .now * { transition: none !important; animation: none !important; }
+  .away, .away *, .away *::after { animation-play-state: paused !important; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home:hover { color: var(--fg); }
+    .links a:hover { color: var(--red); } .links a:hover span { transform: translateX(3px); } .links .prev:hover span { transform: translateX(-3px); }
+  }
+  @media (max-width: 370px) { .chip { font-size: 14px; } }
+  @media (min-width: 900px) {
+    .titled { position: relative; } .stacked { position: absolute; right: calc(100% + 20px); bottom: 24px; width: 78px; }
+    body { font-size: 20px; }
+    .col { width: 42rem; padding-right: 8rem; }
+    .compose { max-width: 34rem; }
+    .call { gap: 16px; padding: 18px; }
+    .again { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .row { will-change: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="wide">
+    <a class="home" href="index.html">← Amos Ng</a>
+    <div class="hero titled">
+      <svg class="stacked" viewBox="0 0 64 76" aria-hidden="true"><g class="disc d1"><path d="M4 53v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="53" rx="28" ry="9"/></g><g class="disc d2"><path d="M4 32v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="32" rx="28" ry="9"/></g><g class="disc d3"><path d="M4 11v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="11" rx="28" ry="9"/></g></svg>
+      <h1>Modernising a legacy system</h1>
+    </div>
+    <p class="meta">Solutions Engineering Intern · Oracle · 2022</p>
+  </div>
+
+  <section class="col gap-m">
+    <p class="loud">In 2022 I joined Oracle as an intern, the newest person in the room, and the first thing they gave me was an exam.</p>
+    <p class="gap-s">It was the OCI Foundations certification, and until I passed it, I wasn't going near the project.</p>
+    <p>It was hard. I read a page, got to the bottom, and went back to the top.</p>
+  </section>
+
+  <section class="wall" id="wall">
+    <div class="rows" aria-hidden="true"></div>
+    <p class="drift loud">Read it.</p>
+    <div class="rows" aria-hidden="true"></div>
+    <p class="drift loud">Forget it.</p>
+    <div class="rows" aria-hidden="true"></div>
+    <p class="drift loud">Read it again.</p>
+    <div class="rows" aria-hidden="true"></div>
+  </section>
+  <p class="passed"><span id="passed" data-cue="passed" data-at="0.86">Passed.</span></p>
+  <div class="col gap-m"><p class="learnt" data-cue="learnt"><small>What I learnt</small>Fundamentals come first. Knowing the platform properly is what lets you talk about it with confidence.</p></div>
+
+  <section class="gap-l">
+    <h2 class="col">Nobody tests you on the next part.</h2>
+    <p class="col gap-s">I knew what a subnet was. What I didn't know was how people in a big company ask each other for things.</p>
+    <figure class="wide gap-m" aria-hidden="true">
+      <div class="compose" data-cue="message" data-loop>
+        <div class="stack"><span class="ghost">Hi! Hope you're well. Whenever you're free, could I…&nbsp;</span><span class="caret" id="typed">Hi! Hope you're well. Whenever you're free, could I…</span></div>
+        <div class="send"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></svg></div>
+      </div>
+    </figure>
+    <p class="col gap-m">There's a way to share an idea, a way to give an update, and a way to ask for help without sounding lost. I picked it up as I went.</p>
+    <div class="col gap-m"><p class="learnt" data-cue="learnt"><small>What I learnt</small>How you share an idea decides whether it moves forward.</p></div>
+  </section>
+
+  <section class="gap-l">
+    <h2 class="col">Meanwhile, nothing agreed on what day it was.</h2>
+    <p class="col gap-s">The challenge was to show how an old system could be modernised, and we were building a PoC to prove it. My part was the data, which came from several places, each with its own format.</p>
+    <figure class="wide elt gap-m" id="elt" data-cue="elt" data-at="0.62" aria-hidden="true">
+      <ol class="steps"><li>Extract</li><li>Transform</li><li>Load</li></ol>
+      <div class="stage">
+        <div class="src" style="left:17%"></div><div class="src" style="left:50%"></div><div class="src" style="left:83%"></div>
+        <div class="house"></div><div class="gateway" id="gateway"></div>
+        <div class="chip" data-raw="2022-05-17" style="--k:0;--sx:-33;--lx:-31;--y:46;--r:-9deg">17 05 2022</div>
+        <div class="chip" data-raw="May 17, 2022" style="--k:1;--sx:0;--lx:2;--y:44;--r:6deg">17 05 2022</div>
+        <div class="chip" data-raw="17.05.22" style="--k:2;--sx:33;--lx:32;--y:50;--r:-7deg">17 05 2022</div>
+        <div class="chip" data-raw="20220517" style="--k:3;--sx:-33;--lx:-20;--y:82;--r:8deg">17 05 2022</div>
+        <div class="chip" data-raw="17-MAY-22" style="--k:4;--sx:0;--lx:17;--y:84;--r:-6deg">17 05 2022</div>
+        <div class="chip" data-raw="5/17/2022" style="--k:5;--sx:33;--lx:-31;--y:118;--r:5deg">17 05 2022</div>
+        <div class="chip" data-raw="Tue 17 May" style="--k:6;--sx:0;--lx:28;--y:120;--r:-9deg">17 05 2022</div>
+        <div class="name">Data warehouse</div>
+      </div>
+    </figure>
+    <div class="col gap-m">
+      <p>I got it all to match before it went in. Day, month, year, all the way down. It was very satisfying, and I never stopped to ask whether it was what the project needed.</p>
+      <div class="hold gap-m" id="hold" data-cue="hold" data-loop><p class="loud">Hold that thought.</p><span class="thought" aria-hidden="true"><i></i><i></i><b>17 05 2022</b></span></div>
+    </div>
+  </section>
+
+  <section class="gap-l">
+    <h2 class="col">Then my supervisor was transferred.</h2>
+    <p class="col gap-s">We were halfway through. The new one was overseas, so we met over Zoom, two people looking at the same project, and only one of us had seen it before.</p>
+    <figure class="wide call gap-m" id="call" aria-hidden="true">
+      <div class="seat mine"></div>
+      <div class="seat theirs"></div>
+      <div class="hang"><i></i><i></i><i></i></div>
+    </figure>
+    <p class="col gap-m">So I started from the beginning: what we were building, why, and every decision we'd made so far. It took patience, and by the end he could see the whole thing too.</p>
+    <div class="col gap-m"><p class="learnt" data-cue="learnt"><small>What I learnt</small>Never assume the next person knows. Start from the beginning.</p></div>
+  </section>
+
+  <section class="col gap-l">
+    <h2>On demo day, it was my turn to talk.</h2>
+    <p class="gap-s">My managers were there, and so was someone from my school. I had a working PoC and a pitch deck, and it would have been easy to walk them through how it was all built.</p>
+    <p>Instead, I left the technical terms out and talked about what it would do for the business.</p>
+    <dl class="plain gap-m" data-cue="plain">
+      <div style="--k:0"><dt><span>ETL pipeline</span></dt><dd>Everything arrives in one format.</dd></div>
+      <div style="--k:1"><dt><span>Data warehouse</span></dt><dd>One place to look for answers.</dd></div>
+      <div style="--k:2"><dt><span>Cloud infrastructure</span></dt><dd>Room to grow when you need it.</dd></div>
+    </dl>
+    <p class="gap-m"><strong class="loud">It landed.</strong></p>
+    <p>That was my taste of pre-sales. The job isn't to explain the technology. It's to explain why it's worth having.</p>
+    <p class="learnt gap-m" data-cue="learnt"><small>What I learnt</small>A working demo isn't the finish line. Sell what it solves, not how it works.</p>
+  </section>
+
+  <section class="gap-l">
+    <h2 class="col">About those dates.</h2>
+    <figure class="wide again gap-m" data-cue="ask" data-loop aria-hidden="true">
+      <div class="stage">
+        <div class="house"></div>
+        <div class="chip" style="--k:0">17 05 2022</div><div class="chip" style="--k:1">17 05 2022</div><div class="chip" style="--k:2">17 05 2022</div><div class="chip" style="--k:3">17 05 2022</div><div class="chip" style="--k:4">17 05 2022</div>
+        <div class="name">Data warehouse</div>
+      </div>
+      <div class="ask stack"><span class="ghost">Is this the format we need?&nbsp;</span><span class="caret" id="asked">Is this the format we need?</span></div>
+    </figure>
+    <div class="col gap-m">
+      <p>If I did it again, I'd ask before choosing. The format was fine. I'd just picked it because it made sense to me.</p>
+      <p class="learnt gap-m" data-cue="learnt"><small>What I learnt</small>Design for what's needed, not for what seems right to you.</p>
+      <p class="loud gap-m">They tested me on the cloud at the start. The part I use every day is the talking.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="col gap-l">
+  <p class="tools">Built with Oracle Cloud Infrastructure (OCI) and Oracle Data Integrator (ODI).</p>
+  <ul class="links gap-s">
+    <li><a href="farm.html">Teaching a farm to talk<span aria-hidden="true">→</span></a></li>
+    <li><a class="prev" href="index.html"><span aria-hidden="true">←</span>Back to home</a></li>
+  </ul>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const all = (sel, from = document) => [...from.querySelectorAll(sel)];
+  const root = document.documentElement;
+  const moving = root.classList.contains("js");
+  const clamp = (n) => Math.max(0, Math.min(1, n));
+
+  // Both seats on the call hold the same drawing: sources, into the warehouse, out to a screen.
+  const plan = '<svg class="plan" viewBox="0 0 160 116"><rect class="pc" x="12" y="6" width="28" height="16" rx="4"/><rect class="pc" x="66" y="6" width="28" height="16" rx="4"/><rect class="pc" x="120" y="6" width="28" height="16" rx="4"/>' +
+    '<path class="pc" d="M26 22L66 42M80 22V38M134 22L94 42"/><path class="pc" d="M52 47v26c0 4 12 8 28 8s28-4 28-8V47M52 47c0-4 12-8 28-8s28 4 28 8-12 8-28 8-28-4-28-8"/><path class="pc hot" d="M68 64h24M68 71h24"/><path class="pc" d="M80 81v9"/><path class="pc" d="M56 90h48v20H56zM48 114h64"/></svg>';
+  const who = '<svg class="who" viewBox="0 0 74 44" fill="currentColor"><circle cx="37" cy="14" r="12"/><path d="M8 44c2-12 14-16 29-16s27 4 29 16Z"/></svg>';
+  all(".seat").forEach((s) => { s.innerHTML = plan + who; });
+
+  // The wall. Real topics, over and over, like the same page read again.
+  const terms = ["regions", "compartments", "subnets", "fault domains", "object storage", "route tables", "availability domains", "IAM policies", "block volumes", "security lists", "tenancy", "compute shapes", "load balancers", "internet gateways", "virtual cloud networks"];
+  const wall = $("wall");
+  let rows = [];
+  function weave() {
+    const words = Math.ceil((innerWidth * 1.7 + 400) / 125);
+    const perBlock = moving ? 12 : 4;
+    let n = 0;
+    all(".rows", wall).forEach((block) => {
+      block.replaceChildren(...Array.from({ length: perBlock }, () => {
+        const row = document.createElement("div");
+        row.className = "row";
+        for (let i = 0; i < words; i++) {
+          const w = document.createElement("i");
+          w.textContent = terms[(i * 4 + n * 7) % terms.length];
+          // An even, unpatterned spread of moments for each word to light up.
+          w.at = ((i * 0.6180 + n * 0.3819) % 1);
+          if (!moving) w.className = "lit";
+          row.append(w);
+        }
+        n++;
+        return row;
+      }));
+    });
+    rows = all(".row", wall).map((el, i) => ({ el, dir: i % 2 ? 1 : -1, words: [...el.children], y: 0 }));
+    const from = wall.getBoundingClientRect().top;
+    rows.forEach((r) => { r.el.style.transform = ""; });
+    rows.forEach((r) => { r.y = r.el.getBoundingClientRect().top - from; });
+  }
+  weave();
+  // Row positions shift slightly once the typeface arrives.
+  if (document.fonts) document.fonts.ready.then(() => { weave(); drawWall(); });
+
+  function drawWall() {
+    if (!moving) return;
+    const vh = innerHeight, box = wall.getBoundingClientRect();
+    if (box.bottom < -100 || box.top > vh + 100) return;
+    const known = clamp((clamp((vh - box.top) / box.height) - 0.2) / 0.72) ** 1.7;
+    rows.forEach((r) => {
+      const y = (box.top + r.y) / vh;
+      if (y < -0.1 || y > 1.1) return;
+      const x = r.dir * (y - 0.5) * innerWidth * 0.42 + Math.sin(y * 7) * 34;
+      r.el.style.transform = "translate3d(calc(-50% + " + x.toFixed(1) + "px)," + (Math.sin(y * 9) * 5).toFixed(1) + "px,0)";
+      r.words.forEach((w) => { const on = w.at < known; if (on !== w.on) { w.on = on; w.classList.toggle("lit", on); } });
+    });
+  }
+
+  // Type a run of drafts into an element, deleting each one before the next.
+  function type(el, drafts) {
+    const last = drafts[drafts.length - 1];
+    let stop = false;
+    const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    (async () => {
+      for (const text of drafts) {
+        for (let i = 1; i <= text.length && !stop; i++) { el.textContent = text.slice(0, i); await wait(34 + (i % 5) * 7); }
+        if (text === last || stop) break;
+        await wait(650);
+        for (let i = text.length; i >= 0 && !stop; i--) { el.textContent = text.slice(0, i); await wait(15); }
+        await wait(180);
+      }
+      el.textContent = last;
+    })();
+    return () => { stop = true; el.textContent = last; };
+  }
+
+  // Characters flip like an old airport board until they land on the tidy date.
+  function flip(chip, delay) {
+    const from = chip.dataset.raw, to = chip.dataset.to, marks = "0123456789-/.";
+    let id, n = 0;
+    const start = setTimeout(() => {
+      id = setInterval(() => {
+        n++;
+        chip.textContent = [...to].map((c, i) => (n > 2 + i * 0.7 ? c : n < 2 ? from[i] || " " : marks[(n * 5 + i * 3) % marks.length])).join("");
+        if (n > 11) { clearInterval(id); chip.textContent = to; }
+      }, 28);
+    }, delay);
+    return () => { clearTimeout(start); clearInterval(id); chip.textContent = to; };
+  }
+
+  if (moving) {
+    const elt = $("elt"), chips = all(".chip", elt);
+    chips.forEach((c) => { c.dataset.to = c.textContent; c.textContent = c.dataset.raw; });
+    $("typed").textContent = $("asked").textContent = "";
+
+    // Each scene starts as it comes into view, and returns how to finish it early.
+    const scenes = {
+      plain: (el) => { el.classList.add("on"); return () => el.classList.add("now"); },
+      learnt: (el) => { el.classList.add("on"); return () => {}; },
+      hold: () => { $("hold").classList.add("on"); return () => {}; },
+      passed: () => { const p = $("passed").parentElement; p.classList.add("on"); return () => p.classList.add("now"); },
+      message: () => type($("typed"), ["Can you help me", "Hi, do you have a minute?", "Hi! Hope you're well. Whenever you're free, could I…"]),
+      ask: () => type($("asked"), ["Is this the format we need?"]),
+      elt: () => {
+        const gateway = $("gateway"), undo = [], t = [];
+        const at = (ms, fn) => t.push(setTimeout(fn, ms));
+        elt.classList.add("s1");
+        chips.forEach((c, k) => {
+          const go = 1150 + k * 290;
+          at(go, () => { elt.classList.add("s2"); gateway.classList.add("busy"); c.classList.add("gate"); undo.push(flip(c, 140)); });
+          at(go + 490, () => { elt.classList.add("s3"); c.classList.add("landed"); if (k === chips.length - 1) gateway.classList.remove("busy"); });
+        });
+        return () => { t.forEach(clearTimeout); undo.forEach((f) => f()); chips.forEach((c) => { c.textContent = c.dataset.to; c.classList.add("gate", "landed"); }); gateway.classList.remove("busy"); elt.classList.add("now", "s1", "s2", "s3"); };
+      }
+    };
+    let waiting = all("[data-cue]"), playing = [];
+    const call = $("call"), pieces = all(".theirs .pc", call);
+    let shown = 0;
+
+    const update = () => {
+      const vh = innerHeight, end = root.scrollHeight - vh - scrollY < 4;
+      drawWall();
+      waiting = waiting.filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (Math.min(r.top + r.height / 2, r.top + 160) > vh * (el.dataset.at || 0.8) && !end) return true;
+        playing.push({ el, finish: scenes[el.dataset.cue](el) });
+        return false;
+      });
+      // Scrolled past before it was done? Then it's done.
+      playing = playing.filter((p) => { if (p.el.getBoundingClientRect().bottom > 0) return true; p.finish(); return false; });
+      // The new supervisor's picture fills in as you scroll, and stays filled.
+      if (shown < pieces.length) {
+        const r = call.getBoundingClientRect();
+        const p = end ? 1 : clamp((vh * 0.78 - r.top) / (vh * 0.42));
+        while (shown < Math.floor(p * pieces.length + 0.001)) pieces[shown++].classList.add("in");
+      }
+    };
+    let queued = false;
+    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+    addEventListener("scroll", soon, { passive: true });
+    let wide = innerWidth;
+    addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; weave(); } soon(); });
+    update();
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("away", !e.isIntersecting)));
+    all("[data-loop]").forEach((e) => io.observe(e));
+  }
+</script>
+</body>
+</html>
