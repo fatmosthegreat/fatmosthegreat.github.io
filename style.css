@@ -34,6 +34,7 @@
   [hidden] { display: none !important; }
   html, body { background: var(--bg); color: var(--fg); }
   body {
+    margin: 0;
     font-family: var(--font);
     font-size: 17px;
     line-height: 1.55;
@@ -41,10 +42,12 @@
     -webkit-tap-highlight-color: transparent;
     padding-left: max(24px, env(safe-area-inset-left, 0px));
     padding-right: max(24px, env(safe-area-inset-right, 0px));
-    padding-block: clamp(48px, 12vh, 140px) 64px;
   }
   main { max-width: 34rem; display: flex; flex-direction: column; gap: 2.5rem; }
   h1, h2, p, ul, dl { margin: 0; }
+
+  /* The page sits in the middle of the screen; svh leaves room for a phone browser's address bar. */
+  #home { min-height: 100vh; min-height: 100svh; justify-content: center; padding-block: 48px; }
 
   /* Links: a faint resting rule; on hover an accent line draws in from the left and leaves to the right. */
   .ln {
@@ -120,9 +123,9 @@
 
   /* Laptop and up: the column sits in the middle of the screen, a touch larger. */
   @media (min-width: 900px) {
-    body { font-size: 18px; padding-block: 0; }
+    body { font-size: 18px; }
     main { margin-inline: auto; max-width: 36rem; }
-    #home { min-height: 100vh; justify-content: center; padding-block: 72px; gap: 2.75rem; }
+    #home { padding-block: 72px; gap: 2.75rem; }
     .name { font-size: 19px; }
     .spec { font-size: 15px; }
     .lede { font-size: 36px; }
