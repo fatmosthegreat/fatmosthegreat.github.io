@@ -12,6 +12,7 @@
 
 - [Modernising a legacy system](https://fatmosthegreat.github.io/etl.html): Oracle Cloud proof of concept, data integration (Oracle, 2022)
 - [Teaching a farm to talk](https://fatmosthegreat.github.io/farm.html): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
+- [Getting decoys to compare notes](https://fatmosthegreat.github.io/honeypot.html): honeypots and federated learning across three simulated organisations on AWS (2026)
 
 ## Things I made
 
@@ -157,3 +158,67 @@ What I learnt: A system isn't finished when it works for you, but when the next 
 I'd started out checking whether one sensor was telling the truth.
 
 I left behind a farm that could speak for itself.
+
+---
+
+## Case study: Getting decoys to compare notes
+
+Three honeypots on AWS that learn from each other without sharing their logs.
+
+- Role: Cloud lead, team of seven
+- When: 2026
+- Tools: AWS (EKS, Lambda, Fargate, ECS, PrivateLink), Kubernetes, Flower
+
+I was once the newest person in the room. At the farm I had never deployed anything end to end. This time, I was the one who knew the cloud.
+
+There were seven of us, and nobody else had worked with cloud before. So I designed the system we'd all build on.
+
+### One decoy only sees its own attackers.
+
+A honeypot is a decoy. It looks like a real system, but it's there to record what attackers try. We set up three on AWS, each standing in for a different organisation, and replayed recorded attacks against them.
+
+Each one mostly saw a different kind of attack, so they could learn a lot from each other.
+
+But real organisations can't just hand over their security logs.
+
+### So the logs stayed where they were.
+
+With federated learning, each site trains on its own data and shares only what it learnt. Those lessons become one model, and every site gets it back.
+
+That's the idea. This is the system I designed for it on AWS.
+
+- Each organisation, in its own VPC, three in all: honeypot (Amazon EKS) → logs → log processing (AWS Lambda) → features → local training (AWS Fargate)
+- Between VPCs, over AWS PrivateLink: only model weights go out, and the shared model comes back
+- Coordinator, in a separate VPC: aggregator (Flower on Amazon ECS) → shared model, sent back to everyone
+
+### “Won't training an AI model be too troublesome?”
+
+A teammate asked me that early on, and it was a fair worry. But we didn't need a great model. We needed to show that sharing helped, and a simple one could do that.
+
+What I learnt: Know what you're trying to prove, then build only that.
+
+### Then we compared before and after.
+
+- On its own: 42%
+- Sharing what it learnt: 86%
+
+Attacks identified correctly in our local test, where each site had almost only its own kind of attack. Best method shown.
+
+Each site could now recognise attacks it had never seen itself.
+
+### But what if one of them is wrong?
+
+Combining the updates was my part. Averaging works well until one site sends back something bad and drags everyone with it. So I wrote a strategy that averages when the sites agree, and takes the middle value when one is far off.
+
+I tested it in a separate simulation, with a more even mix of attacks and one corrupted site.
+
+- Plain averaging: 78%
+- My strategy: 98%
+
+But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging. FedProx, an established method that helps very different sites learn together, beat it.
+
+So the answer wasn't to pick one. Used together, they gave us the best score, with the safety net still in place.
+
+What I learnt: Your idea doesn't have to win. It has to make the whole thing stronger.
+
+On my first two projects, I was finding out what I could do. On this one, I got to decide what we didn't need to.
