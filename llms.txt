@@ -16,7 +16,7 @@
 
 ## Things I made
 
-- [cellartracker](https://fatmosthegreat.github.io/cellartracker/)
+- [The Cellar](https://fatmosthegreat.github.io/cellartracker/)
 - [Layover-Pi](https://fatmosthegreat.github.io/Layover-Pi/)
 
 ---
