@@ -27,6 +27,7 @@
   .c-farm { --accent: var(--green); }
   .c-infra { --accent: var(--red); }
   .c-honey { --accent: var(--yellow); }
+  .c-meerkat { --accent: #A67DA8; } /* Meerkat's Dusk (#89618B), lightened to read on the dark page */
   .c-wine { --accent: var(--wine); }
   .c-layover { --accent: var(--amber); }
 

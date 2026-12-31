@@ -13,6 +13,7 @@
 - [Modernising a legacy system](https://fatmosthegreat.github.io/etl.html): Oracle Cloud proof of concept, data integration (Oracle, 2022)
 - [Teaching a farm to talk](https://fatmosthegreat.github.io/farm.html): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
 - [Getting decoys to compare notes](https://fatmosthegreat.github.io/honeypot.html): honeypots and federated learning across three simulated organisations on AWS (2026)
+- [Don't give them another screen](https://fatmosthegreat.github.io/meerkat.html): a hackathon prototype that cues a busy preschool teacher on the wrist (HackRift, 2026)
 
 ## Things I made
 
@@ -226,3 +227,72 @@ So the answer wasn't to pick one. Used together, they gave us the same 86%, with
 What I learnt: Your idea doesn't have to win. It has to make the whole thing stronger.
 
 I was there because I knew the cloud. What helped most was knowing what we could leave out.
+
+---
+
+## Case study: Don't give them another screen
+
+How a hackathon project went from watching preschools to helping the teachers in them.
+
+- Role: Product lead
+- When: HackRift, 2026
+- Tools: Python, YOLOv8, OpenCV, Streamlit
+- [Demo video, 2:51](https://www.youtube.com/watch?v=UH0OkfFuR4E)
+- [Live demo](https://meerkat-lemon.vercel.app/)
+
+We had a camera, a computer vision model, and a plan to make preschools safer.
+
+The plan was to spot dangerous moments on CCTV, like a fall, a fight or rough handling, and flag them for someone to review. It was interesting to build, so we kept building.
+
+### Then I asked who it was for.
+
+Preschools in Singapore already have CCTV, and there were already tools that could spot these moments. We were building something that existed.
+
+And those tools mostly told the people in charge. Not the teacher in the room, who could still do something about it.
+
+We'd been working on seeing. The problem was telling.
+
+What I learnt: Before improving the solution, check it's solving the right problem.
+
+### I thought we had it. A teacher didn't.
+
+We took our new ideas to a preschool teacher in Singapore. None of them would work, she said.
+
+- Ceiling lights
+- Minimap wristband
+- Phone alert
+
+We'd changed the question, but we were still guessing at the answer.
+
+### So I stopped guessing.
+
+I asked educators on Reddit one question: when is supervision hardest?
+
+33 replied. Hardly anyone mentioned lessons, which was what we'd been designing for. Almost half (16 of 33) named mealtimes and the rush from lunch to nap, when every adult already has their hands full.
+
+One of them wrote, "We don't need another app."
+
+What I learnt: Ask about the problem, not your idea.
+
+### That sentence made a lot of decisions for us.
+
+No app for teachers. Just a buzz on the wrist when a child has been somewhere risky for too long. It comes sooner when the teacher is busy, and later when they're free to handle it themselves.
+
+- Busy: 3 seconds
+- Free: 10 seconds
+
+I wrote the documentation, and kept checking what we built against what we'd heard. In a hackathon, there's always one more thing you could add.
+
+### What we ended up with was simpler, and better.
+
+We built a working prototype that follows movement on camera, recognises when a teacher has their hands full, and times the cue to match.
+
+The computer vision we started with was still there. Now it had a clear purpose, and everyone on the team could explain it in one sentence: help the teacher in the moment.
+
+We started by teaching a camera to look. What made it useful was listening to teachers.
+
+### It's 12:30. Nobody's watching the door.
+
+The [demo video](https://www.youtube.com/watch?v=UH0OkfFuR4E) is 2:51 long. The classroom footage is AI-generated. The tracking on top is Meerkat's.
+
+You can also [open the live demo](https://meerkat-lemon.vercel.app/), pick a clip and see what Meerkat notices.
