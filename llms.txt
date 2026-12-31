@@ -281,7 +281,7 @@ No app for teachers. Just a buzz on the wrist when a child has been somewhere ri
 - Busy: 3 seconds
 - Free: 10 seconds
 
-I wrote the documentation, and kept checking what we built against what we'd heard. In a hackathon, there's always one more thing you could add.
+In a hackathon, there's always one more thing you could add. My job was to keep checking what we built against what we'd heard.
 
 ### What we ended up with was simpler, and better.
 
