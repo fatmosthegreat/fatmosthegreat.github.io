@@ -235,7 +235,7 @@ I was there because I knew the cloud. What helped most was knowing what we could
 How a hackathon project went from watching preschools to helping the teachers in them.
 
 - Role: Product lead
-- When: HackRift, 2026
+- When: HackRift (Team Meerkat), 2026
 - Tools: Python, YOLOv8, OpenCV, Streamlit
 - [Demo video, 2:51](https://www.youtube.com/watch?v=UH0OkfFuR4E)
 - [Live demo](https://meerkat-lemon.vercel.app/)
