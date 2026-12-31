@@ -7,6 +7,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Getting decoys to compare notes · Amos Ng</title>
 <meta name="description" content="Three honeypots on AWS that learn from each other without sharing their logs.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amos Ng">
+<meta property="og:title" content="Getting decoys to compare notes">
+<meta property="og:description" content="Three honeypots on AWS that learn from each other without sharing their logs.">
+<meta property="og:url" content="https://fatmosthegreat.github.io/honeypot.html">
+<meta property="og:image" content="https://fatmosthegreat.github.io/img/preview-honeypot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Getting decoys to compare notes, by Amos Ng, with a honey pot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-honeypot-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon-honeypot.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-honeypot-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
@@ -245,8 +258,8 @@
   </div>
 
   <section class="col gap-m">
-    <p class="loud">I was once the newest person in the room. At the farm I had never deployed anything end to end. This time, I was the one who knew the cloud.</p>
-    <p class="gap-s">There were seven of us, and nobody else had worked with cloud before. So I designed the system we'd all build on.</p>
+    <p class="loud">Seven of us were building on AWS, and I was the only one who'd worked with cloud before.</p>
+    <p class="gap-s">So I designed the system we'd all build on.</p>
   </section>
 
   <section class="gap-l">
@@ -310,7 +323,7 @@
         <dt>Sharing what it learnt</dt><dd class="after"><span aria-hidden="true" id="after">86%</span><span class="sr">86%</span></dd>
       </dl>
       <div class="bar" aria-hidden="true"><i style="--v:0.86"></i><i style="--v:0.42"></i></div>
-      <p class="note">Attacks identified correctly in our local test, where each site had almost only its own kind of attack. Best method shown.</p>
+      <p class="note">Attacks identified correctly in our local test. Each site trained on one main kind of attack, plus some basic scanning. The 86% used FedProx, a method made for sites with very different data.</p>
     </div>
     <p class="col gap-m">Each site could now recognise attacks it had never seen itself.</p>
   </section>
@@ -333,9 +346,9 @@
     </dl></div>
     <div class="col gap-m">
       <p>But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging. FedProx, an established method that helps very different sites learn together, beat it.</p>
-      <p>So the answer wasn't to pick one. Used together, they gave us the best score, with the safety net still in place.</p>
+      <p>So the answer wasn't to pick one. Used together, they gave us the same 86%, with the safety net still in place.</p>
       <p class="learnt gap-m" data-cue="learnt"><small>What I learnt</small>Your idea doesn't have to win. It has to make the whole thing stronger.</p>
-      <p class="loud gap-m">On my first two projects, I was finding out what I could do. On this one, I got to decide what we didn't need to.</p>
+      <p class="loud gap-m">I was there because I knew the cloud. What helped most was knowing what we could leave out.</p>
     </div>
   </section>
 </main>

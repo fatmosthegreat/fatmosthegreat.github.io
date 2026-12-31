@@ -87,7 +87,7 @@ If I did it again, I'd ask before choosing. The format was fine. I'd just picked
 
 What I learnt: Design for what's needed, not for what seems right to you.
 
-They tested me on the cloud at the start. The part I use every day is the talking.
+They tested me on the cloud at the start. The part I kept was the talking.
 
 ---
 
@@ -107,7 +107,7 @@ It kept climbing.
 
 It settled 20% higher.
 
-What I learnt: Tech is there to solve real problems, not just to look polished.
+What I learnt: Technology should show what's real, not what we hoped to see.
 
 That earned me some trust, so I used it. The team wanted every sensor on one dashboard, visible from anywhere, and it wasn't running. I offered to help, and proposed putting it in the cloud.
 
@@ -143,7 +143,9 @@ Repeaters, placed to get a link out without drilling.
 
 A Pi in every greenhouse, all reporting to a central one that reconnected itself whenever the link dropped.
 
-Every stream merged into one.
+More than 50 sensors, merged into one stream.
+
+Servo motors on automatic triggers, so the farm could act on a reading, not just report it.
 
 And the strawberries came online.
 
@@ -152,6 +154,8 @@ What I learnt: The whole system counts, not just the code.
 ### We grew strawberries in Singapore.
 
 When a full-time team member joined, I showed him how it all worked, and how to fix it when it didn't.
+
+It's still running today.
 
 What I learnt: A system isn't finished when it works for you, but when the next person can run it without you.
 
@@ -169,9 +173,9 @@ Three honeypots on AWS that learn from each other without sharing their logs.
 - When: 2026
 - Tools: AWS (EKS, Lambda, Fargate, ECS, PrivateLink), Kubernetes, Flower
 
-I was once the newest person in the room. At the farm I had never deployed anything end to end. This time, I was the one who knew the cloud.
+Seven of us were building on AWS, and I was the only one who'd worked with cloud before.
 
-There were seven of us, and nobody else had worked with cloud before. So I designed the system we'd all build on.
+So I designed the system we'd all build on.
 
 ### One decoy only sees its own attackers.
 
@@ -202,7 +206,7 @@ What I learnt: Know what you're trying to prove, then build only that.
 - On its own: 42%
 - Sharing what it learnt: 86%
 
-Attacks identified correctly in our local test, where each site had almost only its own kind of attack. Best method shown.
+Attacks identified correctly in our local test. Each site trained on one main kind of attack, plus some basic scanning. The 86% used FedProx, a method made for sites with very different data.
 
 Each site could now recognise attacks it had never seen itself.
 
@@ -217,8 +221,8 @@ I tested it in a separate simulation, with a more even mix of attacks and one co
 
 But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging. FedProx, an established method that helps very different sites learn together, beat it.
 
-So the answer wasn't to pick one. Used together, they gave us the best score, with the safety net still in place.
+So the answer wasn't to pick one. Used together, they gave us the same 86%, with the safety net still in place.
 
 What I learnt: Your idea doesn't have to win. It has to make the whole thing stronger.
 
-On my first two projects, I was finding out what I could do. On this one, I got to decide what we didn't need to.
+I was there because I knew the cloud. What helped most was knowing what we could leave out.
