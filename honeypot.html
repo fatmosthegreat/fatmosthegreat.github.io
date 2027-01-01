@@ -192,12 +192,12 @@
 
   /* 4. Before and after */
   .score { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(20px, 7vw, 48px); align-items: end; }
-  .score dt { font-size: 16px; line-height: 1.35; color: var(--muted); grid-row: 1; } .score dd { grid-row: 2; font-weight: 500; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .score .before { font-size: clamp(44px, 13vw, 72px); color: var(--muted); padding-bottom: 0.1em; }
+  .score dt { font-size: 16px; line-height: 1.35; color: var(--muted); grid-row: 1; } .score dd { grid-row: 2; align-self: baseline; font-weight: 500; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score .before { font-size: clamp(44px, 13vw, 72px); color: var(--muted); }
   .score .after { font-size: clamp(70px, 25.5vw, 184px); color: var(--honey-ink); }
+  #after { display: inline-block; transform-origin: 0 86%; } /* grows from its baseline */
   /* Honey is too pale to write with on white, so there it is the block and the words are cut out of it. */
-  [data-theme="light"] .score .before { padding-bottom: 0.27em; }
-  [data-theme="light"] #after { display: inline-block; margin-top: 10px; padding: 0.02em 0.1em 0.04em 0.05em; border-radius: 0.06em; background: var(--honey); color: var(--bg); }
+  [data-theme="light"] #after { margin-top: 10px; padding: 0.02em 0.1em 0.04em 0.05em; border-radius: 0.06em; background: var(--honey); color: var(--bg); }
   [data-theme="light"] .yes span { padding: 0.1em 0.4em; margin-left: -0.15em; border-radius: 0.25em; background: linear-gradient(var(--honey), var(--honey)) no-repeat 0 / 100% 100%; color: var(--bg); transition: background-size 500ms var(--inout) 1200ms, color 300ms ease 1350ms; }
   [data-theme="light"] .yes rect { fill: var(--honey); stroke: var(--honey); transition: fill 300ms ease 1200ms, stroke 300ms ease 1200ms; } [data-theme="light"] .yes .tick { stroke: var(--bg); }
   [data-theme="light"].js .todo:not(.on) .yes span { background-size: 0 100%; color: var(--fg); } [data-theme="light"].js .todo:not(.on) .yes rect { fill: transparent; stroke: var(--fg); }
@@ -393,7 +393,14 @@
       dot.style.setProperty("--x", [-22, 14, -8, 24, -16, 6][k] + "px");
       site.querySelector(".decoy").append(dot);
     }));
-    $("after").textContent = "42%";
+    // The score counts up from 42%, and grows from the size of the 42% beside it.
+    const after = $("after"), size = (el) => parseFloat(getComputedStyle(el).fontSize);
+    const grow = (k) => {
+      const small = size(document.querySelector(".before")) / size(after);
+      after.textContent = Math.round(42 + 44 * k) + "%";
+      after.style.scale = small + (1 - small) * k;
+    };
+    grow(0);
 
     // Each scene starts as it comes into view, and returns how to finish it early.
     const play = (el) => { el.classList.add("on"); return () => el.classList.add("now"); };
@@ -406,11 +413,11 @@
         let id;
         const tick = (t) => {
           const k = Math.max(0, Math.min(1, (t - t0) / 1500));
-          $("after").textContent = Math.round(42 + 44 * (1 - (1 - k) ** 3)) + "%";
+          grow(1 - (1 - k) ** 3);
           if (k < 1) id = requestAnimationFrame(tick);
         };
         id = requestAnimationFrame(tick);
-        return () => { cancelAnimationFrame(id); $("after").textContent = "86%"; done(); };
+        return () => { cancelAnimationFrame(id); grow(1); done(); };
       },
       // The sites agree; one goes bad and drags the average; the middle value takes over.
       odd: (el) => {
