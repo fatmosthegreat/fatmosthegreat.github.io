@@ -30,6 +30,15 @@
     const { x, y, width, height } = element.getBoundingClientRect();
     return { x: x + width / 2, y: y + height / 2 };
   };
+  const layBlurredCopy = () => {
+    const page = document.querySelector("main");
+    const copy = page?.cloneNode(true);
+    if (!(copy instanceof HTMLElement)) return;
+    copy.removeAttribute("id");
+    copy.className = "blurred";
+    copy.inert = true; // for the eye only
+    page?.after(copy);
+  };
   addEventListener("DOMContentLoaded", () => {
     const link = document.querySelector(".see");
     if (!link || !document.documentElement.classList.contains("new")) return;
@@ -39,6 +48,7 @@
     const distances = words.map((word) => Math.hypot(middle(word).x - from.x, middle(word).y - from.y));
     const furthest = Math.max(...distances);
     words.forEach((word, i) => word.style.setProperty("--wait", `${Math.round((700 * (distances[i] ?? 0)) / furthest)}ms`));
+    layBlurredCopy();
     document.documentElement.classList.replace("new", "focus");
   });
 
@@ -47,6 +57,7 @@
     if (target instanceof Element) target.closest(".name")?.parentElement?.classList.toggle("hi");
   });
   addEventListener("animationend", ({ animationName }) => {
+    if (animationName === "blurred") document.querySelector(".blurred")?.remove();
     if (animationName === "greet") document.querySelector(".hi")?.classList.remove("hi");
   });
 }
