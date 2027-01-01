@@ -74,35 +74,15 @@ const bloom = (event) => {
   setTimeout(() => wash.remove(), 560);
 };
 
-/** @param {Element | null} link Gives the menu a link's colour, or takes it back. menu.css decides when it shows. */
+// In light mode the menu takes the colour of the link under the cursor, finger or keyboard.
+/** @param {Element | null} link */
 const flood = (link) => {
   const own = link && getComputedStyle(link);
   root.style.setProperty("--flood", own && (own.getPropertyValue("--fill") || own.getPropertyValue("--accent")));
 };
-// A finger has its own way in, below.
-addEventListener("pointerover", (event) => event.pointerType === "touch" || flood(hit(event, "#menu .ln")));
+addEventListener("pointerover", (event) => flood(hit(event, "#menu .ln")));
 addEventListener("focusin", (event) => flood(hit(event, "#menu .ln:focus-visible")));
-
-// Under a finger the colour pours out from the link until it fills the menu, and only then does the link open.
-const still = matchMedia("(prefers-reduced-motion: reduce)");
-let touched = false;
-/** @param {HTMLElement} link @param {MouseEvent} event */
-const pour = (link, { clientX, clientY }) => {
-  flood(link);
-  root.style.setProperty("--pour-at", `${clientX}px ${clientY}px`);
-  link.classList.add("poured");
-  setTimeout(() => link.click(), 440); // "poured" lets this click through
-};
-addEventListener("click", (event) => {
-  const link = hit(event, "#menu .ln:not(.poured, [aria-current])");
-  if (!(touched && link instanceof HTMLElement) || still.matches) return;
-  event.preventDefault();
-  pour(link, event);
-});
-document.addEventListener("visibilitychange", () => {
-  document.querySelector(".poured")?.classList.remove("poured"); // on leaving, so that coming back finds the menu as it was
-  flood(null);
-});
+document.addEventListener("visibilitychange", () => flood(null)); // on leaving, so that coming back finds the menu as it was
 
 addEventListener("click", (event) => {
   const on = hit(event, ".see, #menu, [aria-current]");
@@ -128,7 +108,6 @@ addEventListener("pointermove", (event) => {
 root.addEventListener("mouseleave", () => menu.kind === "parting" && close());
 addEventListener("pointerdown", (event) => {
   startX = event.clientX;
-  touched = event.pointerType === "touch";
   root.classList.remove("first");
   bloom(event);
 });
