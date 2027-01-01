@@ -28,26 +28,26 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
   .lede { font-size: 28px; }
 }
 
-/* Arrival, on a fresh visit: a loose bulb. The first link flickers in the dark and lights the words around it, then it
-   holds, and the light spreads over the page. --lit is how far it reaches from the link, whose middle is at --x, --y. */
+/* Arrival, on a fresh visit: a lantern behind the first link. It fades up in the dark, swaying, and swells to its
+   brightest; only then does it reach the rest of the page. Nothing flashes, as that can trigger seizures.
+   --lit is how far it reaches, --glow how bright it is, --sway how far it swings. --x, --y is the middle of the link. */
 @property --lit { syntax: "<length>"; inherits: true; initial-value: 70rem; }
-.new main {
-  --x: calc(10.8 * clamp(18px, 5.4vw, 24px)); --y: calc((100% + 48px - var(--foot)) / 2 - 58px);
-  mask: radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.08) calc(var(--lit) + 9rem)); animation: light 2600ms backwards;
+@property --glow { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sway { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.new .sheet {
+  --hot: #FFF1CF; --x: calc(10.8 * clamp(18px, 5.4vw, 24px) + var(--sway)); --y: calc((100% + 48px - var(--foot)) / 2 - 58px);
+  background-image: radial-gradient(circle at calc(max(24px, 50% - 17rem) + var(--x)) var(--y), rgb(255 178 84 / calc(0.5 * var(--glow))), rgb(255 160 70 / calc(0.16 * var(--glow))) 6rem, transparent calc(8rem + 9rem * var(--glow)));
+  animation: lantern 3400ms backwards;
 }
-@media (min-width: 900px) { .new main { --x: 302px; --y: calc((100% + 72px - var(--foot)) / 2 - 53px); } }
-.new .see { --hot: #FFF1CF; animation: bulb 2600ms backwards; }
-[data-theme="light"].new .see { --hot: #6B3F00; } /* white would vanish on white, so there it glows around dark letters */
-@keyframes light {
-  0%, 15%, 21%, 32% { --lit: -9rem; animation-timing-function: step-end; }
-  18% { --lit: -2rem; animation-timing-function: step-end; }
-  27% { --lit: 0rem; animation-timing-function: step-end; }
-  37% { --lit: 2rem; animation-timing-function: ease-out; }
-  55% { --lit: 1rem; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
-}
-@keyframes bulb {
-  0%, 15%, 21%, 32% { color: var(--muted); animation-timing-function: step-end; }
-  18%, 27% { color: var(--hot); text-shadow: 0 0 14px rgb(255 196 84 / 0.5); animation-timing-function: step-end; }
-  37%, 60% { color: var(--hot); text-shadow: 0 0 24px rgb(255 196 84 / 0.85); }
+[data-theme="light"].new .sheet { --hot: #6B3F00; } /* white would vanish on white, so there it glows around dark letters */
+@media (min-width: 900px) { .new .sheet { --x: calc(302px - 1rem + var(--sway)); --y: calc((100% + 72px - var(--foot)) / 2 - 53px); } }
+.new main { mask: radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.5) calc(var(--lit) + 3.5rem), rgb(0 0 0 / 0.18) calc(var(--lit) + 7rem), rgb(0 0 0 / 0.05) calc(var(--lit) + 12rem)); }
+.new .see { color: color-mix(in srgb, var(--hot) calc(100% * var(--glow)), var(--pop)); text-shadow: 0 0 calc(26px * var(--glow)) rgb(255 190 84 / var(--glow)); }
+@keyframes lantern {
+  0% { --lit: -12rem; --glow: 0; --sway: -14px; animation-timing-function: ease-in-out; }
+  26% { --lit: -5rem; --glow: 0.4; --sway: 12px; animation-timing-function: ease-in-out; }
+  46% { --lit: -4rem; --glow: 0.5; --sway: -7px; animation-timing-function: ease-in-out; }
+  64% { --lit: 0rem; --glow: 1; --sway: 0px; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7); }
+  82% { --lit: 30rem; --glow: 0.9; animation-timing-function: ease-out; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
