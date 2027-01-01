@@ -20,7 +20,7 @@ export const horses = [
     white: ["near-hind", "far-hind", "tall", "blaze"],
   },
   {
-    number: 7,
+    number: 8,
     colours: {
       coat: "#5E2F1F", far: "#3E1F15", shine: "#8C4E34", points: "#211A19", edge: "#6B534B",
       silk: "#F5CB2E", sleeves: "#F5CB2E", cap: "#F5CB2E", shade: "#96710F", spots: "#1D1D20", tops: "#F4F2EE",
