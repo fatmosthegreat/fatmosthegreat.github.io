@@ -310,7 +310,7 @@
       </div>
     </div></figure>
     <p class="col gap-m">That's the idea, and this is the system I designed for it on AWS.</p>
-    <figure class="wide gap-m" role="img" aria-label="In each of three organisations, a honeypot on Amazon EKS sends logs to processing on AWS Lambda, which sends features to local training on AWS Fargate. Each organisation has its own VPC. Only model weights leave, crossing over AWS PrivateLink to the coordinator's separate VPC, where they reach an aggregator on Amazon ECS. The shared model comes back to every organisation."><div class="arch" id="arch" data-cue="share" data-at="0.65" data-loop>
+    <figure class="wide gap-m" role="img" aria-label="In each of three organisations, a honeypot on Amazon EKS sends logs to processing on AWS Lambda, which sends features to local training on AWS Fargate. Each organisation has its own VPC. Only model weights leave, crossing over AWS PrivateLink to the coordinator's separate VPC, where they reach an aggregator on Amazon ECS. The shared model comes back to every organisation."><div class="arch" id="arch" data-cue="share" data-at="0.7" data-loop>
       <div class="zone"><p>Each organisation, in its own VPC. Three in all.</p><div class="flow">
         <div class="node" style="--k:0"><b>Honeypot</b><span>Amazon EKS</span></div><div class="pipe " style="--k:1"><i></i><span>Logs</span></div><div class="node" style="--k:2"><b>Log processing</b><span>AWS Lambda</span></div><div class="pipe " style="--k:3"><i></i><span>Features</span></div><div class="node" style="--k:4"><b>Local training</b><span>AWS Fargate</span></div>
       </div></div>
