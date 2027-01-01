@@ -15,7 +15,6 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .spec a { padding-block: 14px; color: inherit; text-decoration: none; cursor: default; } /* a secret: each word leads to the story behind it, and nothing gives it away */
 .lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
 .lede .ln { --accent: var(--pop); color: color-mix(in srgb, var(--pop) 40%, var(--muted)); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
-@media (max-width: 899px) { .lede > * { display: inline-block; } .lede > .see { line-height: 1.3; } } /* whole blocks, so a phone can animate them cheaply */
 .lede .see { color: var(--pop); } /* the way to the case studies comes first */
 
 /* One screen, nothing to scroll to on a phone. Short screens still need it, and so does the menu without JavaScript. */
@@ -40,19 +39,9 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 @keyframes greet { from, to { translate: 0 100px; } 16%, 82% { translate: 0; } }
 @keyframes wave { 25% { rotate: 16deg; } 75% { rotate: -9deg; } }
 
-/* Arrival, on a fresh visit: the first link comes into focus alone, then a soft glow rises behind it and the rest follows.
-   Only opacity and blur move, each on its own block, so the graphics chip does the work and phones stay smooth.
-   Nothing flashes, as that can trigger seizures. */
-.new .see { animation: focus 900ms ease-out backwards; }
-.new .lede span { animation: focus 1100ms 750ms ease-out backwards; }
-.new :is(.spec, .sign) { animation: focus 1200ms 1050ms ease-out backwards; }
-@keyframes focus { from { opacity: 0; filter: blur(6px); } }
-.new .sheet::before {
-  --y: calc(50% - 1.5 * 1.5 * var(--size)); /* the link's line: the first of four on a phone, of three on a laptop */
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at calc(max(24px, 50% - var(--half)) + 10.8 * var(--size)) var(--y), rgb(255 226 178 / 0.13), rgb(255 226 178 / 0.05) 9rem, transparent 22rem);
-  animation: glow 2200ms 500ms ease-in-out;
-}
-@media (min-width: 900px) { .new .sheet::before { --y: calc(50% - 1.5 * var(--size)); } }
-@keyframes glow { 45% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
+/* Arrival, on a fresh visit: the page comes into focus outwards from the first link. home.js sets each word's --wait by its distance. */
+.new main { visibility: hidden; } /* until the words are measured */
+.focus :is(.word, .lede .ln, .sign) { animation: focus 800ms var(--wait, 0ms) ease-out backwards; }
+.word { margin: -16px; padding: 16px; pointer-events: none; } /* room for the blur, which Safari cuts off at the edge */
+@keyframes focus { from { opacity: 0; filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
