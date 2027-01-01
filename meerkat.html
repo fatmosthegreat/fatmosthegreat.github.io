@@ -88,7 +88,7 @@
   /* 2. Seeing, then telling: the highlight moves from one to the other */
   .shift { position: relative; display: grid; font: 800 clamp(62px, 18.5vw, 88px)/1 var(--head); letter-spacing: -0.05em; isolation: isolate; }
   .shift span { padding: 0.1em 0.2em 0.18em; height: 1.28em; }
-  .shift::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 1.28em; border-radius: 0.24em; background: var(--saffron); transform: translateY(100%); transition: transform 700ms cubic-bezier(0.7, 0, 0.2, 1) 200ms; }
+  .shift::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 1.28em; border-radius: 0.24em; background: var(--saffron); transform: translateY(100%); transition: transform 700ms cubic-bezier(0.7, 0, 0.2, 1) 800ms; }
   .js .shift:not(.on)::before { transform: none; }
 
   /* What I learnt: the two things worth remembering get a whole band each */
@@ -253,7 +253,7 @@
         <p>We'd been working on seeing, but the problem was telling.</p>
       </div>
     </div>
-    <div class="in gap" aria-hidden="true"><div class="shift" data-cue data-at="0.85"><span>Seeing</span><span>Telling</span></div></div>
+    <div class="in gap" aria-hidden="true"><div class="shift" data-cue data-at="0.55"><span>Seeing</span><span>Telling</span></div></div>
   </section>
 
   <section class="band learnt saffron"><div class="in"><small>What I learnt</small><p class="big">Before improving the solution, check it's solving the right problem.</p></div></section>
