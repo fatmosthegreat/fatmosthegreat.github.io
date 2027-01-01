@@ -30,12 +30,12 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 }
 
 /* Tap the name: a hand comes up from behind the line and waves, and the signature says hi. home.js adds "hi" until it is over. */
-.hand { position: absolute; right: 14px; bottom: 100%; overflow: visible; color: var(--fg); clip-path: inset(-20px -30px 0); transform-origin: 50% 100%; visibility: hidden; }
-.hand path { transform-origin: 50% 100%; }
+.hand { position: absolute; right: 12px; bottom: 100%; overflow: visible; clip-path: inset(-20px -30px 0); visibility: hidden; }
+.hand g { transform-origin: 32px 80px; }
 .greeting { opacity: 0; transition: opacity 300ms; }
 .hi .greeting { opacity: 1; }
 .hi .hand { visibility: visible; }
-.hi .hand path { animation: greet 2400ms var(--ease), wave 460ms 380ms ease-in-out 3; }
+.hi .hand g { animation: greet 2400ms var(--ease), wave 460ms 380ms ease-in-out 3; }
 @keyframes greet { from, to { translate: 0 100px; } 16%, 82% { translate: 0; } }
 @keyframes wave { 25% { rotate: 16deg; } 75% { rotate: -9deg; } }
 
