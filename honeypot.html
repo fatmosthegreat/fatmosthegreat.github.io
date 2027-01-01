@@ -361,9 +361,10 @@
       <div class="mine"><dt>My strategy</dt><dd>98%</dd><dd class="bar" aria-hidden="true"><i style="--v:0.98"></i></dd></div>
     </dl></div>
     <div class="col gap-m">
-      <p>But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging, and FedProx beat it.</p>
-      <p>So we used both, and together they gave us the same 86%, with the safety net still in place.</p>
-      <p class="learnt gap-m" data-cue="learnt"><small>What I learnt</small>Your idea doesn't have to win to make the whole thing stronger.</p>
+      <p>Always taking the middle value would be safer, but it has a cost. Each site sees different attacks, so an honest site learning something new can look like a bad one, and the middle value would throw out what it learnt.</p>
+      <p>So I made averaging the default, and only switch when one site is far from the rest. That relies on most sites being sound, which is a fair bet when they've chosen to work together.</p>
+      <p>We paired it with FedProx, which helps sites with very different data, and kept the same 86%.</p>
+      <p class="learnt gap-m" data-cue="learnt"><small>What I learnt</small>Every safeguard costs something, so decide which risks are worth paying for.</p>
       <p class="loud gap-m">I was there because I knew the cloud, but what helped most was knowing what we could leave out.</p>
     </div>
   </section>

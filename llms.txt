@@ -229,11 +229,13 @@ I tested it in a separate simulation, with a more even mix of attacks and one co
 - Plain averaging: 78%
 - My strategy: 98%
 
-But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging, and FedProx beat it.
+Always taking the middle value would be safer, but it has a cost. Each site sees different attacks, so an honest site learning something new can look like a bad one, and the middle value would throw out what it learnt.
 
-So we used both, and together they gave us the same 86%, with the safety net still in place.
+So I made averaging the default, and only switch when one site is far from the rest. That relies on most sites being sound, which is a fair bet when they've chosen to work together.
 
-What I learnt: Your idea doesn't have to win to make the whole thing stronger.
+We paired it with FedProx, which helps sites with very different data, and kept the same 86%.
+
+What I learnt: Every safeguard costs something, so decide which risks are worth paying for.
 
 I was there because I knew the cloud, but what helped most was knowing what we could leave out.
 
