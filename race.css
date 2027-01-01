@@ -1,7 +1,7 @@
 /* Tap the line above the name: it drops, a starting gate and a winning post rise, and a horse runs the length of it.
    race.js adds "race" until the horse is gone. --u is one centimetre of horse, and a drawing is 400 by 310 of them. */
-.sign { --u: 0.2px; --drop: calc(330 * var(--u)); --fall: 700ms cubic-bezier(0.45, 0, 0.2, 1); transition: translate var(--fall); }
-@media (min-width: 900px) { .sign { --u: 0.3px; } }
+.sign { --u: 0.15px; --drop: calc(330 * var(--u)); --fall: 700ms cubic-bezier(0.45, 0, 0.2, 1); transition: translate var(--fall); }
+@media (min-width: 900px) { .sign { --u: 0.25px; } }
 .line { position: absolute; inset: -28px 0 auto; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
 .line:focus-visible { outline: 2px solid currentColor; border-radius: 2px; }
 
@@ -12,13 +12,13 @@
 }
 .track i { --length: calc(100cqi - 48px); position: absolute; bottom: 0; background-size: 100%; }
 .gate, .post { translate: 0 var(--drop); transition: translate var(--fall); }
-.gate { left: calc(24px + 0.2 * var(--length) - 170 * var(--u)); width: calc(340 * var(--u)); height: calc(294 * var(--u)); background-image: url(img/race-gate-front.svg); }
+.gate { left: calc(24px + 0.15 * var(--length) - 170 * var(--u)); width: calc(340 * var(--u)); height: calc(294 * var(--u)); background-image: url(img/race-gate-front.svg); }
 .gate.back { background-image: url(img/race-gate-back.svg); }
 .gate::after {
   content: ""; position: absolute; left: 90.6%; bottom: calc(40 * var(--u)); width: calc(110 * var(--u)); height: calc(200 * var(--u));
   background: url(img/race-gate-door.svg) 0 0 / 100%; transform-origin: 0; scale: 0.07 1; transition: scale 150ms;
 }
-.post { left: calc(24px + 0.8 * var(--length) - 50 * var(--u)); width: calc(100 * var(--u)); height: calc(330 * var(--u)); background-image: url(img/race-post.svg); }
+.post { left: calc(24px + 0.85 * var(--length) - 50 * var(--u)); width: calc(100 * var(--u)); height: calc(330 * var(--u)); background-image: url(img/race-post.svg); }
 .horse, .jockey { --w: calc(400 * var(--u)); --h: calc(310 * var(--u)); left: 0; width: var(--w); height: var(--h); }
 .horse { translate: -100%; }
 .jockey { visibility: hidden; }
@@ -31,15 +31,15 @@
   .race .gate::after { scale: 1; transition-delay: 5.9s; }
   .race .track .horse {
     background: url(img/race-horse.svg) 0 0 / 1200%;
-    animation: enter 3.6s 0.9s linear both, stride 1s 0.9s steps(12) infinite, settle 1.5s 4.5s step-end, run 5.2s 6s linear forwards, gallop 0.56s 6s steps(12) infinite;
+    animation: enter 3.6s 0.9s linear both, stride 1s 0.9s steps(12) infinite, settle 1.5s 4.5s step-end, run 5.2s 6s linear forwards, gallop 0.6s 6s steps(12) infinite;
   }
-  .race .track .jockey { background: url(img/race-jockey.svg) 0 0 / 1200%; animation: ride 5.2s 6s step-end forwards, stride 0.56s 6s steps(12) infinite; }
+  .race .track .jockey { background: url(img/race-jockey.svg) 0 0 / 1200%; animation: ride 5.2s 6s step-end forwards, stride 0.6s 6s steps(12) infinite; }
 }
-@keyframes enter { from { translate: calc(-360 * var(--u)); } to { translate: calc(24px + 0.2 * var(--length) - 245 * var(--u)); } }
-/* 58% is the winning post, whatever the screen. */
+@keyframes enter { from { translate: calc(-360 * var(--u)); } to { translate: calc(24px + 0.15 * var(--length) - 245 * var(--u)); } }
+/* 66% is the winning post, whatever the screen. */
 @keyframes run {
-  from { translate: calc(24px + 0.2 * var(--length) - 245 * var(--u)); animation-timing-function: cubic-bezier(0.3, 0.15, 0.7, 0.68); }
-  58% { translate: calc(24px + 0.8 * var(--length) - 208 * var(--u)); }
+  from { translate: calc(24px + 0.15 * var(--length) - 245 * var(--u)); animation-timing-function: cubic-bezier(0.3, 0.15, 0.7, 0.68); }
+  66% { translate: calc(24px + 0.85 * var(--length) - 208 * var(--u)); }
   to { translate: calc(100cqi - 20 * var(--u)); }
 }
 @keyframes stride { from { background-position-x: 0; } to { background-position-x: calc(-12 * var(--w)); } }
@@ -58,12 +58,12 @@
   from { background-position-y: 0; }
   10% { background-position-y: calc(-1 * var(--h)); }
   12% { background-position-y: calc(-2 * var(--h)); }
-  36% { background-position-y: calc(-3 * var(--h)); }
-  41% { background-position-y: calc(-4 * var(--h)); }
-  46% { background-position-y: calc(-5 * var(--h)); }
-  58% { background-position-y: calc(-6 * var(--h)); }
-  60% { background-position-y: calc(-7 * var(--h)); }
-  62% { background-position-y: calc(-8 * var(--h)); }
-  65% { background-position-y: calc(-9 * var(--h)); }
-  68%, to { background-position-y: calc(-10 * var(--h)); }
+  42% { background-position-y: calc(-3 * var(--h)); }
+  48% { background-position-y: calc(-4 * var(--h)); }
+  54% { background-position-y: calc(-5 * var(--h)); }
+  66% { background-position-y: calc(-6 * var(--h)); }
+  67% { background-position-y: calc(-7 * var(--h)); }
+  68.5% { background-position-y: calc(-8 * var(--h)); }
+  70% { background-position-y: calc(-9 * var(--h)); }
+  72%, to { background-position-y: calc(-10 * var(--h)); }
 }
