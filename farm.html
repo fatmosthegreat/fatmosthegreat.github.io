@@ -69,7 +69,7 @@
   .sprout .l { fill: #5FA86B; transform-origin: 32px 54px; } .sprout .r { fill: var(--green); transform-origin: 33px 36px; }
   .js .sprout .stem { animation: stem 700ms var(--out) both; }
   .js .sprout .lf { animation: leaf 900ms var(--out) 350ms both; } .js .sprout .r { animation-delay: 520ms; }
-  @keyframes stem { from { stroke-dashoffset: 1; } }
+  @keyframes stem { from { stroke-dashoffset: 1; opacity: 0; } } /* a round cap would show as a dot */
   @keyframes leaf { from { opacity: 0; transform: scale(0.4) rotate(14deg); } }
   .meta { margin-top: 1.5rem; font-size: 15px; color: var(--muted); }
 
