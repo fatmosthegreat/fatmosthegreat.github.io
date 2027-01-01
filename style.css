@@ -28,17 +28,30 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
   .lede { font-size: 28px; }
 }
 
-/* Arrival, on a fresh visit: the first link brightens, and its light spreads to the rest of the words. Nothing flashes, as
-   that can trigger seizures. --lit is how far the light reaches from the middle of the link, at --x, --y. */
-@property --lit { syntax: "<length>"; inherits: false; initial-value: 1120px; } /* in px: rem is not allowed here, and the light would jump */
-.new main {
-  --x: calc(10.8 * clamp(18px, 5.4vw, 24px)); --y: calc(50% - 1.5 * 1.45 * clamp(18px, 5.4vw, 24px));
-  mask: radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.5) calc(var(--lit) + 4rem), rgb(0 0 0 / 0.15) calc(var(--lit) + 9rem), transparent calc(var(--lit) + 15rem));
-  animation: light 2400ms backwards;
+/* Arrival, on a fresh visit: the first link stands alone, then its light spreads in a soft glow and reveals the rest.
+   Nothing flashes, as that can trigger seizures. --on is the link by itself, --lit how far its light reaches, --glow how
+   bright the glow is, and --haze and --blur how out of focus the link and the rest are. --x, --y is the middle of the link. */
+@property --on { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --lit { syntax: "<length>"; inherits: true; initial-value: 1120px; } /* in px: rem is not allowed here, and the light would jump */
+@property --haze { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --blur { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --glow { syntax: "<number>"; inherits: true; initial-value: 0; }
+.new .sheet {
+  --size: clamp(18px, 5.4vw, 24px); --x: calc(10.8 * var(--size)); --y: calc(50% - 1.5 * 1.45 * var(--size));
+  background-image: radial-gradient(circle at calc(max(24px, 50% - 17rem) + var(--x)) var(--y), rgb(255 226 178 / calc(0.13 * var(--glow))), rgb(255 226 178 / calc(0.05 * var(--glow))) 9rem, transparent 22rem);
+  animation: spread 3000ms backwards;
 }
-@media (min-width: 900px) { .new main { --x: 302px; --y: calc(50% - 1.45 * 28px); } }
-@keyframes light {
-  0% { --lit: -15rem; animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
-  55% { --lit: 0rem; animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1); }
+@media (min-width: 900px) { .new .sheet { --size: 28px; --x: calc(302px - 1rem); --y: calc(50% - 1.45 * var(--size)); } .new main { --x: 302px; } }
+.new main {
+  mask: linear-gradient(90deg, transparent, rgb(0 0 0 / var(--on)) 6% 94%, transparent) calc(var(--x) - 5.4 * var(--size)) var(--y) / calc(10.8 * var(--size)) calc(1.7 * var(--size)) no-repeat,
+    radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.5) calc(var(--lit) + 4rem), rgb(0 0 0 / 0.15) calc(var(--lit) + 9rem), transparent calc(var(--lit) + 15rem));
+}
+.new .see { filter: blur(var(--haze)); }
+.new :is(.spec, .lede span, .sign) { filter: blur(var(--blur)); }
+@keyframes spread {
+  0% { --on: 0; --haze: 9px; --blur: 9px; --lit: -15rem; --glow: 0; animation-timing-function: ease-out; }
+  30% { --on: 1; --haze: 0px; --blur: 9px; --lit: -15rem; --glow: 0; animation-timing-function: ease-in-out; }
+  65% { --blur: 4px; --lit: 1rem; --glow: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.5, 1); }
+  90% { --blur: 0px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
