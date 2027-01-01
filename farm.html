@@ -92,14 +92,15 @@
   .js .photo:not(.on) img { transform: scale(1.07); }
 
   /* 2. Errors: each one dims as it's fixed, and another turns up */
-  .bugs { display: grid; gap: 9px; }
-  .bugs i { height: 9px; border-radius: 5px; background: var(--line); width: var(--w); margin-left: var(--x); }
-  .bugs i:last-child { background: var(--fg); }
+  /* Lines of code in an editor's own colours: keyword, function, name, text, type, comment */
+  .bugs { --kw: #C586C0; --fn: #DCDCAA; --id: #9CDCFE; --tx: #CE9178; --ty: #4EC9B0; --no: #6A9955; display: grid; gap: 9px; }
+  [data-theme="light"] .bugs { --kw: #B12FD0; --fn: #B58A1B; --id: #2F6FE0; --tx: #D1493F; --ty: #1D97A8; --no: #58A55C; }
+  .bugs i { display: flex; gap: 7px; height: 9px; width: var(--w); margin-left: var(--x); }
+  .bugs b { flex: var(--n); border-radius: 5px; background: var(--c); }
   .js .bugs:not(.on) i { opacity: 0; }
-  .js .bugs.on i { animation: bug 620ms ease both; animation-delay: calc(var(--k) * 130ms); }
-  .js .bugs.on i:last-child { animation-name: bug-last; }
-  @keyframes bug { from { opacity: 0; transform: translateX(-10px); background: var(--fg); } 25%, 45% { opacity: 1; transform: none; background: var(--fg); } to { opacity: 1; background: var(--line); } }
-  @keyframes bug-last { from { opacity: 0; transform: translateX(-10px); } }
+  .js .bugs.on i { animation: bug 280ms ease both; } .js .bugs.on b { animation: colour 620ms ease both; } .js .bugs.on :is(i, b) { animation-delay: calc(var(--k) * 130ms); }
+  @keyframes bug { from { opacity: 0; transform: translateX(-10px); } }
+  @keyframes colour { 0%, 45% { background: var(--fg); } }
   .narrow { display: grid; gap: 9px; }
   .narrow i { height: 9px; border-radius: 5px; background: var(--fg); clip-path: inset(0 calc((100% - var(--w)) / 2) round 5px); transition: clip-path 800ms var(--inout); transition-delay: calc(var(--k) * 60ms); }
   .js .narrow:not(.on) i { clip-path: inset(0 0 round 5px); }
@@ -130,7 +131,7 @@
   .split { display: grid; gap: 3rem; align-items: start; margin-top: 7.5rem; /* room for the bottom of the hourglass */ }
   .phone { position: relative; width: min(100%, 290px); margin-inline: auto; padding: 46px 14px 54px; border: 1.5px solid var(--line); border-radius: 42px; background: var(--screen); }
   .phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 16px; margin-left: -37px; border-radius: 9px; background: var(--line); }
-  .phone .glow { position: absolute; inset: -34%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 26%, transparent), transparent); transition: opacity 1400ms ease, transform 1400ms var(--out); pointer-events: none; }
+  .phone .glow { position: absolute; inset: -46%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 55%, transparent), color-mix(in srgb, var(--green) 20%, transparent) 55%, transparent); transition: opacity 1400ms ease, transform 1400ms var(--out); pointer-events: none; }
   .phone .screen { display: grid; gap: 10px; transition: opacity 500ms ease; }
   .js :is(.phone:not(.on), .split:not(.lit) .phone) .screen { opacity: 0; }
   .js :is(.phone:not(.on), .split:not(.lit) .phone) .glow { opacity: 0; transform: scale(0.8); }
@@ -273,7 +274,16 @@
     <h2 class="col">Then came weeks of Docker errors.</h2>
     <p class="col gap-s">I worked through documentation and forums. Fix one, find another. Eventually my lead was ready to call it.</p>
     <div class="wide bugs gap-m" data-cue aria-hidden="true">
-      <i style="--k:0;--w:62%;--x:0%"></i><i style="--k:1;--w:44%;--x:6%"></i><i style="--k:2;--w:78%;--x:6%"></i><i style="--k:3;--w:35%;--x:12%"></i><i style="--k:4;--w:70%;--x:0%"></i><i style="--k:5;--w:52%;--x:6%"></i><i style="--k:6;--w:84%;--x:6%"></i><i style="--k:7;--w:40%;--x:0%"></i><i style="--k:8;--w:66%;--x:12%"></i><i style="--k:9;--w:48%;--x:0%"></i>
+      <i style="--k:0;--w:62%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:3;--c:var(--id)"></b></i>
+      <i style="--k:1;--w:44%;--x:6%"><b style="--n:4;--c:var(--id)"></b><b style="--n:3;--c:var(--ty)"></b><b style="--n:2;--c:var(--id)"></b></i>
+      <i style="--k:2;--w:78%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:6;--c:var(--tx)"></b></i>
+      <i style="--k:3;--w:35%;--x:12%"><b style="--n:1;--c:var(--no)"></b></i>
+      <i style="--k:4;--w:70%;--x:0%"><b style="--n:3;--c:var(--kw)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--ty)"></b></i>
+      <i style="--k:5;--w:52%;--x:6%"><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:3;--c:var(--tx)"></b></i>
+      <i style="--k:6;--w:84%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--id)"></b><b style="--n:1;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:5;--c:var(--tx)"></b></i>
+      <i style="--k:7;--w:40%;--x:0%"><b style="--n:1;--c:var(--no)"></b></i>
+      <i style="--k:8;--w:66%;--x:12%"><b style="--n:3;--c:var(--id)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--tx)"></b></i>
+      <i style="--k:9;--w:48%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--ty)"></b><b style="--n:3;--c:var(--id)"></b></i>
     </div>
     <p class="col loud gap-m">If we stopped there, I was going back to calibrating sensors.</p>
     <p class="col gap-m">But the errors were narrowing. I asked to keep going.</p>
