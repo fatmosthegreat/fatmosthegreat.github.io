@@ -78,6 +78,16 @@ addEventListener("click", (event) => {
   if (on) event.preventDefault();
   show({ kind: on?.matches(".see") ? "open" : "closed" });
 });
+// iPhones may never send a click for a tap beside the menu, so a touch there closes it at once.
+addEventListener(
+  "touchstart",
+  (event) => {
+    if (menu.kind !== "open" || hit(event, "#menu")) return;
+    event.preventDefault();
+    close();
+  },
+  { passive: false },
+);
 addEventListener("keydown", ({ key }) => key === "Escape" && close());
 addEventListener("pointermove", (event) => {
   if (event.pointerType !== "mouse") swipe(event);
