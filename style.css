@@ -15,6 +15,7 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .spec a { padding-block: 14px; color: inherit; text-decoration: none; cursor: default; } /* a secret: each word leads to the story behind it, and nothing gives it away */
 .lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
 .lede .ln { --accent: var(--pop); color: color-mix(in srgb, var(--pop) 40%, var(--muted)); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
+@media (max-width: 899px) { .lede > * { display: inline-block; } .lede > .see { line-height: 1.3; } } /* whole blocks, so a phone can animate them cheaply */
 .lede .see { color: var(--pop); } /* the way to the case studies comes first */
 
 /* One screen, nothing to scroll to on a phone. Short screens still need it, and so does the menu without JavaScript. */
@@ -39,31 +40,19 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 @keyframes greet { from, to { translate: 0 100px; } 16%, 82% { translate: 0; } }
 @keyframes wave { 25% { rotate: 16deg; } 75% { rotate: -9deg; } }
 
-/* Arrival, on a fresh visit: the first link stands alone, then its light spreads in a soft glow and reveals the rest.
-   Nothing flashes, as that can trigger seizures. --on is the link by itself, --lit how far its light reaches, --glow how
-   bright the glow is, and --haze and --blur how out of focus the link and the rest are. --x, --y is the middle of the link. */
-@property --on { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --lit { syntax: "<length>"; inherits: true; initial-value: 1120px; } /* in px: rem is not allowed here, and the light would jump */
-@property --haze { syntax: "<length>"; inherits: true; initial-value: 0px; }
-@property --blur { syntax: "<length>"; inherits: true; initial-value: 0px; }
-@property --rest { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --glow { syntax: "<number>"; inherits: true; initial-value: 0; }
-.new .sheet {
-  --x: calc(10.8 * var(--size)); --y: calc(50% - 1.5 * 1.5 * var(--size)); /* four lines on a phone, three on a laptop */
-  background-image: radial-gradient(circle at calc(max(24px, 50% - var(--half)) + var(--x)) var(--y), rgb(255 226 178 / calc(0.13 * var(--glow))), rgb(255 226 178 / calc(0.05 * var(--glow))) 9rem, transparent 22rem);
-  animation: spread 3000ms backwards;
+/* Arrival, on a fresh visit: the first link comes into focus alone, then a soft glow rises behind it and the rest follows.
+   Only opacity and blur move, each on its own block, so the graphics chip does the work and phones stay smooth.
+   Nothing flashes, as that can trigger seizures. */
+.new .see { animation: focus 900ms ease-out backwards; }
+.new .lede span { animation: focus 1100ms 750ms ease-out backwards; }
+.new :is(.spec, .sign) { animation: focus 1200ms 1050ms ease-out backwards; }
+@keyframes focus { from { opacity: 0; filter: blur(6px); } }
+.new .sheet::before {
+  --y: calc(50% - 1.5 * 1.5 * var(--size)); /* the link's line: the first of four on a phone, of three on a laptop */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at calc(max(24px, 50% - var(--half)) + 10.8 * var(--size)) var(--y), rgb(255 226 178 / 0.13), rgb(255 226 178 / 0.05) 9rem, transparent 22rem);
+  animation: glow 2200ms 500ms ease-in-out;
 }
-@media (min-width: 900px) { .new .sheet { --y: calc(50% - 1.5 * var(--size)); } }
-.new main {
-  mask: linear-gradient(90deg, transparent, rgb(0 0 0 / var(--on)) 6% 94%, transparent) calc(var(--x) - 5.4 * var(--size)) var(--y) / calc(10.8 * var(--size)) calc(1.7 * var(--size)) no-repeat,
-    radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.5) calc(var(--lit) + 4rem), rgb(0 0 0 / 0.15) calc(var(--lit) + 9rem), transparent calc(var(--lit) + 15rem));
-}
-.new .see { filter: blur(var(--haze)); }
-.new :is(.spec, .lede span, .sign) { filter: blur(var(--blur)); opacity: var(--rest); } /* or their blur would leak in beside the link */
-@keyframes spread {
-  0% { --on: 0; --rest: 0; --haze: 9px; --blur: 9px; --lit: -15rem; --glow: 0; animation-timing-function: ease-out; }
-  30% { --on: 1; --rest: 0; --haze: 0px; --blur: 9px; --lit: -15rem; --glow: 0; animation-timing-function: ease-in-out; }
-  65% { --rest: 1; --blur: 4px; --lit: 1rem; --glow: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.5, 1); }
-  90% { --blur: 0px; }
-}
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (min-width: 900px) { .new .sheet::before { --y: calc(50% - 1.5 * var(--size)); } }
+@keyframes glow { 45% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
