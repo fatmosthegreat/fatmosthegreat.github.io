@@ -167,7 +167,7 @@ When a full-time team member joined, I showed him how it all worked, and how to 
 
 It's still running today.
 
-What I learnt: A system is finished when the next person can run it without you.
+What I learnt: Make something useful enough that people keep it running.
 
 I'd started out checking whether one sensor was telling the truth.
 
