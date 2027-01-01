@@ -14,7 +14,7 @@
   --bg: #fff; --fg: #1B1A18; --muted: #66635D; --line: #D6D3CC; --panel: #F6F4EF; --screen: #fff;
   --red: #D5371A; --green: #00803C; --berry: #DE2229; --honey: #FBAF00; --honey-deep: #D97F00; --honey-pale: #FFD95A; --honey-ink: #1B1A18; --teal: #007885;
   --spark: #FFB000;
-  --menu-bg: var(--flood, #fff); --seam: #1B1A18; --lift: 0%; --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
+  --menu-bg: var(--flood, #fff); --seam: var(--own, #1B1A18); --lift: 0%; --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
 }
 html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparent; }
 /* The menu reaches as far as its bulge (--edge) or the page beside it (--page), whichever is further. --far flattens the curve. */
@@ -115,7 +115,7 @@ html:has(.poured) { --menu-bg: var(--flood); transition: --menu-bg 80ms 160ms; }
 .first :is(.titled, .kat) * { animation-play-state: paused !important; }
 .first[data-menu="closed"] .menu { visibility: visible; overflow: hidden; transition: none; animation: peek 1150ms 350ms; }
 .first[data-menu="closed"] .menu > * { opacity: 0.85; translate: -10px; }
-.first[data-menu="closed"] .menu::after { border: 2px solid var(--pop); }
+.first[data-menu="closed"] .menu::after { border: 2px solid var(--seam, var(--pop)); }
 
 /* For a mouse only. iPhones take the first tap for a hover if hovering would reveal something, and open the link on the second. */
 @media (any-hover: hover) {
