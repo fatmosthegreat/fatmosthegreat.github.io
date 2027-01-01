@@ -24,7 +24,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
 [data-menu], [data-menu] body { overflow-x: clip; touch-action: pan-y pinch-zoom; }
 [data-menu="parting"] { --edge: calc(1.6 * var(--parted)); }
 [data-menu="open"] { --page: var(--menu-w); --far: 99999px; --dim: 0.38; overflow: hidden; }
-[data-menu="closed"] { --pace: 850ms; --menu-ease: cubic-bezier(0.45, 0, 0.2, 1); } /* slow enough to watch the line travel back */
+[data-menu="closed"] { --pace: 500ms; --menu-ease: cubic-bezier(0.45, 0, 0.2, 1); } /* slow enough to watch the line travel back */
 [data-menu="closed"] body { transition: background-color 0s var(--pace); } /* fills in around the curve until the page is back */
 [data-menu="open"] body { background-color: var(--menu-bg); }
 
@@ -40,7 +40,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
   translate: calc(var(--menu-w) + 1px); border-radius: 36px; border-color: var(--seam, transparent);
   transition: translate var(--pace) var(--menu-ease), border-radius 160ms;
 }
-[data-menu="closed"] body::after { transition: translate var(--pace) var(--menu-ease), border-radius 240ms 480ms, border-color 0s var(--pace); }
+[data-menu="closed"] body::after { transition: translate var(--pace) var(--menu-ease), border-radius 140ms 285ms, border-color 0s var(--pace); }
 
 /* Without JavaScript the menu is simply a list under the page. */
 .menu { --accent: var(--pop); padding: 24px; font: 400 clamp(14px, 3.9vw, 16px)/1.4 "Geist", Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; color: var(--menu-fg); background: var(--menu-bg); }
@@ -65,7 +65,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
   transition: --edge 0s var(--pace), --page var(--pace) var(--menu-ease), --far var(--pace) var(--menu-ease), z-index 0s 80ms;
 }
 [data-menu="open"] .menu { z-index: 0; overflow-y: auto; }
-[data-menu="closed"] .menu { visibility: hidden; transition: --edge 520ms cubic-bezier(0.5, 0, 0.2, 1), --page var(--pace) var(--menu-ease), --far 0s var(--pace), z-index 0s var(--pace), visibility 0s var(--pace); }
+[data-menu="closed"] .menu { visibility: hidden; transition: --edge var(--pace) cubic-bezier(0.5, 0, 0.2, 1), --page var(--pace) var(--menu-ease), --far 0s var(--pace), z-index 0s var(--pace), visibility 0s var(--pace); }
 [data-menu="parting"] .menu { transition: --edge 240ms var(--ease); }
 
 /* The line along the bulge. It is the same ellipse, so it cannot drift from it. Beside an open menu the page has its own. */
