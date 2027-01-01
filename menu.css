@@ -16,6 +16,7 @@
   --spark: #FFB000;
   --menu-bg: var(--flood, #fff); --seam: #1B1A18; --lift: 0%; --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
 }
+html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparent; }
 [data-menu], [data-menu] body { overflow-x: clip; touch-action: pan-y pinch-zoom; }
 [data-menu="parting"] { --edge: calc(1.6 * var(--parted)); }
 [data-menu="open"] { --dim: 0.38; overflow: hidden; }
@@ -37,7 +38,7 @@
 .menu p { margin: 0 0 4px; font-size: 13px; }
 .menu :is(p, .icon, [aria-current]) { color: var(--menu-muted); }
 .menu ul { list-style: none; margin: 0; padding: 0; }
-.menu ul + p { margin-top: 48px; }
+.menu ul + p { margin-top: clamp(20px, 50vh - 268px, 48px); } /* closer together before a short screen has to scroll */
 .menu li { min-height: 44px; display: flex; align-items: center; }
 .menu .tools { flex: none; display: flex; margin: 0 0 24px -14px; }
 .menu .icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; transition: color 260ms; }
@@ -45,12 +46,13 @@
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; } /* the one it would switch to */
 
 [data-menu] .menu {
-  position: fixed; inset: 0 auto 0 0; z-index: 3; width: var(--menu-w); overflow: hidden auto; overscroll-behavior: contain;
+  position: fixed; inset: 0 auto 0 0; z-index: 3; width: var(--menu-w); overflow: hidden; overscroll-behavior: contain;
+  direction: rtl; scrollbar-width: thin; /* on a very short screen the scroll bar goes on the left, clear of the page's edge */
   display: flex; flex-direction: column; padding-right: 0;
   --half: max(38%, 72% - var(--edge)); clip-path: ellipse(var(--edge) var(--half) at 0 50%);
   transition: clip-path 560ms var(--menu-ease);
 }
-[data-menu="open"] .menu { clip-path: ellipse(99999px 99999px at calc(var(--menu-w) - 99999px) 50%); }
+[data-menu="open"] .menu { overflow-y: auto; clip-path: ellipse(99999px 99999px at calc(var(--menu-w) - 99999px) 50%); }
 [data-menu="closed"] .menu { visibility: hidden; transition: clip-path 560ms var(--menu-ease), visibility 0s 560ms; }
 [data-menu="parting"] .menu { transition: clip-path 240ms var(--ease); }
 
@@ -59,13 +61,13 @@
   content: ""; position: absolute; box-sizing: border-box; border: 1px solid var(--seam, transparent); border-radius: 50%; pointer-events: none;
   inset: calc(50% - var(--half)) calc(100% - var(--edge)) calc(50% - var(--half)) calc(-1 * var(--edge)); transition: inherit; transition-property: inset;
 }
-[data-menu="open"] .menu::after { visibility: hidden; }
+[data-menu="open"] .menu::after { display: none; }
 
 /* Auto margins centre the menu, and still let it scroll on a short screen. */
 [data-menu] .menu > :first-child { margin-top: auto; }
 [data-menu] .menu > :last-child { margin-bottom: auto; }
 /* The links fade up, Things I made a beat after Case studies. */
-.menu > * { transition: 500ms var(--ease); transition-property: opacity, translate; }
+.menu > * { direction: ltr; transition: 500ms var(--ease); transition-property: opacity, translate; }
 [data-menu="closed"] .menu > * { opacity: 0; translate: 0 8px; }
 [data-menu="parting"] .menu > * { opacity: 0.55; }
 [data-menu="open"] .menu > :nth-child(n + 4) { transition-delay: 90ms; }
@@ -98,7 +100,7 @@
 .first[data-menu="closed"] .menu::after { border: 2px solid var(--pop); }
 
 @media (any-hover: hover) {
-  .list:hover .ln:not(:hover) { opacity: 0.42; }
+  .list:has(.ln:hover) .ln:not(:hover) { opacity: 0.42; }
   [data-menu="parting"]:has(.see:hover) .menu { transition-delay: 250ms; } /* a cursor only crossing See how is gone by then */
 }
 @media (any-hover: none) { .see:hover:not(:active) { color: inherit; background-size: 0% 1px, 100% 1px; } } /* phones keep hover on after a tap */
