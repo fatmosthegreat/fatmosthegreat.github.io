@@ -9,4 +9,12 @@
   const refreshed = performance.getEntriesByType("navigation").some((entry) => entry instanceof PerformanceNavigationTiming && entry.type === "reload");
   document.documentElement.classList.toggle("new", refreshed || !sessionStorage.getItem("met"));
   sessionStorage.setItem("met", "yes");
+
+  // Tap the name and a hand waves. style.css draws it.
+  addEventListener("click", ({ target }) => {
+    if (target instanceof Element) target.closest(".name")?.parentElement?.classList.toggle("hi");
+  });
+  addEventListener("animationend", ({ animationName }) => {
+    if (animationName === "greet") document.querySelector(".hi")?.classList.remove("hi");
+  });
 }
