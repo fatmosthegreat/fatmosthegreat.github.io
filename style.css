@@ -48,11 +48,11 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .new :is(.spec, .sign) { animation: focus 1200ms 1050ms ease-out backwards; }
 @keyframes focus { from { opacity: 0; filter: blur(6px); } }
 .new .sheet::before {
-  --y: calc(50% - 1.5 * 1.5 * var(--size)); /* the link's line: the first of four on a phone, of three on a laptop */
+  --y: calc(50% + 0.5 * 1.5 * var(--size)); /* the link's line: the third of four on a phone */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at calc(max(24px, 50% - var(--half)) + 10.8 * var(--size)) var(--y), rgb(255 226 178 / 0.13), rgb(255 226 178 / 0.05) 9rem, transparent 22rem);
+  background: radial-gradient(circle at calc(max(24px, 50% - var(--half)) + 5.4 * var(--size)) var(--y), rgb(255 226 178 / 0.13), rgb(255 226 178 / 0.05) 9rem, transparent 22rem);
   animation: glow 2200ms 500ms ease-in-out;
 }
-@media (min-width: 900px) { .new .sheet::before { --y: calc(50% - 1.5 * var(--size)); } }
+@media (min-width: 900px) { .new .sheet::before { --y: calc(50% + 1.5 * var(--size)); } }
 @keyframes glow { 45% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
