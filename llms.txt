@@ -205,8 +205,6 @@ That's the idea, and this is the system I designed for it on AWS.
 - Between VPCs, over AWS PrivateLink: only model weights go out, and the shared model comes back
 - Coordinator, in a separate VPC: aggregator (Flower on Amazon ECS) → shared model, sent back to everyone
 
-In the end the honeypots ran on Amazon EKS, because we understood the module favoured Kubernetes. I'd still choose ECS for this: each site runs one small honeypot, and that doesn't need a cluster of its own to look after.
-
 ### “Won't training an AI model be too troublesome?”
 
 A teammate asked me that early on, and it was a fair worry. But we didn't need a great model. We needed to show that sharing helped, and a simple one could do that.
