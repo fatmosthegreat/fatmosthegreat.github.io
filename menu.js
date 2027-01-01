@@ -44,7 +44,7 @@ const reach = () => {
 const under = (event) => {
   const near = reach() - event.clientX;
   roamed ||= near < 0;
-  if (hit(event, ".see")) return { kind: "parting", by: reach() / 3 };
+  if (hit(event, ".see")) return { kind: "parting", by: reach() / 4 };
   return roamed && near > 0 ? { kind: "parting", by: Math.min(near, reach() / 2) } : { kind: "closed" };
 };
 

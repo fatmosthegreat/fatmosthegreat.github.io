@@ -1,9 +1,9 @@
 /* html[data-menu] is closed, parting or open. The menu lies over the page, uncovered from the left as far as --edge.
    Parting moves only that edge; opening also slides the page out from under it. The edge is the side of an ellipse, a
-   bulge to the right, which grows so large on opening that it turns straight. */
+   bulge to the right that is rounder the further out it comes, until opening makes it so large that it turns straight. */
 :root { --menu-w: min(72.4vw, 380px); --menu-ease: cubic-bezier(0.32, 0.72, 0, 1); --ease: cubic-bezier(0.22, 1, 0.36, 1); --peek: 39px; }
 [data-menu], [data-menu] body { overflow-x: clip; touch-action: pan-y pinch-zoom; }
-[data-menu="parting"] { --edge: var(--parted); }
+[data-menu="parting"] { --edge: calc(1.6 * var(--parted)); }
 [data-menu="open"] { --dim: 0.38; overflow: hidden; }
 [data-menu="closed"] body { transition: background-color 0s 560ms; } /* fills in around the curve until the page is back */
 [data-menu="open"] body { background-color: #060707; }
@@ -31,7 +31,8 @@
 
 [data-menu] .menu {
   position: fixed; inset: 0 auto 0 0; z-index: 3; width: var(--menu-w); overflow: hidden auto; overscroll-behavior: contain;
-  display: flex; flex-direction: column; padding-right: 0; clip-path: ellipse(var(--edge) 62% at 0 50%);
+  display: flex; flex-direction: column; padding-right: 0;
+  --half: max(38%, 72% - var(--edge)); clip-path: ellipse(var(--edge) var(--half) at 0 50%);
   transition: clip-path 560ms var(--menu-ease);
 }
 [data-menu="open"] .menu { clip-path: ellipse(99999px 99999px at calc(var(--menu-w) - 99999px) 50%); }
@@ -72,7 +73,7 @@
 .first :is(.titled, .kat) * { animation-play-state: paused !important; }
 .first[data-menu="closed"] .menu { visibility: visible; overflow: hidden; transition: none; animation: peek 1150ms 350ms; }
 .first[data-menu="closed"] .menu > * { opacity: 0.85; translate: -10px; }
-.first[data-menu="closed"] .menu::after { content: ""; position: absolute; inset: -12% auto -12% calc(-1 * var(--edge)); width: calc(2 * var(--edge)); box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; }
+.first[data-menu="closed"] .menu::after { content: ""; position: absolute; inset: calc(50% - var(--half)) auto calc(50% - var(--half)) calc(-1 * var(--edge)); width: calc(2 * var(--edge)); box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; }
 
 @media (any-hover: hover) {
   .list:hover .ln:not(:hover) { opacity: 0.42; }
