@@ -75,11 +75,11 @@
 
   /* 1. The reading */
   .chart { width: 100%; overflow: visible; }
-  .chart path { fill: none; stroke: var(--green); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1300ms var(--out); }
+  .chart path { fill: none; stroke: var(--green); stroke-width: 3; clip-path: inset(-9px -9px -9px -9px); transition: clip-path 1300ms var(--out); } /* uncovered by a clip: a dashed curve is drawn in straight pieces */
   .chart line { stroke: var(--muted); stroke-dasharray: 4 5; }
   .chart text { fill: var(--muted); font-size: 11px; }
-  .js .chart:not(.on2) path { stroke-dashoffset: var(--rest, 0.47); }
-  .js .chart:not(.on) path { stroke-dashoffset: 1; transition: none; }
+  .js .chart:not(.on2) path { clip-path: inset(-9px 50% -9px -9px); } /* pauses where it meets the expected value */
+  .js .chart:not(.on) path { clip-path: inset(-9px 100% -9px -9px); transition: none; }
   .huge { display: block; margin-top: 0.1em; color: var(--green); font-weight: 500; font-size: clamp(56px, 21vw, 200px); line-height: 0.92; letter-spacing: -0.06em; transition: transform 1100ms var(--out), opacity 500ms ease; }
   .huge small { font-size: 0.36em; letter-spacing: -0.04em; margin-left: 0.3em; }
   .js .huge:not(.on) { transform: translateY(28%); opacity: 0.2; }
@@ -249,7 +249,7 @@
   </section>
   <figure class="wide gap-s" aria-hidden="true">
     <!-- To scale: the settled value sits 20% higher above the baseline than the target does. -->
-    <svg class="chart" id="chart" data-cue viewBox="0 44 320 148"><line x1="0" x2="320" y1="75" y2="75"/><text x="0" y="66">Expected</text><path pathLength="1" d="M0 190C40 110 90 88 160 75C200 67.600 240 52 320 52"/></svg>
+    <svg class="chart" id="chart" data-cue viewBox="0 44 320 148"><line x1="0" x2="320" y1="75" y2="75"/><text x="0" y="66">Expected</text><path d="M0 190C26.7 151.4 53.3 127.8 80 110.5C106.7 93.3 133.3 82.7 160 75C186.7 67.3 213.3 62.6 240 59.1C266.7 55.7 293.3 53.5 320 52"/></svg>
   </figure>
   <div class="wide gap-s">
     <p class="loud" data-cue="chart:on2">It kept climbing.</p>
@@ -439,13 +439,6 @@
     const tile = $("berryTile");
     tile.classList.remove("live");
     ripple();
-    // The curve pauses exactly where it meets the expected value.
-    const path = $("chart").querySelector("path");
-    const first = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    first.setAttribute("d", path.getAttribute("d").split("C").slice(0, 2).join("C"));
-    const whole = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    whole.setAttribute("d", path.getAttribute("d"));
-    $("chart").style.setProperty("--rest", 1 - first.getTotalLength() / whole.getTotalLength());
 
     // data-cue: when this element scrolls into reading position, switch on itself, or "id:class".
     let cues = [...document.querySelectorAll("[data-cue]")].map((el) => {
