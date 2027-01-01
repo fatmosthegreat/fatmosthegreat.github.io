@@ -15,4 +15,4 @@ This is the source for my portfolio at **[amos-ng.com](https://amos-ng.com)**: a
 Plain HTML, CSS and JavaScript, with no frameworks or build step: a landing page, plus one self-contained page per story. The Meerkat story wears that project's own branding instead of the portfolio's. It's hosted on GitHub Pages and designed mobile-first.
 
 ## Contact
-[LinkedIn](https://www.linkedin.com/in/amos-ng-ksz) · [Email](mailto:amosngksz@outlook.com)
+[LinkedIn](https://www.linkedin.com/in/amos-ng-ksz) · [Email](mailto:hello@amos-ng.com)
