@@ -151,15 +151,13 @@ This time, no amount of code would fix it.
 
 So I stopped looking at the code and looked at everything else.
 
-Repeaters, placed to get a link out without drilling.
+With guidance from my lead, we placed repeaters to get a signal out of the container without drilling into it.
 
-A Pi in every greenhouse, all reporting to a central one that reconnected itself whenever the link dropped.
-
-More than 50 sensors, merged into one stream.
-
-Servo motors on automatic triggers, so the farm could act on a reading as well as report it.
+Each greenhouse had its own Pi reporting to a central one, which reconnected itself whenever the link dropped.
 
 And the strawberries came online.
+
+Now the whole farm was connected. More than 50 sensors fed into one stream, and servo motors ran on automatic triggers, so the farm could act on a reading as well as report it.
 
 What I learnt: The whole system counts, and the code is only one part of it.
 
