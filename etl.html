@@ -27,6 +27,11 @@
   // Every visual is written in its finished state. Only when motion is welcome do we add "js",
   // which winds them back to their "before" state, ready to play.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
+  // On the first case study of a visit the menu peeks, and the opening animation waits for it. menu.js drops "first"
+  // when the peek is over; the timer is for when menu.js never loads, and starts once the tab is seen.
+  if (!sessionStorage.getItem("peeked")) document.documentElement.classList.add("first");
+  sessionStorage.setItem("peeked", "yes");
+  requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.remove("first"), 2500));
 </script>
 <style>
   :root {
@@ -180,8 +185,10 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .row { will-change: auto; } }
 </style>
+<link rel="stylesheet" href="menu.css?v=1">
 </head>
 <body>
+<div class="sheet">
 <main>
   <div class="wide">
     <a class="home" href="/">← Amos Ng</a>
@@ -298,6 +305,7 @@
     <li><a class="prev" href="/"><span aria-hidden="true">←</span>Back to home</a></li>
   </ul>
 </footer>
+</div>
 
 <script>
   const $ = (id) => document.getElementById(id);
@@ -448,5 +456,6 @@
     all("[data-loop]").forEach((e) => io.observe(e));
   }
 </script>
+<script type="module" src="menu.js?v=1"></script>
 </body>
 </html>

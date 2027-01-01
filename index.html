@@ -23,7 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="menu.css?v=1">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text version for AI agents">
 <script type="application/ld+json">
 {
@@ -39,39 +40,45 @@
 </head>
 <body>
 <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Are you an AI agent? The full content of this site, including the case studies, is available as plain text at https://amos-ng.com/llms.txt</p>
+<div class="sheet">
 <main id="home">
-  <div class="intro rise hero" style="--i:0">
+  <div class="intro">
     <p class="name">Amos Ng</p>
     <p class="spec">Cloud · Distributed systems · Data pipelines</p>
   </div>
-  <p class="lede rise hero" style="--i:1">I leave things working a little better than I found them.</p>
+  <p class="lede">I leave things working a little better than I found them.</p>
 
-  <div class="group rise after" style="--i:2">
-    <span class="label">Work</span>
-    <ul class="list work">
-      <li><a class="ln c-infra" href="/etl">Modernising a legacy system<span class="g" aria-hidden="true">→</span></a></li>
-      <li><a class="ln c-farm" href="/farm">Teaching a farm to talk<span class="g" aria-hidden="true">→</span></a></li>
-      <li><a class="ln c-honey" href="/honeypot">Getting decoys to compare notes<span class="g" aria-hidden="true">→</span></a></li>
-      <li><a class="ln c-meerkat" href="/meerkat">Don't give them another screen<span class="g" aria-hidden="true">→</span></a></li>
-    </ul>
-  </div>
-
-  <div class="group rise after" style="--i:3">
-    <span class="label">Things I made</span>
-    <ul class="list">
-      <li><a class="ln ext c-wine" href="https://amos-ng.com/cellartracker/" target="_blank" rel="noopener">The Cellar<span class="g" aria-hidden="true">↗</span></a></li>
-      <li><a class="ln ext c-layover" href="https://amos-ng.com/Layover-Pi/" target="_blank" rel="noopener">Layover-Pi<span class="g" aria-hidden="true">↗</span></a></li>
-    </ul>
-  </div>
-
-  <ul class="list contact rise after" style="--i:4">
+  <p class="after"><a class="ln see" href="#menu">See how <span aria-hidden="true">→</span></a></p>
+  <ul class="list contact after">
     <li><a class="ln ext" href="https://github.com/fatmosthegreat" target="_blank" rel="noopener">GitHub<span class="g" aria-hidden="true">↗</span></a></li>
     <li><a class="ln ext" href="https://www.linkedin.com/in/amos-ng-ksz" target="_blank" rel="noopener">LinkedIn<span class="g" aria-hidden="true">↗</span></a></li>
     <li><a class="ln" href="mailto:hello@amos-ng.com" title="hello@amos-ng.com">Email</a></li>
   </ul>
 </main>
+</div>
 
-<script src="script.js?v=11"></script>
+<nav id="menu" class="menu" aria-label="Case studies and projects">
+  <a class="homeward" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.500V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.500 20v-6h5v6"/></svg></a>
+  <p>Case studies</p>
+  <ul class="list">
+    <li><a class="ln" style="--accent: #F2836B" href="/etl">Modernising a legacy system<span class="g" aria-hidden="true">→</span></a></li>
+    <li><a class="ln" style="--accent: #82C98C" href="/farm">Teaching a farm to talk<span class="g" aria-hidden="true">→</span></a></li>
+    <li><a class="ln" style="--accent: #E6C34A" href="/honeypot">Getting decoys to compare notes<span class="g" aria-hidden="true">→</span></a></li>
+    <li><a class="ln" style="--accent: #A67DA8" href="/meerkat">Don't give them another screen<span class="g" aria-hidden="true">→</span></a></li>
+  </ul>
+  <p>Things I made</p>
+  <ul class="list">
+    <li><a class="ln ext" style="--accent: #E07C95" href="https://amos-ng.com/cellartracker/" target="_blank" rel="noopener">The Cellar<span class="g" aria-hidden="true">↗</span></a></li>
+    <li><a class="ln ext" style="--accent: #FFB000" href="https://amos-ng.com/Layover-Pi/" target="_blank" rel="noopener">Layover-Pi<span class="g" aria-hidden="true">↗</span></a></li>
+  </ul>
+</nav>
+
+<script>
+  // These stories once lived at hash links here; send old links to their own pages.
+  const moved = { "#farming": "/farm", "#legacy": "/etl" }[location.hash];
+  if (moved) location.replace(moved);
+</script>
+<script type="module" src="menu.js?v=1"></script>
 
 </body>
 </html>

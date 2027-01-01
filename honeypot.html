@@ -27,6 +27,11 @@
   // Every visual is written in its finished state. Only when motion is welcome do we add "js",
   // which winds them back to their "before" state, ready to play.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
+  // On the first case study of a visit the menu peeks, and the opening animation waits for it. menu.js drops "first"
+  // when the peek is over; the timer is for when menu.js never loads, and starts once the tab is seen.
+  if (!sessionStorage.getItem("peeked")) document.documentElement.classList.add("first");
+  sessionStorage.setItem("peeked", "yes");
+  requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.remove("first"), 2500));
 </script>
 <style>
   :root {
@@ -244,8 +249,10 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
+<link rel="stylesheet" href="menu.css?v=1">
 </head>
 <body>
+<div class="sheet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="decoy" viewBox="0 0 60 44"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="56" height="18" rx="4"/><rect x="2" y="24" width="56" height="18" rx="4"/><path d="M26 11h22M26 33h22" stroke-linecap="round"/></g><circle cx="12" cy="11" r="3" fill="currentColor"/><circle cx="12" cy="33" r="3" fill="currentColor"/></symbol></svg>
 <main>
   <div class="wide">
@@ -360,6 +367,7 @@
     <li><a class="prev" href="/"><span aria-hidden="true">←</span>Back to home</a></li>
   </ul>
 </footer>
+</div>
 
 <script>
   const $ = (id) => document.getElementById(id);
@@ -422,5 +430,6 @@
     all("[data-loop]").forEach((e) => io.observe(e));
   }
 </script>
+<script type="module" src="menu.js?v=1"></script>
 </body>
 </html>
