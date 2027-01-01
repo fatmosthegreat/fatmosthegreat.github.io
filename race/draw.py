@@ -1,13 +1,9 @@
-"""Draws the horse race: pythonm race/drawing/draw.py. The horses are described in horses.py.
+"""Draws the horse race: python3 race/draw.py. Every horse shares these drawings: race.js fills in the colours, white markings and number.
 Distances are in centimetres of horse, with the ground at 0 and the girth at x = 0."""
 import math,random
 from pathlib import Path
-from types import SimpleNamespace
-from horses import HORSES
-OUT=Path(__file__).parent.parent
-L=SimpleNamespace()   # the look of the horse being drawn, set from its recipe
+OUT=Path(__file__).parent
 HOOF,WHITE='#8A7566','#F4F0EA'
-DIGITS={3:[(-28,146),(-25,152),(-13,152),(-13,144),(-13,139),(-18,137),(-21,137),(-16,137),(-11,135),(-11,129),(-11,120),(-25,120),(-29,126)]}   # a start, then curves of three points
 W,H,OX,OY=400,310,210,306   # frame size, origin (ground under the girth)
 f=lambda v:str(int(round(v)))
 def P(p):return f(p[0]+OX)+' '+f(OY-p[1])
@@ -64,13 +60,12 @@ def leg(hind,ph,g,body,far):
         el=add(piv,rot((0,-30),-.30+.42*x/60+.12*y/40))
         hk=ik(el,fet,43,31,1);pts=[(piv,21),(el,14),(hk,6.8),(fet,5)]
         thigh=''
-    c=L.far if far else L.body
+    c='far' if far else 'coat'
     R0=pts[2][1];up=mix(pts[1][0],hk,.86 if hind else .8)
-    o=f'<path {L.points} d="{cap(up,R0+(.6 if hind else 1),hk,R0)}{chain(pts[2:])}{cap(fet,5,hoof,4.5)}"/>'
-    o+=f'<path fill="{c}" d="{thigh}{chain(pts[:2]+[(up,R0+1.6)])}"/>'
-    if f'{"far" if far else "near"} {"hind" if hind else "fore"}' in L.socks:
-        m=mix(hk,fet,.5)
-        o+=f'<path fill="{"#CBC4BB" if far else WHITE}" d="{cap(m,6,fet,6)}{cap(fet,6,hoof,5.4)}"/>'
+    o=f'<path class="points" d="{cap(up,R0+(.6 if hind else 1),hk,R0)}{chain(pts[2:])}{cap(fet,5,hoof,4.5)}"/>'
+    o+=f'<path class="{c}" d="{thigh}{chain(pts[:2]+[(up,R0+1.6)])}"/>'
+    m=mix(hk,fet,.5);sock=f'{"far" if far else "near"}-{"hind" if hind else "fore"}'
+    o+=f'<path class="{sock}" fill="{"#CBC4BB" if far else WHITE}" d="{cap(m,6,fet,6)}{cap(fet,6,hoof,5.4)}"/>'
     dr=(math.cos(a),-math.sin(a));pr=(-dr[1],dr[0])      # hoof wedge
     q=lambda u,v:(hoof[0]+dr[0]*u+pr[0]*v,hoof[1]+dr[1]*u+pr[1]*v)
     if y<1:poly=[(hoof[0]-6,7),(hoof[0]+5,8),(hoof[0]+10,0),(hoof[0]-7,0)]
@@ -101,14 +96,14 @@ def horse(t,g,ride=None):
     sheen=smooth([body(p) for p in[(-76,138),(-66,149),(-50,151),(-36,147),(-50,145),(-64,141)]])+smooth([N(p) for p in[(4,2),(26,7),(52,7),(70,3),(52,1),(26,-1)]])
     if g.get('only'):return rider(ride,t,g,body,HD)
     cloth=smooth([body(p) for p in[(-46,155),(-16,153),(14,154),(16,136),(12,118),(-14,114),(-46,117)]],t=.25)
-    nm=[P(body((x-4,y))) for x,y in DIGITS[L.number]]
-    number='M'+nm[0]+''.join('C'+' '.join(nm[i:i+3]) for i in range(1,len(nm),3))
+    cx,cy=body((-24,136))
+    number=f'<use href="#number" transform="translate({f(cx+OX)} {f(OY-cy)})rotate({-math.degrees(pit):.1f})"/>'
     jk=rider(ride,t,g,body,HD) if ride is not None else ''
-    return(lg[0]+lg[1]+f'<path fill="{L.far}" d="{ear(5)}"/><path {L.points} d="{tail}"/>'
-      f'<path fill="{L.body}" d="{torso}{neck}{head}"/>'+lg[2]+lg[3]+
-      f'<path fill="{L.body}" d="{ear(0)}"/><path fill="{L.shine}" d="{sheen}"/><path fill="{L.black}" d="{muz}{eart}"/><path {L.points} d="{mane}{fore}"/>'+L.blaze*f'<path fill="{WHITE}" d="{bl}"/>'+
-      f'<path fill="{L.shade}" d="{cloth}"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="{number}"/>'
-      f'<path stroke="#140D0B" stroke-width="5" stroke-linecap="round" d="M{P(e)}h0"/><path stroke="{L.edge}" stroke-width="3.500" stroke-linecap="round" d="M{P(n)}h0"/>'.replace('3.500','3.5')+jk)
+    return(lg[0]+lg[1]+f'<path class="far" d="{ear(5)}"/><path class="points" d="{tail}"/>'
+      f'<path class="coat" d="{torso}{neck}{head}"/>'+lg[2]+lg[3]+
+      f'<path class="coat" d="{ear(0)}"/><path class="shine" d="{sheen}"/><path class="tips" d="{muz}{eart}"/><path class="points" d="{mane}{fore}"/><path class="blaze" fill="{WHITE}" d="{bl}"/>'
+      f'<path class="shade" d="{cloth}"/>{number}'
+      f'<path stroke="#140D0B" stroke-width="5" stroke-linecap="round" d="M{P(e)}h0"/><path class="nostril" stroke-width="3.500" stroke-linecap="round" d="M{P(n)}h0"/>'.replace('3.500','3.5')+jk)
 PANT,PANT2,BOOT,SKIN='#F4F2EE','#B9BABD','#1D1D20','#E9B58C'
 # poses, in the horse's space: hip, shoulder, hand, head, foot, how hard he pushes
 POSE=dict(
@@ -131,7 +126,7 @@ def rider(p,t,g,body,HD):
     mid=add(mix(hip,sh,.5),rot((0,5),math.atan2(sh[1]-hip[1],sh[0]-hip[0])))   # a rounded back
     wa=mix(hip,sh,.16)
     h=lambda x,y:add(hd,rot((x,y),tilt))
-    pa=lambda c,d,x='':f'<path fill="{c}"{x} d="{d}"/>'
+    pa=lambda c,d,x='':f'<path {"fill" if c[0]=="#" else "class"}="{c}"{x} d="{d}"/>'
     edge=f' stroke="{PANT2}" stroke-width="3.5" paint-order="stroke"'
     toe=add(ft,(9,-3))
     if turn:                                   # facing us: two shoulders, a face, one fist in the air
@@ -142,23 +137,23 @@ def rider(p,t,g,body,HD):
         return (f'<path fill="none" stroke="{BOOT}" stroke-width="2.5" d="M{P(fa)}L{P(bit)}"/>'
           +pa(SKIN,cap(sh,6,hd,6))
           +pa(PANT,cap(hip,13.5,wa,12)+cap(hip,13,kn,7.5),edge)+pa(BOOT,cap(kn,7,ft,5)+cap(ft,5,toe,3.5))
-          +pa(SKIN,cap(fa,4.8,add(fa,(2,0)),4.8))+pa(L.shade,chain([(fs,8.5),(fe,7),(mix(fe,fa,.88),5)]))
-          +pa(L.silk,chain([(wa,12.5),(mix(wa,sh,.55),14),(sh,11)])+cap(ns,8.5,fs,8.5))
+          +pa(SKIN,cap(fa,4.8,add(fa,(2,0)),4.8))+pa('shade',chain([(fs,8.5),(fe,7),(mix(fe,fa,.88),5)]))
+          +pa('silk',chain([(wa,12.5),(mix(wa,sh,.55),14),(sh,11)])+cap(ns,8.5,fs,8.5))
           +pa(SKIN,cap(h(0,-2),11,h(0,-5),9.5))
           +dot(-4+q,-3,3,BOOT)+dot(4.5+q,-3,3,BOOT)+f'<path fill="#fff" d="M{hh(-5+q,-7.5)}Q{hh(q,-8.5)} {hh(5+q,-7.5)}Q{hh(4+q,-13.5)} {hh(q,-13.5)}Q{hh(-4+q,-13.5)} {hh(-5+q,-7.5)}Z"/>'
-          +pa(L.cap,'M'+hh(-13,0)+'C'+hh(-14,18)+' '+hh(14,18)+' '+hh(13,0)+'Z')
-          +pa(L.shade,'M'+hh(-9+q,1)+'Q'+hh(q,6)+' '+hh(9+q,1)+'Q'+hh(q,-4)+' '+hh(-9+q,1)+'Z')
+          +pa('cap','M'+hh(-13,0)+'C'+hh(-14,18)+' '+hh(14,18)+' '+hh(13,0)+'Z')
+          +pa('shade','M'+hh(-9+q,1)+'Q'+hh(q,6)+' '+hh(9+q,1)+'Q'+hh(q,-4)+' '+hh(-9+q,1)+'Z')
           +pa(SKIN,cap(f1,6.6,add(f1,(1,3)),6.6))
-          +pa(L.shade,cap(ns,9.7,e1,8.2)+cap(e1,8.2,mix(e1,f1,.8),6))+pa(L.sleeves,cap(ns,9,e1,7.2)+cap(e1,7.2,mix(e1,f1,.78),5)))
-    return (pa(L.shade,chain([(fs,8),(fe,6.5),(fa,4.5)]))
+          +pa('shade',cap(ns,9.7,e1,8.2)+cap(e1,8.2,mix(e1,f1,.8),6))+pa('sleeves',cap(ns,9,e1,7.2)+cap(e1,7.2,mix(e1,f1,.78),5)))
+    return (pa('shade',chain([(fs,8),(fe,6.5),(fa,4.5)]))
       +f'<path fill="none" stroke="{BOOT}" stroke-width="2.5" d="M{P(ha)}L{P(bit)}"/>'
       +pa(SKIN,cap(sh,6,hd,6)+cap(h(2,-3),9.5,h(5,-5),8.5))
       +pa(PANT,cap(hip,13.5,wa,12)+cap(hip,13,kn,7.5),edge)
-      +pa(L.silk,chain([(wa,12.5),(mid,13.5),(sh,11.5)]))
+      +pa('silk',chain([(wa,12.5),(mid,13.5),(sh,11.5)]))
       +pa(BOOT,cap(kn,7,ft,5)+cap(ft,5,toe,3.5))
-      +pa(L.cap,'M'+P(h(-14,-4))+'C'+P(h(-15,9))+' '+P(h(-7,14))+' '+P(h(1,14))+'C'+P(h(9,14))+' '+P(h(14,8))+' '+P(h(14,1))+'L'+P(h(21,-1))+'L'+P(h(20,-3))+'L'+P(h(4,-2))+'L'+P(h(-4,-6))+'Z')
+      +pa('cap','M'+P(h(-14,-4))+'C'+P(h(-15,9))+' '+P(h(-7,14))+' '+P(h(1,14))+'C'+P(h(9,14))+' '+P(h(14,8))+' '+P(h(14,1))+'L'+P(h(21,-1))+'L'+P(h(20,-3))+'L'+P(h(4,-2))+'L'+P(h(-4,-6))+'Z')
       +pa(SKIN,cap(ha,4.5,add(ha,(2,0)),4.5))
-      +pa(L.shade,cap(sh,9.7,el,8.2)+cap(el,8.2,ha,5.9))+pa(L.sleeves,cap(sh,9,el,7)+cap(el,7,mix(el,ha,.85),4.8)))
+      +pa('shade',cap(sh,9.7,el,8.2)+cap(el,8.2,ha,5.9))+pa('sleeves',cap(sh,9,el,7)+cap(el,7,mix(el,ha,.85),4.8)))
 r=math.radians
 # legs: (hind?, phase, far?) drawn far first
 walk=dict(duty=.62,hf=30,hb=-34,ff=32,fb=-32,hl=11,fl=13,fold=45,bob=1.5,bn=2,bp=.1,pit=r(.8),pp=0,nod=r(4),np=.2,neck=r(38),head=r(-42),ear=3,sway=2.5,flow=0,tail=r(74),tc=r(-28),
@@ -175,15 +170,14 @@ st=dict(still,legs=[(1,.35,1),(0,.55,1),(1,.5,0),(0,.5,0)],hf=8,hb=-8,ff=5,fb=-5
 Q=POSE;c,d,u=Q['cruise'],Q['drive'],Q['up']
 # the jockey at a gallop, one row each: 0 breaking, 1 rising, 2 cruising in hand, 3-5 pushing harder, 6-8 standing up, 9 turning to us, 10 celebrating
 LV=[Q['crouch'],mix(Q['crouch'],c,.5),c,mix(c,d,.35),mix(c,d,.7),d,mix(d,u,.35),mix(d,u,.75),u,mix(u,Q['cheer'],.55),Q['cheer']]
-for name,h in HORSES.items():
-    coat,silks=h['coat'],h['silks']
-    L.body,L.far,L.shine,L.black,L.edge=(coat[k] for k in('body','far','shine','points','edge'))
-    L.points=f'fill="{L.black}" stroke="{L.edge}" stroke-width="2.4" paint-order="stroke"'
-    L.silk,L.sleeves,L.cap,L.shade=(silks[k] for k in('body','sleeves','cap','shade'))
-    L.socks,L.blaze,L.number=h['socks'],h['blaze'],h['number']
-    # the horse, one row each: walking in, settling in the gate (6), galloping without the jockey
-    put(f'horses/{name}/horse',grid([[horse(i/N,walk,Q['sit']) for i in range(N)],[horse(.5,st,mix(Q['sit'],Q['ready'],ss(i/5))) for i in range(6)],[horse(i/N,gal) for i in range(N)]]))
-    put(f'horses/{name}/jockey',grid([[horse(i/N,dict(gal,only=1),p) for i in range(N)] for p in LV]))
+STYLE='<style>'+''.join(f'.{k}{{fill:var(--{k})}}' for k in('coat','far','shine','silk','sleeves','cap','shade'))+(
+  '.points,.tips{fill:var(--points)}.points{stroke:var(--edge);stroke-width:2.4;paint-order:stroke}.nostril{stroke:var(--edge)}'   # the edge keeps black points visible on a dark page
+  '#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}')+''.join(f'.{k}{{opacity:var(--{k},0)}}' for k in('near-hind','far-hind','near-fore','far-fore','blaze'))+'</style>'
+def sheet(n,rows,extra=''):put(n,grid(rows).replace('">','">'+STYLE+extra,1))
+# the horse, one row each: walking in, settling in the gate (6), galloping without the jockey
+sheet('horse',[[horse(i/N,walk,Q['sit']) for i in range(N)],[horse(.5,st,mix(Q['sit'],Q['ready'],ss(i/5))) for i in range(6)],[horse(i/N,gal) for i in range(N)]],
+  '<defs><text id="number" dy=".36em">NUMBER</text></defs>')
+sheet('jockey',[[horse(i/N,dict(gal,only=1),p) for i in range(N)] for p in LV])
 # The course, which every horse shares. Not upside down like the horses: y runs down the page.
 S,SD,G,GD,GL='#9A9EA3','#6E7277','#5FA86B','#3F7A4B','#82C98C'
 R=lambda x,y,w,h,c,rx=0:f'<rect x="{x}" y="{y}" width="{w}" height="{h}"'+(f' rx="{rx}"' if rx else '')+f' fill="{c}"/>'
