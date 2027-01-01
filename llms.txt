@@ -93,9 +93,11 @@ What I learnt: Sell what it solves, not how it works.
 
 ### About those dates.
 
-If I did it again, I'd ask before choosing. The format was fine. I'd just picked it because it made sense to me.
+I'd put the day first because that's how I write a date. But 03 04 2022 is 3 April to me and 4 March to someone else, and I hadn't checked which one they used.
 
-What I learnt: Design for what's needed, even when something else seems right to you.
+If I did it again, I'd ask before choosing.
+
+What I learnt: Ask how the data will be used before choosing its format.
 
 They tested me on the cloud at the start, but the part I kept was the talking.
 
