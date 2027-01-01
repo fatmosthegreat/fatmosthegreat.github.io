@@ -102,6 +102,12 @@
   .narrow { display: grid; gap: 9px; }
   .narrow i { height: 9px; border-radius: 5px; background: var(--fg); clip-path: inset(0 calc((100% - var(--w)) / 2) round 5px); transition: clip-path 800ms var(--inout); transition-delay: calc(var(--k) * 60ms); }
   .js .narrow:not(.on) i { clip-path: inset(0 0 round 5px); }
+  /* They then drain like an hourglass onto the next sentence, which lights up once all the sand is through. */
+  .narrow.full i { background: var(--green); transition: background-color 700ms ease; }
+  @property --lit { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  .js #later { --lit: 40rem; color: transparent; background: radial-gradient(circle at var(--x, 50%) 0, var(--fg) var(--lit), #55585C calc(var(--lit) + 5rem)); -webkit-background-clip: text; background-clip: text; transition: --lit 1100ms var(--out); }
+  .js .split:not(.lit) #later { --lit: -5rem; }
+  .js .split h2 { transition: opacity 900ms ease 250ms; } .js .split:not(.lit) h2 { opacity: 0.2; }
 
   /* 3. The dashboard, shared by the phone and the climax */
   .tile { position: relative; overflow: hidden; padding: 14px 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
@@ -120,13 +126,13 @@
   .live .ico { color: var(--c, var(--green)); }
   .live.berry .ico { --fill: var(--berry); --seed: var(--bg); }
 
-  .split { display: grid; gap: 3rem; align-items: center; }
+  .split { display: grid; gap: 3rem; align-items: start; }
   .phone { position: relative; width: min(100%, 290px); margin-inline: auto; padding: 46px 14px 54px; border: 1.5px solid var(--line); border-radius: 42px; background: #0B0C0D; }
   .phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 16px; margin-left: -37px; border-radius: 9px; background: var(--line); }
   .phone .glow { position: absolute; inset: -34%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 26%, transparent), transparent); transition: opacity 1400ms ease, transform 1400ms var(--out); pointer-events: none; }
   .phone .screen { display: grid; gap: 10px; transition: opacity 500ms ease; }
-  .js .phone:not(.on) .screen { opacity: 0; }
-  .js .phone:not(.on) .glow { opacity: 0; transform: scale(0.8); }
+  .js :is(.phone:not(.on), .split:not(.lit) .phone) .screen { opacity: 0; }
+  .js :is(.phone:not(.on), .split:not(.lit) .phone) .glow { opacity: 0; transform: scale(0.8); }
 
   /* 4. The metal box: every pulse dies at the wall */
   .box { width: 100%; }
@@ -270,14 +276,14 @@
     </div>
     <p class="col loud gap-m">If we stopped there, I was going back to calibrating sensors.</p>
     <p class="col gap-m">But the errors were narrowing. I asked to keep going.</p>
-    <div class="col narrow gap-s" data-cue aria-hidden="true">
+    <div class="col narrow gap-s" id="narrow" data-cue aria-hidden="true">
       <i style="--k:0;--w:100%"></i><i style="--k:1;--w:66%"></i><i style="--k:2;--w:38%"></i><i style="--k:3;--w:17%"></i><i style="--k:4;--w:9px"></i>
     </div>
   </section>
 
   <section class="wide split gap-l">
     <div>
-      <p>A few hours later, my phone lit up with live data from a greenhouse.</p>
+      <p id="later" data-cue>A few hours later, my phone lit up with live data from a greenhouse.</p>
       <h2 class="gap-s" style="color:var(--green)">It felt like magic.</h2>
     </div>
     <div class="phone" data-cue data-loop aria-hidden="true">
@@ -399,6 +405,25 @@
     });
   }
 
+  // An hourglass: the narrowed lines drain through the neck, lowest first, and pile up upside down on the next sentence.
+  // When the last one lands the hours have passed: the pile turns green, and the sentence and the phone light up.
+  async function pour() {
+    const glass = $("narrow"), later = $("later"), bars = [...glass.children].reverse();
+    await Promise.allSettled(glass.getAnimations({ subtree: true }).map((a) => a.finished));
+    const top = (el) => el.getBoundingClientRect().top, tops = bars.map(top), floor = top(later) - 25;
+    const wide = (w) => `inset(0 calc((100% - ${w}) / 2) round 5px)`;
+    const { left, width } = glass.getBoundingClientRect();
+    later.style.setProperty("--x", `${left + width / 2 - later.getBoundingClientRect().left}px`);
+    await Promise.all(bars.map((bar, i) => bar.animate([
+      { translate: "0 0", easing: "cubic-bezier(0.5, 0, 0.5, 1)" },
+      { translate: `0 ${tops[0] - tops[i]}px`, clipPath: wide("9px"), offset: 0.35, easing: "cubic-bezier(0.55, 0, 1, 0.6)" },
+      { translate: `0 ${floor - 18 * i - tops[i]}px`, clipPath: wide("9px"), offset: 0.65, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+      { translate: `0 ${floor - 18 * i - tops[i]}px`, clipPath: wide(bars.at(-1 - i).style.getPropertyValue("--w")) },
+    ], { delay: i * 220, duration: 1000, fill: "forwards" }).finished));
+    glass.classList.add("full");
+    later.closest(".split").classList.add("lit");
+  }
+
   // The link up to the cloud snaps. The central Pi tries, tries again, gets through,
   // and the good news runs back down every wire.
   const cut = $("cut");
@@ -463,6 +488,7 @@
           else { setTimeout(() => target.classList.add("s2"), 450); setTimeout(() => target.classList.add("s3"), 1000); }
         }
         if (cls === "read" && !passed) drop(Math.max(300, built - performance.now()));
+        if (target.id === "later") pour();
         if (target.id === "online") tile.classList.add("live");
         return false;
       });
