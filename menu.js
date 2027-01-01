@@ -75,12 +75,12 @@ addEventListener("pointerover", (event) => event.pointerType === "mouse" && floo
 addEventListener("focusin", (event) => flood(hit(event, "#menu .ln:focus-visible")));
 
 // Under a finger on a tablet, the colour pours out from the link until it fills the menu, and only then does the link
-// open. Phones are too slow for it, and open the link at once.
+// open. Phones are too slow for it, and in dark mode it would dazzle, so there the link opens at once.
 const roomy = matchMedia("(min-width: 600px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
 let touched = false;
 addEventListener("click", (event) => {
   const link = hit(event, "#menu .ln:not(.poured, [aria-current])");
-  if (!(touched && roomy.matches && link instanceof HTMLElement)) return;
+  if (!(touched && roomy.matches && root.dataset.theme === "light" && link instanceof HTMLElement)) return;
   event.preventDefault();
   flood(link);
   root.style.setProperty("--pour-at", `${event.clientX}px ${event.clientY}px`);

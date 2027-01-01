@@ -30,10 +30,13 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
   .contact { font-size: 16px; }
 }
 
-/* Arrival: the name and line open in the middle of the screen, then glide up as the rest follows. */
-.intro, .lede { animation: fade 450ms both, glide 800ms 350ms cubic-bezier(0.45, 0, 0.15, 1) both; }
-.after { animation: fade 550ms 410ms var(--ease) both; }
-.after + .after { animation-delay: 500ms; }
+/* Arrival: the name comes into focus in the middle of the screen, then the line. Half a second after they can be read,
+   they glide up as the rest follows. */
+.intro, .lede { animation: focus 1400ms var(--ease) both, glide 800ms 1700ms cubic-bezier(0.45, 0, 0.15, 1) both; }
+.intro + .lede { animation-delay: 250ms, 1700ms; }
+.after { animation: fade 550ms 1980ms var(--ease) both; }
+.after + .after { animation-delay: 2070ms; }
+@keyframes focus { from { opacity: 0; filter: blur(12px); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes glide { from { translate: 0 calc(var(--foot) / 2 + 4rem); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
