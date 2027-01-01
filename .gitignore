@@ -28,3 +28,6 @@ npm-debug.log*
 
 # Claude Code project notes
 CLAUDE.md
+
+# Left behind by race/drawing/draw.py
+__pycache__/
