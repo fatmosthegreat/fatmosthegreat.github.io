@@ -17,12 +17,13 @@
   --menu-bg: var(--flood, #fff); --seam: #1B1A18; --lift: 0%; --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
 }
 html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparent; }
-/* Everything about the menu's edge follows two numbers: how far out it has come, and how far off its curve is centred. */
+/* The menu reaches as far as its bulge (--edge) or the page beside it (--page), whichever is further. --far flattens the curve. */
 @property --edge { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --far { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --page { syntax: "<length>"; inherits: true; initial-value: 0px; }
 [data-menu], [data-menu] body { overflow-x: clip; touch-action: pan-y pinch-zoom; }
-[data-menu="parting"] { --edge: calc(1.6 * var(--parted)); }
-[data-menu="open"] { --edge: var(--menu-w); --far: 99999px; --dim: 0.38; overflow: hidden; }
+[data-menu="parting"], [data-menu="open"] { --edge: calc(1.6 * var(--parted, 0px)); }
+[data-menu="open"] { --page: var(--menu-w); --far: 99999px; --dim: 0.38; overflow: hidden; }
 [data-menu="closed"] body { transition: background-color 0s 560ms; } /* fills in around the curve until the page is back */
 [data-menu="open"] body { background-color: var(--menu-bg); }
 
@@ -36,8 +37,9 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
 [data-menu] body::after { content: ""; position: fixed; inset: -1px; z-index: 2; clip-path: inset(0); pointer-events: none; border: 1px solid transparent; box-shadow: 0 0 0 36px var(--menu-bg); }
 [data-menu="open"] body::after {
   translate: calc(var(--menu-w) + 1px); border-radius: 36px; border-color: var(--seam, transparent);
-  transition: translate 560ms var(--menu-ease), border-radius 560ms var(--menu-ease), border-color 120ms 440ms; /* the line, from the curve once the two have met */
+  transition: translate 560ms var(--menu-ease), border-radius 160ms;
 }
+[data-menu="closed"] body::after { transition: translate 560ms var(--menu-ease), border-radius 560ms var(--menu-ease), border-color 0s 560ms; }
 
 /* Without JavaScript the menu is simply a list under the page. */
 .menu { --accent: var(--pop); padding: 24px; font: 400 clamp(14px, 3.9vw, 16px)/1.4 "Geist", Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; color: var(--menu-fg); background: var(--menu-bg); }
@@ -55,19 +57,21 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
   position: fixed; inset: 0 auto 0 0; z-index: 3; width: var(--menu-w); overflow: hidden; overscroll-behavior: contain;
   direction: rtl; scrollbar-width: thin; /* on a very short screen the scroll bar goes on the left, clear of the page's edge */
   display: flex; flex-direction: column; padding-right: 0;
-  --half: max(38%, 72% - var(--edge)); clip-path: ellipse(calc(var(--edge) + var(--far) + 1px) calc(var(--half) + var(--far) + 1px) at calc(-1 * var(--far)) 50%); /* 1px more than the line, so as not to shave it */
-  transition: --edge 560ms var(--menu-ease), --far 560ms var(--menu-ease);
+  --half: max(38%, 72% - var(--edge)); --tip: max(var(--edge) + 1px, var(--page) - 1px);
+  clip-path: ellipse(calc(var(--tip) + var(--far)) calc(var(--half) + var(--far) + 1px) at calc(-1 * var(--far)) 50%);
+  transition: --edge 560ms var(--menu-ease), --page 560ms var(--menu-ease), --far 560ms var(--menu-ease);
 }
 [data-menu="open"] .menu { overflow-y: auto; }
-[data-menu="closed"] .menu { visibility: hidden; transition: --edge 560ms var(--menu-ease), --far 560ms var(--menu-ease), visibility 0s 560ms; }
-[data-menu="parting"] .menu { transition: --edge 240ms var(--ease), --far 240ms var(--ease); }
+[data-menu="closed"] .menu { visibility: hidden; transition: --edge 560ms var(--menu-ease), --page 560ms var(--menu-ease), --far 0s 560ms, visibility 0s 560ms; }
+[data-menu="parting"] .menu { transition: --edge 240ms var(--ease); }
 
-/* The line along the curve. It is the same ellipse, so it cannot drift from it. */
+/* The line along the bulge. It is the same ellipse, so it cannot drift from it. Beside an open menu the page has its own. */
 [data-menu] .menu::after {
   content: ""; position: fixed; box-sizing: border-box; border: 1px solid var(--seam, transparent); border-radius: 50%; pointer-events: none;
   --over: calc(50% - var(--half) - var(--far)); inset: var(--over) calc(100% - var(--edge)) var(--over) calc(-1 * var(--edge) - 2 * var(--far));
 }
-[data-menu="open"] .menu::after { opacity: 0; transition: opacity 120ms 440ms; }
+[data-menu="open"] .menu::after { opacity: 0; transition: opacity 20ms 45ms; }
+[data-menu="closed"] .menu::after { transition: opacity 0s 560ms; }
 
 /* Auto margins centre the menu, and still let it scroll on a short screen. */
 [data-menu] .menu > :first-child { margin-top: auto; }
