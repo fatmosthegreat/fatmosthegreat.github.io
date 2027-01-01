@@ -65,7 +65,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
   transition: --edge 0s var(--pace), --page var(--pace) var(--menu-ease), --far var(--pace) var(--menu-ease), z-index 0s 80ms;
 }
 [data-menu="open"] .menu { z-index: 0; overflow-y: auto; }
-[data-menu="closed"] .menu { visibility: hidden; transition: --edge var(--pace) cubic-bezier(0.5, 0, 0.2, 1), --page var(--pace) var(--menu-ease), --far 0s var(--pace), z-index 0s var(--pace), visibility 0s var(--pace); }
+[data-menu="closed"] .menu { visibility: hidden; transition: --edge 240ms var(--ease), --page var(--pace) var(--menu-ease), --far 0s var(--pace), z-index 0s var(--pace), visibility 0s var(--pace); }
 [data-menu="parting"] .menu { transition: --edge 240ms var(--ease); }
 
 /* The line along the bulge. It is the same ellipse, so it cannot drift from it. Beside an open menu the page has its own. */
