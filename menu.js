@@ -73,7 +73,25 @@ const flood = (link) => {
 };
 addEventListener("pointerover", (event) => event.pointerType === "mouse" && flood(hit(event, "#menu .ln")));
 addEventListener("focusin", (event) => flood(hit(event, "#menu .ln:focus-visible")));
-document.addEventListener("visibilitychange", () => flood(null)); // on leaving, so that coming back finds the menu as it was
+
+// Under a finger on a tablet, the colour pours out from the link until it fills the menu, and only then does the link
+// open. Phones are too slow for it, and open the link at once.
+const roomy = matchMedia("(min-width: 600px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+let touched = false;
+addEventListener("click", (event) => {
+  const link = hit(event, "#menu .ln:not(.poured, [aria-current])");
+  if (!(touched && roomy.matches && link instanceof HTMLElement)) return;
+  event.preventDefault();
+  flood(link);
+  root.style.setProperty("--pour-at", `${event.clientX}px ${event.clientY}px`);
+  link.classList.add("poured");
+  setTimeout(() => link.click(), 440); // "poured" lets this click through
+});
+// On leaving, so that coming back finds the menu as it was.
+document.addEventListener("visibilitychange", () => {
+  document.querySelector(".poured")?.classList.remove("poured");
+  flood(null);
+});
 
 addEventListener("click", (event) => {
   const on = hit(event, ".see, #menu, [aria-current]");
@@ -99,6 +117,7 @@ addEventListener("pointermove", (event) => {
 root.addEventListener("mouseleave", () => menu.kind === "parting" && close());
 addEventListener("pointerdown", (event) => {
   startX = event.clientX;
+  touched = event.pointerType === "touch";
   root.classList.remove("first");
 });
 addEventListener("animationend", ({ animationName }) => animationName === "peek" && root.classList.remove("first"));
