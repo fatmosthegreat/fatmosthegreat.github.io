@@ -1,6 +1,6 @@
 # Amos Ng
 
-> Amos Ng is an engineer working in cloud, distributed systems and data pipelines. "I leave things working a little better than I found them." This file is a plain-text version of his portfolio at https://fatmosthegreat.github.io/, including the full case studies.
+> Amos Ng is an engineer working in cloud, distributed systems and data pipelines. "I leave things working a little better than I found them." This file is a plain-text version of his portfolio at https://amos-ng.com/, including the full case studies.
 
 ## Contact
 
@@ -10,15 +10,15 @@
 
 ## Work
 
-- [Modernising a legacy system](https://fatmosthegreat.github.io/etl.html): Oracle Cloud proof of concept, data integration (Oracle, 2022)
-- [Teaching a farm to talk](https://fatmosthegreat.github.io/farm.html): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
-- [Getting decoys to compare notes](https://fatmosthegreat.github.io/honeypot.html): honeypots and federated learning across three simulated organisations on AWS (2026)
-- [Don't give them another screen](https://fatmosthegreat.github.io/meerkat.html): a hackathon prototype that cues a busy preschool teacher on the wrist (HackRift, 2026)
+- [Modernising a legacy system](https://amos-ng.com/etl.html): Oracle Cloud proof of concept, data integration (Oracle, 2022)
+- [Teaching a farm to talk](https://amos-ng.com/farm.html): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
+- [Getting decoys to compare notes](https://amos-ng.com/honeypot.html): honeypots and federated learning across three simulated organisations on AWS (2026)
+- [Don't give them another screen](https://amos-ng.com/meerkat.html): a hackathon prototype that cues a busy preschool teacher on the wrist (HackRift, 2026)
 
 ## Things I made
 
-- [The Cellar](https://fatmosthegreat.github.io/cellartracker/)
-- [Layover-Pi](https://fatmosthegreat.github.io/Layover-Pi/)
+- [The Cellar](https://amos-ng.com/cellartracker/)
+- [Layover-Pi](https://amos-ng.com/Layover-Pi/)
 
 ---
 
