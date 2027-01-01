@@ -74,6 +74,16 @@ const bloom = (event) => {
   setTimeout(() => wash.remove(), 560);
 };
 
+// In light mode the menu takes the colour of the link under the cursor, finger or keyboard.
+/** @param {Event} event */
+const flood = (event) => {
+  const link = hit(event, "#menu .ln");
+  const own = link && getComputedStyle(link);
+  root.style.setProperty("--flood", own && (own.getPropertyValue("--fill") || own.getPropertyValue("--accent")));
+};
+addEventListener("pointerover", flood);
+addEventListener("focusin", flood);
+
 addEventListener("click", (event) => {
   const on = hit(event, ".see, #menu, [aria-current]");
   if (on?.id === "menu") return;

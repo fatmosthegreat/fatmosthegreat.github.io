@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111213">
+<script src="theme.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Modernising a legacy system · Amos Ng</title>
 <link rel="canonical" href="https://amos-ng.com/etl">
@@ -36,7 +37,7 @@
 </script>
 <style>
   :root {
-    --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --panel: #18191B; --red: #F2836B;
+    --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --panel: #18191B; --screen: #0B0C0D; --red: #F2836B;
     --out: cubic-bezier(0.23, 1, 0.32, 1); --inout: cubic-bezier(0.77, 0, 0.175, 1);
     --pad: max(24px, env(safe-area-inset-left, 0px));
     color-scheme: dark;
@@ -73,7 +74,7 @@
   .wall { margin-top: 5rem; }
   .rows { overflow: hidden; overflow: clip; }
   .row { position: relative; left: 50%; width: max-content; transform: translateX(-50%); white-space: nowrap; font-size: clamp(21px, 5.6vw, 30px); line-height: 1.62; letter-spacing: -0.02em; font-weight: 500; will-change: transform; }
-  .row i { font-style: normal; color: #36383C; margin-right: 0.7em; }
+  .row i { font-style: normal; color: var(--line); margin-right: 0.7em; }
   .row i.lit { color: var(--red); }
   .drift { padding-block: 3.5rem; text-align: center; }
   .passed { padding-block: 24vh 0; text-align: center; font-size: clamp(60px, 18vw, 112px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 500; }
@@ -123,7 +124,7 @@
   @keyframes float { 50% { transform: translateY(-5px); } }
 
   /* 4. The call */
-  .call { padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: #0B0C0D; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .call { padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--screen); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .seat { position: relative; border-radius: 12px; background: var(--panel); padding: 14px 14px 0; overflow: hidden; }
   .seat .who { width: 74px; margin: 12px auto 0; color: var(--line); }
   .plan { width: 100%; }
@@ -186,7 +187,7 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .row { will-change: auto; } }
 </style>
-<link rel="stylesheet" href="menu.css?v=4">
+<link rel="stylesheet" href="menu.css?v=5">
 </head>
 <body>
 <div class="sheet">
@@ -457,6 +458,6 @@
     all("[data-loop]").forEach((e) => io.observe(e));
   }
 </script>
-<script type="module" src="menu.js?v=4"></script>
+<script type="module" src="menu.js?v=5"></script>
 </body>
 </html>

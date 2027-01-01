@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111213">
+<script src="theme.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Teaching a farm to talk · Amos Ng</title>
 <link rel="canonical" href="https://amos-ng.com/farm">
@@ -36,7 +37,7 @@
 </script>
 <style>
   :root {
-    --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --panel: #18191B;
+    --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --panel: #18191B; --screen: #0B0C0D;
     --green: #82C98C; --berry: #FF6B62;
     --out: cubic-bezier(0.23, 1, 0.32, 1); --inout: cubic-bezier(0.77, 0, 0.175, 1);
     --pad: max(24px, env(safe-area-inset-left, 0px));
@@ -105,7 +106,7 @@
   /* They then drain like an hourglass onto the next sentence, which lights up once all the sand is through. */
   .narrow.full i { background: var(--green); transition: background-color 700ms ease; }
   @property --lit { syntax: "<length>"; inherits: false; initial-value: 0px; }
-  .js #later { --lit: 40rem; color: transparent; background: radial-gradient(circle at var(--x, 50%) 0, var(--fg) var(--lit), #55585C calc(var(--lit) + 5rem)); -webkit-background-clip: text; background-clip: text; transition: --lit 1100ms var(--out); }
+  .js #later { --lit: 40rem; color: transparent; background: radial-gradient(circle at var(--x, 50%) 0, var(--fg) var(--lit), color-mix(in srgb, var(--fg) 30%, var(--bg)) calc(var(--lit) + 5rem)); -webkit-background-clip: text; background-clip: text; transition: --lit 1100ms var(--out); }
   .js .split:not(.lit) #later { --lit: -5rem; }
   .js .split h2 { transition: opacity 900ms ease 250ms; } .js .split:not(.lit) h2 { opacity: 0.2; }
 
@@ -127,7 +128,7 @@
   .live.berry .ico { --fill: var(--berry); --seed: var(--bg); }
 
   .split { display: grid; gap: 3rem; align-items: start; margin-top: 7.5rem; /* room for the bottom of the hourglass */ }
-  .phone { position: relative; width: min(100%, 290px); margin-inline: auto; padding: 46px 14px 54px; border: 1.5px solid var(--line); border-radius: 42px; background: #0B0C0D; }
+  .phone { position: relative; width: min(100%, 290px); margin-inline: auto; padding: 46px 14px 54px; border: 1.5px solid var(--line); border-radius: 42px; background: var(--screen); }
   .phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 16px; margin-left: -37px; border-radius: 9px; background: var(--line); }
   .phone .glow { position: absolute; inset: -34%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 26%, transparent), transparent); transition: opacity 1400ms ease, transform 1400ms var(--out); pointer-events: none; }
   .phone .screen { display: grid; gap: 10px; transition: opacity 500ms ease; }
@@ -153,10 +154,10 @@
   .sys .rep + .rep { transition-delay: 120ms; }
   .sys .trunk { stroke-width: 7; opacity: 0.35; transition: stroke-dashoffset 800ms var(--inout); }
   .sys { overflow: visible; }
-  .sys .fx { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .sys .fx { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
   .sys .half { stroke: var(--green); stroke-dasharray: 1; }
   .sys .ghost { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 6; }
-  .sys .try { stroke-dasharray: 1; filter: drop-shadow(0 0 5px #fff); }
+  .sys .try { stroke-dasharray: 1; filter: drop-shadow(0 0 5px var(--fg)); }
   .sys .ring { stroke-width: 1.5; stroke: var(--green); }
   .sys .surge { stroke-width: 4; stroke-dasharray: 0.3 2; filter: drop-shadow(0 0 5px var(--green)); }
   .js .sys:not(.s1) .rep { opacity: 0; transform: scale(0.6); }
@@ -171,7 +172,7 @@
   @keyframes shine { 0% { background-color: #E4FBE7; box-shadow: 0 0 0 0 rgb(130 201 140 / 0.9); } 30% { background-color: #B9EDC0; box-shadow: 0 0 46px 10px rgb(130 201 140 / 0.75); } }
   /* Blinks white to invite a tap, and stops for good after the first one. */
   .cut:not(.used, .busy) { color: var(--fg); border-color: var(--fg); animation: blink 1.5s ease-in-out infinite; }
-  @keyframes blink { 0%, 40%, 100% { background: transparent; color: var(--fg); box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } 60%, 80% { background: #fff; color: var(--bg); box-shadow: 0 0 22px 2px rgb(255 255 255 / 0.35); } }
+  @keyframes blink { 0%, 40%, 100% { background: transparent; color: var(--fg); box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } 60%, 80% { background: var(--fg); color: var(--bg); box-shadow: 0 0 22px 2px rgb(255 255 255 / 0.35); } }
   .js .sys:not(.s2) + .cut { visibility: hidden; }
   html:not(.js) .cut { display: none; }
   .steps { margin-top: 2rem; }
@@ -227,7 +228,7 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .sys .flow { display: none; } }
 </style>
-<link rel="stylesheet" href="menu.css?v=4">
+<link rel="stylesheet" href="menu.css?v=5">
 </head>
 <body>
 <div class="sheet">
@@ -444,7 +445,7 @@
     say("Link dropped", 0);
     all(".half").forEach((h) => play(h, [{ opacity: 1, strokeDashoffset: 0 }, { opacity: 1, strokeDashoffset: 1 }], 0, 420));
     play(all(".spark")[0], [{ opacity: 1, transform: "scale(0.6)" }, { opacity: 0, transform: "scale(1.7)" }], 0, 480);
-    play($("cloud"), [{ stroke: "#9A9C9F" }, { stroke: "#34363A", offset: 0.1 }, { stroke: "#34363A", offset: 0.98 }, { stroke: "#fff" }], 0, BACK, "linear");
+    play($("cloud"), [{ stroke: "var(--muted)" }, { stroke: "var(--line)", offset: 0.1 }, { stroke: "var(--line)", offset: 0.98 }, { stroke: "var(--fg)" }], 0, BACK, "linear");
     play(all(".ghost")[0], [{ opacity: 0 }, { opacity: 0.8, offset: 0.15 }, { opacity: 0.8, offset: 0.95 }, { opacity: 0 }], 200, BACK - 200, "linear");
     // Two attempts fall short, the third connects. Each sends a ring out from the Pi.
     say("Reconnecting…", 700);
@@ -454,7 +455,7 @@
     all(".ring").forEach((c, i) => play(c, [{ opacity: 0.9, transform: "scale(0.35)" }, { opacity: 0, transform: "scale(1.15)" }], 750 + i * 720, 900));
     // Through: the cloud flashes, and a surge runs down to every greenhouse.
     say("Back online", BACK);
-    play($("cloud"), [{ stroke: "#fff", fill: "#82C98C" }, { stroke: "#9A9C9F", fill: "#18191B" }], BACK, 900, "ease-out");
+    play($("cloud"), [{ stroke: "var(--fg)", fill: "var(--green)" }, { stroke: "var(--muted)", fill: "var(--panel)" }], BACK, 900, "ease-out");
     all(".burst").forEach((c, i) => play(c, [{ opacity: 0.9, transform: "scale(0.5)" }, { opacity: 0, transform: "scale(1.35)" }], BACK + i * 130, 850));
     all(".surge").forEach((w) => play(w, [{ opacity: 1, strokeDashoffset: 0.3 }, { opacity: 1, strokeDashoffset: -0.7, offset: 0.8 }, { opacity: 0, strokeDashoffset: -1 }], BACK + 120, 850, inout));
     say("Cut the link", READY);
@@ -501,6 +502,6 @@
     document.querySelectorAll("[data-loop]").forEach((e) => io.observe(e));
   }
 </script>
-<script type="module" src="menu.js?v=4"></script>
+<script type="module" src="menu.js?v=5"></script>
 </body>
 </html>

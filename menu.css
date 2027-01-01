@@ -1,33 +1,49 @@
 /* html[data-menu] is closed, parting or open. The menu lies over the page, uncovered from the left as far as --edge.
    Parting moves only that edge; opening also slides the page out from under it. The edge is the side of an ellipse, a
    bulge to the right that is rounder the further out it comes, until opening makes it so large that it turns straight. */
-:root { --menu-w: min(72.4vw, 380px); --menu-ease: cubic-bezier(0.32, 0.72, 0, 1); --ease: cubic-bezier(0.22, 1, 0.36, 1); --peek: 39px; }
+:root {
+  --menu-w: min(72.4vw, 380px); --menu-ease: cubic-bezier(0.32, 0.72, 0, 1); --ease: cubic-bezier(0.22, 1, 0.36, 1); --peek: 39px;
+  --menu-bg: #060707; --menu-fg: #E8E8E6; --menu-muted: #9A9C9F; --rule: #232527; --pop: #fff;
+}
+
+/* Light is ink on warm paper. Colour glows on black but dulls on paper, so here it fills the menu instead of the link:
+   menu.js puts the colour of the link under the cursor in --flood. */
+@property --menu-bg { syntax: "<color>"; inherits: true; initial-value: #060707; }
+[data-theme="light"] {
+  color-scheme: light; transition: --menu-bg 320ms var(--ease);
+  --bg: #F6F3EC; --fg: #1B1A18; --muted: #66625A; --line: #CBC5B7; --panel: #EEEADF; --screen: #FBF9F4;
+  --red: #D5371A; --green: #00803C; --berry: #DE2229; --honey: #FFC020; --honey-deep: #D97F00; --honey-pale: #FFD95A; --honey-ink: #1B1A18; --teal: #007885;
+  --spark: #FFB000;
+  --menu-bg: var(--flood, #E6DFCF); --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
+}
 [data-menu], [data-menu] body { overflow-x: clip; touch-action: pan-y pinch-zoom; }
 [data-menu="parting"] { --edge: calc(1.6 * var(--parted)); }
 [data-menu="open"] { --dim: 0.38; overflow: hidden; }
 [data-menu="closed"] body { transition: background-color 0s 560ms; } /* fills in around the curve until the page is back */
-[data-menu="open"] body { background-color: #060707; }
+[data-menu="open"] body { background-color: var(--menu-bg); }
 
 .sheet { position: relative; z-index: 1; isolation: isolate; min-height: 100vh; min-height: 100dvh; background: var(--bg, var(--burrow)); }
 .sheet, .sheet > *, body::after { transition: 560ms var(--menu-ease); transition-property: translate, background-color, opacity, border-radius; }
 [data-menu="open"] .sheet, [data-menu="open"] body::after { translate: var(--menu-w); }
 /* Dims the words over solid colours. A translucent layer on top would round red, green and blue apart, and shimmer. */
-[data-menu="open"] .sheet { background: color-mix(in srgb, var(--bg, var(--burrow)), #fff 2.6%); }
+[data-menu="open"] .sheet { background: color-mix(in srgb, var(--bg, var(--burrow)), var(--pop) 2.6%); }
 .sheet > * { opacity: var(--dim, 1); }
 
 /* An empty pane over the page, whose shadow fills the corners to round them. */
-[data-menu] body::after { content: ""; position: fixed; inset: 0; z-index: 2; clip-path: inset(0); pointer-events: none; box-shadow: 0 0 0 36px #060707; }
+[data-menu] body::after { content: ""; position: fixed; inset: 0; z-index: 2; clip-path: inset(0); pointer-events: none; box-shadow: 0 0 0 36px var(--menu-bg); }
 [data-menu="open"] body::after { border-radius: 36px; }
 
 /* Without JavaScript the menu is simply a list under the page. */
-.menu { --accent: #fff; padding: 24px; font: 400 clamp(14px, 3.9vw, 16px)/1.4 "Geist", Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; color: #E8E8E6; background: #060707; }
+.menu { --accent: var(--pop); padding: 24px; font: 400 clamp(14px, 3.9vw, 16px)/1.4 "Geist", Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; color: var(--menu-fg); background: var(--menu-bg); }
 .menu p { margin: 0 0 4px; font-size: 13px; }
-.menu :is(p, .homeward, [aria-current]) { color: #9A9C9F; }
+.menu :is(p, .icon, [aria-current]) { color: var(--menu-muted); }
 .menu ul { list-style: none; margin: 0; padding: 0; }
 .menu ul + p { margin-top: 48px; }
 .menu li { min-height: 44px; display: flex; align-items: center; }
-.menu .homeward { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 24px -14px; transition: color 260ms; }
-.menu .homeward:is(:hover, :active) { color: #fff; }
+.menu .tools { flex: none; display: flex; margin: 0 0 24px -14px; }
+.menu .icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; transition: color 260ms; }
+.menu .icon:is(:hover, :active) { color: var(--pop); }
+[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; } /* the one it would switch to */
 
 [data-menu] .menu {
   position: fixed; inset: 0 auto 0 0; z-index: 3; width: var(--menu-w); overflow: hidden auto; overscroll-behavior: contain;
@@ -51,15 +67,15 @@
 /* Links: a faint resting rule; on hover or press an accent line draws in from the left, and an arrow slides out. */
 .ln {
   position: relative; padding-bottom: 2px; color: inherit; text-decoration: none; -webkit-user-select: none; user-select: none;
-  background: linear-gradient(var(--accent), var(--accent)) 100% 100% / 0% 1px, linear-gradient(#232527, #232527) 0 100% / 100% 1px;
+  background: linear-gradient(var(--ink, var(--accent)), var(--ink, var(--accent))) 100% 100% / 0% 1px, linear-gradient(var(--rule), var(--rule)) 0 100% / 100% 1px;
   background-repeat: no-repeat; transition: background-size 520ms var(--ease), color 260ms, opacity 320ms;
 }
 .ln::before { content: ""; position: absolute; inset: 50% -8px auto; height: max(100%, 44px); translate: 0 -50%; } /* 44px to tap */
 .ln span { pointer-events: none; }
 .ln .g { display: inline-block; width: 0; opacity: 0; overflow: hidden; vertical-align: bottom; font-size: 0.85em; translate: -4px; transition: 420ms var(--ease); }
-.ln:is(:hover, :focus-visible, :active) { color: var(--accent); background-size: 100% 1px; background-position: 0 100%; }
+.ln:is(:hover, :focus-visible, :active) { color: var(--ink, var(--accent)); background-size: 100% 1px; background-position: 0 100%; }
 .ln:is(:hover, :focus-visible, :active) .g { width: 1em; margin-left: 0.2em; opacity: 1; translate: 0; }
-:is(.ln, .homeward):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+:is(.ln, .icon):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 .ln .tap { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); animation: bloom 560ms var(--ease) forwards; }
 @keyframes bloom { from { scale: 0; } to { scale: 18; opacity: 0; } }
 
@@ -73,7 +89,7 @@
 .first :is(.titled, .kat) * { animation-play-state: paused !important; }
 .first[data-menu="closed"] .menu { visibility: visible; overflow: hidden; transition: none; animation: peek 1150ms 350ms; }
 .first[data-menu="closed"] .menu > * { opacity: 0.85; translate: -10px; }
-.first[data-menu="closed"] .menu::after { content: ""; position: absolute; inset: calc(50% - var(--half)) auto calc(50% - var(--half)) calc(-1 * var(--edge)); width: calc(2 * var(--edge)); box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; }
+.first[data-menu="closed"] .menu::after { content: ""; position: absolute; inset: calc(50% - var(--half)) auto calc(50% - var(--half)) calc(-1 * var(--edge)); width: calc(2 * var(--edge)); box-sizing: border-box; border: 2px solid var(--pop); border-radius: 50%; }
 
 @media (any-hover: hover) {
   .list:hover .ln:not(:hover) { opacity: 0.42; }

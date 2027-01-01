@@ -4,5 +4,5 @@
     "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true, "noImplicitReturns": true,
     "target": "es2022", "module": "esnext", "lib": ["es2022", "dom", "dom.iterable"], "types": [], "moduleDetection": "force"
   },
-  "include": ["menu.js"]
+  "include": ["menu.js", "theme.js"]
 }
