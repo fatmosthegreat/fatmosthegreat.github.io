@@ -309,7 +309,7 @@
       <div class="site" style="--s:2"><div class="decoy"><svg viewBox="0 0 60 44"><use href="#decoy"/></svg><b class="learned"><i class="y"></i><i class="r"></i><i class="t"></i></b></div><div class="book"><i class="t"></i><i class="t"></i><i class="t"></i><i class="y"></i><i class="t"></i><i class="r"></i></div><p>Logs stay here</p></div>
       </div>
     </div></figure>
-    <p class="col gap-m">That's the idea. This is the system I designed for it on AWS.</p>
+    <p class="col gap-m">That's the idea, and this is the system I designed for it on AWS.</p>
     <figure class="wide gap-m" role="img" aria-label="In each of three organisations, a honeypot on Amazon EKS sends logs to processing on AWS Lambda, which sends features to local training on AWS Fargate. Each organisation has its own VPC. Only model weights leave, crossing over AWS PrivateLink to the coordinator's separate VPC, where they reach an aggregator on Amazon ECS. The shared model comes back to every organisation."><div class="arch" id="arch" data-cue="share" data-at="0.7" data-loop>
       <div class="zone"><p>Each organisation, in its own VPC. Three in all.</p><div class="flow">
         <div class="node" style="--k:0"><b>Honeypot</b><span>Amazon EKS</span></div><div class="pipe " style="--k:1"><i></i><span>Logs</span></div><div class="node" style="--k:2"><b>Log processing</b><span>AWS Lambda</span></div><div class="pipe " style="--k:3"><i></i><span>Features</span></div><div class="node" style="--k:4"><b>Local training</b><span>AWS Fargate</span></div>
@@ -361,10 +361,10 @@
       <div class="mine"><dt>My strategy</dt><dd>98%</dd><dd class="bar" aria-hidden="true"><i style="--v:0.98"></i></dd></div>
     </dl></div>
     <div class="col gap-m">
-      <p>But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging. FedProx, an established method that helps very different sites learn together, beat it.</p>
-      <p>So the answer wasn't to pick one. Used together, they gave us the same 86%, with the safety net still in place.</p>
-      <p class="learnt gap-m" data-cue="learnt"><small>What I learnt</small>Your idea doesn't have to win. It has to make the whole thing stronger.</p>
-      <p class="loud gap-m">I was there because I knew the cloud. What helped most was knowing what we could leave out.</p>
+      <p>But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging, and FedProx beat it.</p>
+      <p>So we used both, and together they gave us the same 86%, with the safety net still in place.</p>
+      <p class="learnt gap-m" data-cue="learnt"><small>What I learnt</small>Your idea doesn't have to win to make the whole thing stronger.</p>
+      <p class="loud gap-m">I was there because I knew the cloud, but what helped most was knowing what we could leave out.</p>
     </div>
   </section>
 </main>

@@ -57,7 +57,7 @@ What I learnt: Fundamentals come first. Knowing the platform properly is what le
 
 I knew what a subnet was. What I didn't know was how people in a big company ask each other for things.
 
-There's a way to share an idea, a way to give an update, and a way to ask for help without sounding lost. I picked it up as I went.
+There's a way to share an idea, give an update or ask for help without sounding lost. I picked it up as I went.
 
 What I learnt: How you share an idea decides whether it moves forward.
 
@@ -65,7 +65,7 @@ What I learnt: How you share an idea decides whether it moves forward.
 
 The challenge was to show how an old system could be modernised, and we were building a PoC to prove it. My part was the data, which came from several places, each with its own format.
 
-I got it all to match before it went in. Day, month, year, all the way down. It was very satisfying, and I never stopped to ask whether it was what the project needed.
+I got every date into day, month, year before it went in. It was very satisfying, and I never stopped to ask whether it was what the project needed.
 
 Hold that thought.
 
@@ -87,19 +87,17 @@ Instead, I left the technical terms out and talked about what it would do for th
 - Data warehouse: One place to look for answers.
 - Cloud infrastructure: Room to grow when you need it.
 
-It landed.
+It went down well, and that was my taste of pre-sales. The job is to explain why the technology is worth having.
 
-That was my taste of pre-sales. The job isn't to explain the technology. It's to explain why it's worth having.
-
-What I learnt: A working demo isn't the finish line. Sell what it solves, not how it works.
+What I learnt: Sell what it solves, not how it works.
 
 ### About those dates.
 
 If I did it again, I'd ask before choosing. The format was fine. I'd just picked it because it made sense to me.
 
-What I learnt: Design for what's needed, not for what seems right to you.
+What I learnt: Design for what's needed, even when something else seems right to you.
 
-They tested me on the cloud at the start. The part I kept was the talking.
+They tested me on the cloud at the start, but the part I kept was the talking.
 
 ---
 
@@ -119,7 +117,7 @@ It kept climbing.
 
 It settled 20% higher.
 
-What I learnt: Technology should show what's real, not what we hoped to see.
+What I learnt: Technology should show what's real, even when it isn't what we hoped to see.
 
 That earned me some trust, so I used it. The team wanted every sensor on one dashboard, visible from anywhere, and it wasn't running. I offered to help, and proposed putting it in the cloud.
 
@@ -127,7 +125,7 @@ I had never deployed anything end to end.
 
 ### Then came weeks of Docker errors.
 
-I worked through documentation and forums. Fix one, find another. Eventually my lead was ready to call it.
+I worked through documentation and forums. I'd fix one and find another, and eventually my lead was ready to call it.
 
 If we stopped there, I was going back to calibrating sensors.
 
@@ -137,15 +135,15 @@ A few hours later, my phone lit up with live data from a greenhouse.
 
 ### It felt like magic.
 
-What I learnt: Perseverance isn't blind faith. It's pushing through when the errors are narrowing.
+What I learnt: Perseverance means pushing through when the errors are narrowing.
 
 ### It was only one greenhouse.
 
-But it worked. And the lead who'd been ready to call it gave me the go-ahead for the big one: the strawberries.
+But it worked, and the lead who'd been ready to call it gave me the go-ahead for the big one: the strawberries.
 
 They were the showpiece, the part of the project everyone got shown.
 
-They also grew inside a shipping container. Metal walls. No signal.
+They also grew inside a shipping container, and the metal walls blocked the signal.
 
 This time, no amount of code would fix it.
 
@@ -157,11 +155,11 @@ A Pi in every greenhouse, all reporting to a central one that reconnected itself
 
 More than 50 sensors, merged into one stream.
 
-Servo motors on automatic triggers, so the farm could act on a reading, not just report it.
+Servo motors on automatic triggers, so the farm could act on a reading as well as report it.
 
 And the strawberries came online.
 
-What I learnt: The whole system counts, not just the code.
+What I learnt: The whole system counts, and the code is only one part of it.
 
 ### We grew strawberries in Singapore.
 
@@ -169,7 +167,7 @@ When a full-time team member joined, I showed him how it all worked, and how to 
 
 It's still running today.
 
-What I learnt: A system isn't finished when it works for you, but when the next person can run it without you.
+What I learnt: A system is finished when the next person can run it without you.
 
 I'd started out checking whether one sensor was telling the truth.
 
@@ -201,7 +199,7 @@ But real organisations can't just hand over their security logs.
 
 With federated learning, each site trains on its own data and shares only what it learnt. Those lessons become one model, and every site gets it back.
 
-That's the idea. This is the system I designed for it on AWS.
+That's the idea, and this is the system I designed for it on AWS.
 
 - Each organisation, in its own VPC, three in all: honeypot (Amazon EKS) → logs → log processing (AWS Lambda) → features → local training (AWS Fargate)
 - Between VPCs, over AWS PrivateLink: only model weights go out, and the shared model comes back
@@ -231,13 +229,13 @@ I tested it in a separate simulation, with a more even mix of attacks and one co
 - Plain averaging: 78%
 - My strategy: 98%
 
-But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging. FedProx, an established method that helps very different sites learn together, beat it.
+But a safety net only helps when something goes wrong. Back in the harder test, where every site behaved, mine did no better than plain averaging, and FedProx beat it.
 
-So the answer wasn't to pick one. Used together, they gave us the same 86%, with the safety net still in place.
+So we used both, and together they gave us the same 86%, with the safety net still in place.
 
-What I learnt: Your idea doesn't have to win. It has to make the whole thing stronger.
+What I learnt: Your idea doesn't have to win to make the whole thing stronger.
 
-I was there because I knew the cloud. What helped most was knowing what we could leave out.
+I was there because I knew the cloud, but what helped most was knowing what we could leave out.
 
 ---
 
@@ -259,13 +257,13 @@ The plan was to spot dangerous moments on CCTV, like a fall, a fight or rough ha
 
 Preschools in Singapore already have CCTV, and there were already tools that could spot these moments. We were building something that existed.
 
-And those tools mostly told the people in charge. Not the teacher in the room, who could still do something about it.
+And those tools mostly told the people in charge, when it was the teacher in the room who could still do something about it.
 
-We'd been working on seeing. The problem was telling.
+We'd been working on seeing, but the problem was telling.
 
 What I learnt: Before improving the solution, check it's solving the right problem.
 
-### I thought we had it. A teacher didn't.
+### I thought we had it, but a teacher didn't.
 
 We took our new ideas to a preschool teacher in Singapore. None of them would work, she said.
 
@@ -287,7 +285,7 @@ What I learnt: Ask about the problem, not your idea.
 
 ### That sentence made a lot of decisions for us.
 
-No app for teachers. Just a buzz on the wrist when a child has been somewhere risky for too long. It comes sooner when the teacher is busy, and later when they're free to handle it themselves.
+There's no app for teachers, just a buzz on the wrist when a child has been somewhere risky for too long. It comes sooner when the teacher is busy, and later when they're free to handle it themselves.
 
 - Busy: 3 seconds
 - Free: 10 seconds
@@ -300,9 +298,9 @@ We built a working prototype that follows movement on camera, recognises when a 
 
 The computer vision we started with was still there. Now it had a clear purpose, and everyone on the team could explain it in one sentence: help the teacher in the moment.
 
-We started by teaching a camera to look. What made it useful was listening to teachers.
+We started by teaching a camera to look, but what made it useful was listening to teachers.
 
-### It's 12:30. Nobody's watching the door.
+### It's 12:30, and nobody's watching the door.
 
 The [demo video](https://www.youtube.com/watch?v=UH0OkfFuR4E) is 2:51 long. The classroom footage is AI-generated. The tracking on top is Meerkat's.
 
