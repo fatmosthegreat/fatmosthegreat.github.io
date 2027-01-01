@@ -12,7 +12,7 @@ This is the source for my portfolio at **[amos-ng.com](https://amos-ng.com)**: a
 - **Side projects**: [The Cellar](https://amos-ng.com/cellartracker) and [Layover-Pi](https://amos-ng.com/Layover-Pi)
 
 ## Built with
-Plain HTML, CSS and JavaScript, with no frameworks or build step: a landing page, plus one page per story. `story.js` and `story.css` hold what the stories share. The JavaScript is strictly typed through JSDoc, and `npm run check` type-checks and lints it. The Meerkat story wears that project's own branding instead of the portfolio's. It's hosted on GitHub Pages and designed mobile-first.
+Plain HTML, CSS and JavaScript, with no frameworks or build step: a landing page, plus one page per story. `race.js` and `race.css` hold the horse race behind the line on the homepage. `story.js` and `story.css` hold what the stories share. The JavaScript is strictly typed through JSDoc, and `npm run check` type-checks and lints it. The Meerkat story wears that project's own branding instead of the portfolio's. It's hosted on GitHub Pages and designed mobile-first.
 
 ## Contact
 [LinkedIn](https://www.linkedin.com/in/amos-ng-ksz) · [Email](mailto:hello@amos-ng.com)
