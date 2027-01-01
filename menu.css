@@ -6,7 +6,7 @@
 [data-menu="parting"] { --edge: calc(1.6 * var(--parted)); }
 [data-menu="open"] { --dim: 0.38; overflow: hidden; }
 [data-menu="closed"] body { transition: background-color 0s 560ms; } /* fills in around the curve until the page is back */
-[data-menu="open"] body { background-color: #060707; }
+[data-menu="open"] body { background-color: #060707; cursor: pointer; } /* without the pointer, iPhones ignore a tap beside the menu */
 
 .sheet { position: relative; z-index: 1; isolation: isolate; min-height: 100vh; min-height: 100dvh; background: var(--bg, var(--burrow)); }
 .sheet, .sheet > *, body::after { transition: 560ms var(--menu-ease); transition-property: translate, background-color, opacity, border-radius; }
@@ -32,7 +32,7 @@
 [data-menu] .menu {
   position: fixed; inset: 0 auto 0 0; z-index: 3; width: var(--menu-w); overflow: hidden auto; overscroll-behavior: contain;
   display: flex; flex-direction: column; padding-right: 0;
-  --half: max(38%, 72% - var(--edge)); clip-path: ellipse(var(--edge) var(--half) at 0 50%);
+  cursor: auto; --half: max(38%, 72% - var(--edge)); clip-path: ellipse(var(--edge) var(--half) at 0 50%);
   transition: clip-path 560ms var(--menu-ease);
 }
 [data-menu="open"] .menu { clip-path: ellipse(99999px 99999px at calc(var(--menu-w) - 99999px) 50%); }
