@@ -17,8 +17,17 @@
 
 ## Things I made
 
-- [The Cellar](https://amos-ng.com/cellartracker/)
-- [Layover-Pi](https://amos-ng.com/Layover-Pi/)
+- [The Cellar](https://amos-ng.com/cellartracker/): my wine collection as a web app and Telegram bot, fully serverless, with no hosting bill.
+  - Stack: plain HTML, CSS and JavaScript on GitHub Pages, Google Apps Script as the API, a Google Sheet as the database, and a Cloudflare Worker for Telegram. All of it runs on free tiers. The only thing that can cost money is the AI, paid per use.
+  - The relay: Telegram expects a plain 200 OK from a webhook, but Apps Script always answers with a redirect, so Telegram treats every delivery as failed. The workaround was polling once a minute. Now a small Cloudflare Worker checks a secret, answers Telegram straight away and passes the message to Apps Script in the background, so replies no longer wait for the next poll.
+  - AI escalation: Claude Haiku reads a wine label from a photo or a misspelt name. If it gets it wrong, one tap on Retry sends it to the stronger Claude Sonnet. Nothing is saved until I confirm, and guests have daily and monthly limits.
+  - Privacy: hidden bottles and prices are removed on the server, so they never reach a visitor's browser.
+  - Tests: more than 100 automated tests run the real backend code against an in-memory copy of Google Sheets on every push.
+- [Layover-Pi](https://amos-ng.com/Layover-Pi/): a Raspberry Pi that backs up camera cards while you travel, then uploads them to Google Photos or Drive at home. Still early: copying is started with a command for now.
+  - Stack: Python, FastAPI and SQLite on a Raspberry Pi 4B, run as sandboxed systemd services.
+  - One Wi-Fi chip, two jobs: it runs its own hotspot and joins home Wi-Fi on the same radio. A radio can only be on one channel, so the hotspot moves to match the home network.
+  - Verified copies: each file is hashed with SHA-256 as it's copied, written to disk, then read back and compared.
+  - Sign-in without leaking a secret: Google sign-in needs a client secret, which can't ship in a public download. A Cloudflare Worker adds it during sign-in and stores nothing.
 
 ---
 
