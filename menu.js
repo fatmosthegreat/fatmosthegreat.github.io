@@ -12,7 +12,7 @@ document.querySelector(`#menu a[href="${location.pathname}"]`)?.setAttribute("ar
 
 const root = document.documentElement;
 const seeHow = document.querySelector(".see");
-const text = document.querySelector(".intro, .col, .in");
+const text = document.querySelector(".lede, .col, .in");
 /** @type {Menu} */
 let menu = { kind: "closed" };
 // Using the menu leaves the cursor in its reach, on this page or the next, so that counts only once it has been out.
