@@ -101,8 +101,9 @@
   .js .bugs.on i { animation: bug 280ms ease both; } .js .bugs.on b { animation: colour 620ms ease both; } .js .bugs.on :is(i, b) { animation-delay: calc(var(--k) * 130ms); }
   @keyframes bug { from { opacity: 0; transform: translateX(-10px); } }
   @keyframes colour { 0%, 45% { background: var(--fg); } }
-  .narrow { display: grid; gap: 9px; }
-  .narrow i { height: 9px; border-radius: 5px; background: var(--fg); clip-path: inset(0 calc((100% - var(--w)) / 2) round 5px); transition: clip-path 800ms var(--inout); transition-delay: calc(var(--k) * 60ms); }
+  .narrow { --sand: #DCCBA3; display: grid; gap: 9px; }
+  [data-theme="light"] .narrow { --sand: #CDBB91; }
+  .narrow i { height: 9px; border-radius: 5px; background: var(--sand); clip-path: inset(0 calc((100% - var(--w)) / 2) round 5px); transition: clip-path 800ms var(--inout); transition-delay: calc(var(--k) * 60ms); }
   .js .narrow:not(.on) i { clip-path: inset(0 0 round 5px); }
   /* They then drain like an hourglass onto the next sentence, which lights up once all the sand is through. */
   .narrow.full i { background: var(--green); transition: background-color 700ms ease; }
