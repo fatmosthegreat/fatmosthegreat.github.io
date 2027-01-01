@@ -65,22 +65,13 @@ const swipe = ({ clientX }) => {
   if (startX > 24 && Math.abs(moved) > 40) show({ kind: moved > 0 ? "open" : "closed" });
 };
 
-/** @param {PointerEvent} event */
-const bloom = (event) => {
-  const wash = document.createElement("span");
-  wash.className = "tap";
-  wash.style.translate = `${event.offsetX}px ${event.offsetY}px`;
-  hit(event, ".ln")?.append(wash);
-  setTimeout(() => wash.remove(), 560);
-};
-
-// In light mode the menu takes the colour of the link under the cursor, finger or keyboard.
+// In light mode the menu takes the colour of the link under the cursor or keyboard. Not a finger: the page is already leaving.
 /** @param {Element | null} link */
 const flood = (link) => {
   const own = link && getComputedStyle(link);
   root.style.setProperty("--flood", own && (own.getPropertyValue("--fill") || own.getPropertyValue("--accent")));
 };
-addEventListener("pointerover", (event) => flood(hit(event, "#menu .ln")));
+addEventListener("pointerover", (event) => event.pointerType === "mouse" && flood(hit(event, "#menu .ln")));
 addEventListener("focusin", (event) => flood(hit(event, "#menu .ln:focus-visible")));
 document.addEventListener("visibilitychange", () => flood(null)); // on leaving, so that coming back finds the menu as it was
 
@@ -109,6 +100,5 @@ root.addEventListener("mouseleave", () => menu.kind === "parting" && close());
 addEventListener("pointerdown", (event) => {
   startX = event.clientX;
   root.classList.remove("first");
-  bloom(event);
 });
 addEventListener("animationend", ({ animationName }) => animationName === "peek" && root.classList.remove("first"));
