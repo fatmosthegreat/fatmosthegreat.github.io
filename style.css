@@ -11,7 +11,7 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .sign { padding-top: 0.9rem; border-top: 1px solid var(--line); text-align: right; color: var(--muted); }
 .name { font-weight: 500; cursor: default; transition: letter-spacing 600ms var(--ease); }
 .name:hover { letter-spacing: 0.04em; }
-/* The menu bulges out of the left edge to offer itself, for anyone who misses See how. It melts back in once the menu is open. */
+/* The menu bulges out of the left edge to offer itself, for anyone who misses the link in the words. It melts back in once the menu is open. */
 .tab { position: absolute; left: 0; top: max(20px, env(safe-area-inset-top)); z-index: 1; }
 .tab svg { display: block; overflow: visible; }
 .tab .bulge { fill: var(--menu-bg); stroke: var(--line); vector-effect: non-scaling-stroke; transform-origin: 0 60px; transition: scale 420ms var(--ease); }
