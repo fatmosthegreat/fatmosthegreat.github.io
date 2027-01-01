@@ -12,6 +12,7 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .name { margin: -10px; padding: 10px; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; -webkit-user-select: none; user-select: none; transition: letter-spacing 600ms var(--ease); }
 .name:hover { letter-spacing: 0.04em; }
 .spec { align-self: end; font-size: 14px; color: var(--muted); }
+.spec a { padding-block: 14px; color: inherit; text-decoration: none; cursor: default; } /* a secret: each word leads to the story behind it, and nothing gives it away */
 .lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
 .lede .ln { --accent: var(--pop); color: color-mix(in srgb, var(--pop) 40%, var(--muted)); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
 .lede .see { color: var(--pop); } /* the way to the case studies comes first */
