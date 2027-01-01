@@ -1,17 +1,17 @@
 /* One column, top-left, one typeface. The page is a short letter; the care is in how things move. */
-:root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --gap: 2.5rem; --foot: max(48px, 22svh - 100px); color-scheme: dark; }
+:root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --gap: 2.5rem; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
 body { margin: 0; font: 17px/1.55 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 .sheet { padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); }
 p, ul { margin: 0; }
 
-/* The words sit above centre; svh leaves room for a phone browser's address bar. */
-main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: var(--gap); padding-block: 48px var(--foot); }
+/* The sentence sits dead centre, whatever is above and below it. svh leaves room for a phone browser's address bar. */
+main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto 1fr; gap: var(--gap); padding-block: 48px; }
 .sign { padding-top: 0.9rem; border-top: 1px solid var(--line); text-align: right; color: var(--muted); }
 .name { font-weight: 500; cursor: default; transition: letter-spacing 600ms var(--ease); }
 .name:hover { letter-spacing: 0.04em; }
-.spec { font-size: 14px; color: var(--muted); }
+.spec { align-self: end; font-size: 14px; color: var(--muted); }
 .lede { color: var(--muted); font-size: clamp(18px, 5.4vw, 24px); line-height: 1.45; letter-spacing: -0.015em; text-wrap: balance; }
 .lede .ln { --accent: var(--pop); color: color-mix(in srgb, var(--pop) 40%, var(--muted)); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
 .lede .see { color: var(--pop); } /* the way to the case studies comes first */
@@ -20,34 +20,25 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 @media (hover: none) and (min-height: 480px) { [data-menu] { overflow: hidden; overscroll-behavior: none; } }
 
 @media (min-width: 900px) {
-  :root { --gap: 2.75rem; --foot: max(72px, 20vh - 104px); }
+  :root { --gap: 2.75rem; }
   body { font-size: 18px; }
-  main { max-width: 36rem; padding-top: 72px; }
+  main { max-width: 36rem; }
   .name { font-size: 19px; }
   .spec { font-size: 15px; }
   .lede { font-size: 28px; }
 }
 
-/* Arrival, on a fresh visit: a lantern behind the first link. It fades up in the dark, swaying, and swells to its
-   brightest; only then does it reach the rest of the page. Nothing flashes, as that can trigger seizures.
-   --lit is how far it reaches, --glow how bright it is, --sway how far it swings. --x, --y is the middle of the link. */
-@property --lit { syntax: "<length>"; inherits: true; initial-value: 70rem; }
-@property --glow { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --sway { syntax: "<length>"; inherits: true; initial-value: 0px; }
-.new .sheet {
-  --hot: #FFF1CF; --x: calc(10.8 * clamp(18px, 5.4vw, 24px) + var(--sway)); --y: calc((100% + 48px - var(--foot)) / 2 - 58px);
-  background-image: radial-gradient(circle at calc(max(24px, 50% - 17rem) + var(--x)) var(--y), rgb(255 178 84 / calc(0.5 * var(--glow))), rgb(255 160 70 / calc(0.16 * var(--glow))) 6rem, transparent calc(8rem + 9rem * var(--glow)));
-  animation: lantern 3400ms backwards;
+/* Arrival, on a fresh visit: the first link brightens, and its light spreads to the rest of the words. Nothing flashes, as
+   that can trigger seizures. --lit is how far the light reaches from the middle of the link, at --x, --y. */
+@property --lit { syntax: "<length>"; inherits: false; initial-value: 1120px; } /* in px: rem is not allowed here, and the light would jump */
+.new main {
+  --x: calc(10.8 * clamp(18px, 5.4vw, 24px)); --y: calc(50% - 1.5 * 1.45 * clamp(18px, 5.4vw, 24px));
+  mask: radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.5) calc(var(--lit) + 4rem), rgb(0 0 0 / 0.15) calc(var(--lit) + 9rem), transparent calc(var(--lit) + 15rem));
+  animation: light 2400ms backwards;
 }
-[data-theme="light"].new .sheet { --hot: #6B3F00; } /* white would vanish on white, so there it glows around dark letters */
-@media (min-width: 900px) { .new .sheet { --x: calc(302px - 1rem + var(--sway)); --y: calc((100% + 72px - var(--foot)) / 2 - 53px); } }
-.new main { mask: radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.5) calc(var(--lit) + 3.5rem), rgb(0 0 0 / 0.18) calc(var(--lit) + 7rem), rgb(0 0 0 / 0.05) calc(var(--lit) + 12rem)); }
-.new .see { color: color-mix(in srgb, var(--hot) calc(100% * var(--glow)), var(--pop)); text-shadow: 0 0 calc(26px * var(--glow)) rgb(255 190 84 / var(--glow)); }
-@keyframes lantern {
-  0% { --lit: -12rem; --glow: 0; --sway: -14px; animation-timing-function: ease-in-out; }
-  26% { --lit: -5rem; --glow: 0.4; --sway: 12px; animation-timing-function: ease-in-out; }
-  46% { --lit: -4rem; --glow: 0.5; --sway: -7px; animation-timing-function: ease-in-out; }
-  64% { --lit: 0rem; --glow: 1; --sway: 0px; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7); }
-  82% { --lit: 30rem; --glow: 0.9; animation-timing-function: ease-out; }
+@media (min-width: 900px) { .new main { --x: 302px; --y: calc(50% - 1.45 * 28px); } }
+@keyframes light {
+  0% { --lit: -15rem; animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+  55% { --lit: 0rem; animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
