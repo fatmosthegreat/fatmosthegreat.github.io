@@ -92,7 +92,7 @@
   .photo img { display: block; width: 100%; height: auto; filter: brightness(0.9); transition: transform 1400ms var(--out); }
   .js .photo:not(.on) img { transform: scale(1.07); }
 
-  /* 2. Errors: the code types itself out, then the errors turn up one after another */
+  /* 2. Errors: the code types itself out, then some of it fails */
   /* Lines of code in an editor's own colours: keyword, function, name, text, type, comment, error */
   .bugs { --kw: #C586C0; --fn: #DCDCAA; --id: #9CDCFE; --tx: #CE9178; --ty: #4EC9B0; --no: #6A9955; --bad: #F14C4C; display: grid; gap: 9px; }
   [data-theme="light"] .bugs { --kw: #B12FD0; --fn: #B58A1B; --id: #2F6FE0; --tx: #D1493F; --ty: #1D97A8; --no: #58A55C; --bad: #D9150B; }
@@ -100,14 +100,12 @@
   .bugs b { flex: var(--n); border-radius: 5px; background: var(--c); }
   .js .bugs:not(.on) i { opacity: 0; }
   .js .bugs.on i { animation: bug 280ms ease both; } .js .bugs.on b { animation: colour 620ms ease both; } .js .bugs.on :is(i, b) { animation-delay: calc(var(--k) * 130ms); }
-  /* An error is a line of its own, and the word above it gets the squiggle. Both wait for their turn, --e. */
-  .bugs .bad { position: relative; }
-  .bugs .bad::after { content: ""; position: absolute; inset: calc(100% + 2px) 0 auto; height: 5px; background: var(--bad); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5'%3E%3Cpath d='M0 2.5Q2.5-.5 5 2.5T10 2.5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x; }
-  .bugs p { margin: 2px 0 6px var(--x); color: var(--bad); font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .js .bugs:not(.on) p, .js .bugs:not(.on) .bad::after { opacity: 0; }
-  .js .bugs.on .bad::after { animation: squiggle 420ms linear both; animation-delay: calc(1700ms + var(--e) * 650ms); }
-  .js .bugs.on p { animation: bug 280ms ease both; animation-delay: calc(1950ms + var(--e) * 650ms); }
-  @keyframes squiggle { from { clip-path: inset(0 100% 0 0); } }
+  /* Then a few lines fail one after another, in the order of --e: each turns red and shakes. */
+  .bugs .bad b { background: var(--bad); }
+  .js .bugs.on .bad { animation: bug 280ms ease calc(var(--k) * 130ms) both, shake 450ms linear calc(1700ms + var(--e) * 500ms); }
+  .js .bugs.on .bad b { animation: fail 150ms ease calc(1700ms + var(--e) * 500ms) both; }
+  @keyframes fail { from { background: var(--c); } }
+  @keyframes shake { 15%, 45%, 75% { translate: -4px; } 30%, 60%, 90% { translate: 4px; } }
   @keyframes bug { from { opacity: 0; transform: translateX(-10px); } }
   @keyframes colour { 0%, 45% { background: var(--fg); } }
   .narrow { --sand: #DCCBA3; display: grid; gap: 9px; }
@@ -290,20 +288,16 @@
   <section class="gap-l">
     <h2 class="col">Then came weeks of Docker errors.</h2>
     <p class="col gap-s">I worked through documentation and forums. I'd fix one and find another, and eventually my lead was ready to call it.</p>
-    <div class="wide bugs gap-m" data-cue data-at="0.75" aria-hidden="true">
-      <i style="--k:0;--w:62%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b class="bad" style="--e:0;--n:5;--c:var(--fn)"></b><b style="--n:3;--c:var(--id)"></b></i>
-      <p style="--e:0;--x:0%">Error: port is already allocated</p>
+    <div class="wide bugs gap-m" data-cue data-at="0.65" aria-hidden="true">
+      <i style="--k:0;--w:62%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:3;--c:var(--id)"></b></i>
       <i style="--k:1;--w:44%;--x:6%"><b style="--n:4;--c:var(--id)"></b><b style="--n:3;--c:var(--ty)"></b><b style="--n:2;--c:var(--id)"></b></i>
-      <i style="--k:2;--w:78%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:3;--c:var(--id)"></b><b class="bad" style="--e:1;--n:4;--c:var(--fn)"></b><b style="--n:6;--c:var(--tx)"></b></i>
-      <p style="--e:1;--x:6%">exec format error</p>
+      <i class="bad" style="--e:0;--k:2;--w:78%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:6;--c:var(--tx)"></b></i>
       <i style="--k:3;--w:35%;--x:12%"><b style="--n:1;--c:var(--no)"></b></i>
       <i style="--k:4;--w:70%;--x:0%"><b style="--n:3;--c:var(--kw)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--ty)"></b></i>
-      <i style="--k:5;--w:52%;--x:6%"><b style="--n:3;--c:var(--id)"></b><b class="bad" style="--e:2;--n:4;--c:var(--fn)"></b><b style="--n:3;--c:var(--tx)"></b></i>
-      <p style="--e:2;--x:6%">connect ECONNREFUSED 172.18.0.3:1883</p>
+      <i class="bad" style="--e:1;--k:5;--w:52%;--x:6%"><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:3;--c:var(--tx)"></b></i>
       <i style="--k:6;--w:84%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--id)"></b><b style="--n:1;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:5;--c:var(--tx)"></b></i>
       <i style="--k:7;--w:40%;--x:0%"><b style="--n:1;--c:var(--no)"></b></i>
-      <i style="--k:8;--w:66%;--x:12%"><b style="--n:3;--c:var(--id)"></b><b class="bad" style="--e:3;--n:5;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--tx)"></b></i>
-      <p style="--e:3;--x:0%">Exited (137) 2 seconds ago</p>
+      <i class="bad" style="--e:2;--k:8;--w:66%;--x:12%"><b style="--n:3;--c:var(--id)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--tx)"></b></i>
       <i style="--k:9;--w:48%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--ty)"></b><b style="--n:3;--c:var(--id)"></b></i>
     </div>
     <p class="col loud gap-m">If we stopped there, I was going back to calibrating sensors.</p>
