@@ -119,7 +119,7 @@ It kept climbing.
 
 It settled 20% higher.
 
-What I learnt: Technology should show what's real, even when it isn't what we hoped to see.
+What I learnt: Build technology to fit reality, not the other way round.
 
 That earned me some trust, so I used it. The team wanted every sensor on one dashboard, visible from anywhere, and it wasn't running. I offered to help, and proposed putting it in the cloud.
 
