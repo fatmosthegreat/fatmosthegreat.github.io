@@ -12,7 +12,7 @@
 [data-theme="light"] {
   color-scheme: light; transition: --menu-bg 320ms var(--ease);
   --bg: #fff; --fg: #1B1A18; --muted: #66635D; --line: #D6D3CC; --panel: #F6F4EF; --screen: #fff;
-  --red: #D5371A; --green: #00803C; --berry: #DE2229; --honey: #FFC020; --honey-deep: #D97F00; --honey-pale: #FFD95A; --honey-ink: #1B1A18; --teal: #007885;
+  --red: #D5371A; --green: #00803C; --berry: #DE2229; --honey: #FBAF00; --honey-deep: #D97F00; --honey-pale: #FFD95A; --honey-ink: #1B1A18; --teal: #007885;
   --spark: #FFB000;
   --menu-bg: var(--flood, #fff); --seam: #1B1A18; --lift: 0%; --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
 }
@@ -36,7 +36,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
 [data-menu] body::after { content: ""; position: fixed; inset: -1px; z-index: 2; clip-path: inset(0); pointer-events: none; border: 1px solid transparent; box-shadow: 0 0 0 36px var(--menu-bg); }
 [data-menu="open"] body::after {
   translate: calc(var(--menu-w) + 1px); border-radius: 36px; border-color: var(--seam, transparent);
-  transition: 560ms var(--menu-ease), border-color 120ms 440ms; /* the line, from the curve once the two have met */
+  transition: translate 560ms var(--menu-ease), border-radius 560ms var(--menu-ease), border-color 120ms 440ms; /* the line, from the curve once the two have met */
 }
 
 /* Without JavaScript the menu is simply a list under the page. */
@@ -48,7 +48,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
 .menu li { min-height: 44px; display: flex; align-items: center; }
 .menu .tools { flex: none; display: flex; margin: 0 0 24px -14px; }
 .menu .icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; transition: color 260ms; }
-.menu .icon:is(:hover, :active) { color: var(--pop); }
+.menu .icon:active { color: var(--pop); }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; } /* the one it would switch to */
 
 [data-menu] .menu {
@@ -88,11 +88,19 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
 .ln span { pointer-events: none; }
 :is(.ln, .links a, .home, .face) [aria-hidden] { -webkit-text-stroke: 0.03em currentColor; } /* the font's arrows are thinner than its letters */
 .ln .g { display: inline-block; width: 0; opacity: 0; overflow: hidden; vertical-align: bottom; font-size: 0.85em; translate: -4px; transition: 420ms var(--ease); }
-.ln:is(:hover, :focus-visible, :active) { color: var(--ink, var(--accent)); background-size: 100% 1px; background-position: 0 100%; }
-.ln:is(:hover, :focus-visible, :active) .g { width: 1em; margin-left: 0.2em; opacity: 1; translate: 0; }
+.ln:is(:focus-visible, :active, .poured) { color: var(--ink, var(--accent)); background-size: 100% 1px; background-position: 0 100%; }
+.ln:is(:focus-visible, :active, .poured) .g { width: 1em; margin-left: 0.2em; opacity: 1; translate: 0; }
 :is(.ln, .icon):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 .ln .tap { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); animation: bloom 560ms var(--ease) forwards; }
 @keyframes bloom { from { scale: 0; } to { scale: 18; opacity: 0; } }
+
+/* A tap: the colour pours out from the finger over the whole menu, and all but the chosen link fades. */
+@property --spread { syntax: "<length>"; inherits: false; initial-value: 0px; }
+html:has(.poured) { --menu-bg: var(--flood); transition: --menu-bg 80ms 160ms; } /* the corners beside the page, once the colour is there */
+.menu:has(.poured) { background: radial-gradient(circle at var(--pour-at), var(--flood) var(--spread), transparent calc(var(--spread) + 1px)) var(--menu-bg); animation: pour 440ms cubic-bezier(0.5, 0, 0.3, 1) both; }
+.menu:has(.poured) :is(p, .tools, .ln:not(.poured)) { opacity: 0; transition: opacity 220ms; }
+.menu .poured { --ink: #1B1A18; color: var(--ink); }
+@keyframes pour { to { --spread: 115vh; } }
 
 /* On the first case study of a visit the menu peeks: quick out, a short rest, an unhurried return. The page's opening
    animation holds until then. The peek animates --edge itself, so the white border cannot drift from it. */
@@ -105,10 +113,13 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
 .first[data-menu="closed"] .menu > * { opacity: 0.85; translate: -10px; }
 .first[data-menu="closed"] .menu::after { border: 2px solid var(--pop); }
 
+/* For a mouse only. iPhones take the first tap for a hover if hovering would reveal something, and open the link on the second. */
 @media (any-hover: hover) {
+  .ln:hover { color: var(--ink, var(--accent)); background-size: 100% 1px; background-position: 0 100%; }
+  .ln:hover .g { width: 1em; margin-left: 0.2em; opacity: 1; translate: 0; }
+  .menu .icon:hover { color: var(--pop); }
   .list:has(.ln:hover) .ln:not(:hover) { opacity: 0.42; }
   [data-menu="parting"]:has(.see:hover) .menu { transition-delay: 250ms; } /* a cursor only crossing See how is gone by then */
 }
-@media (any-hover: none) { .see:hover:not(:active) { color: inherit; background-size: 0% 1px, 100% 1px; } } /* phones keep hover on after a tap */
 @media (min-width: 900px) { :root { --peek: min(10vw, 140px); } .menu { padding-left: 40px; } }
 @media (prefers-reduced-motion: reduce) { .sheet, .sheet > *, body::after, .menu, .menu *, .ln, .tap { transition: none !important; animation: none !important; } .tap { display: none; } }
