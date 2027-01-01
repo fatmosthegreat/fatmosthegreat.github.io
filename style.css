@@ -13,7 +13,8 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .name:hover { letter-spacing: 0.04em; }
 .spec { font-size: 14px; color: var(--muted); }
 .lede { color: var(--muted); font-size: clamp(18px, 5.4vw, 24px); line-height: 1.45; letter-spacing: -0.015em; text-wrap: balance; }
-.lede .ln { --accent: var(--pop); color: var(--pop); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
+.lede .ln { --accent: var(--pop); color: color-mix(in srgb, var(--pop) 40%, var(--muted)); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
+.lede .see { color: var(--pop); } /* the way to the case studies comes first */
 
 /* One screen, nothing to scroll to on a phone. Short screens still need it, and so does the menu without JavaScript. */
 @media (hover: none) and (min-height: 480px) { [data-menu] { overflow: hidden; overscroll-behavior: none; } }
