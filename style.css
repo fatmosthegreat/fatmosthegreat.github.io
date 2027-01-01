@@ -17,6 +17,9 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .contact li { min-height: 44px; display: flex; align-items: center; }
 .see, .contact { --accent: #fff; } /* Colour belongs to the projects. */
 
+/* One screen, nothing to scroll to on a phone. Short screens still need it, and so does the menu without JavaScript. */
+@media (hover: none) and (min-height: 480px) { [data-menu] { overflow: hidden; overscroll-behavior: none; } }
+
 @media (min-width: 900px) {
   :root { --gap: 2.75rem; --foot: max(72px, 20vh - 104px); }
   body { font-size: 18px; }
