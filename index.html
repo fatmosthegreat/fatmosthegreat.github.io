@@ -25,9 +25,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <link rel="stylesheet" href="menu.css?v=12">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text version for AI agents">
+<script>
+  // The arrival plays once in a tab, and again on a refresh. Anyone coming back from an article finds everything in place.
+  {
+    const refreshed = performance.getEntriesByType("navigation")[0].type === "reload";
+    document.documentElement.classList.toggle("new", refreshed || !sessionStorage.getItem("met"));
+    sessionStorage.setItem("met", "yes");
+  }
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
