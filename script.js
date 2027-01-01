@@ -2,7 +2,7 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // The stories used to live at hash links on this page; send old links to their own pages.
-  const moved = { farming: "farm.html", legacy: "etl.html" };
+  const moved = { farming: "/farm", legacy: "/etl" };
   function redirect() { const page = moved[location.hash.slice(1)]; if (page) location.replace(page); }
   redirect();
   window.addEventListener("hashchange", redirect);

@@ -10,10 +10,10 @@
 
 ## Work
 
-- [Modernising a legacy system](https://amos-ng.com/etl.html): Oracle Cloud proof of concept, data integration (Oracle, 2022)
-- [Teaching a farm to talk](https://amos-ng.com/farm.html): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
-- [Getting decoys to compare notes](https://amos-ng.com/honeypot.html): honeypots and federated learning across three simulated organisations on AWS (2026)
-- [Don't give them another screen](https://amos-ng.com/meerkat.html): a hackathon prototype that cues a busy preschool teacher on the wrist (HackRift, 2026)
+- [Modernising a legacy system](https://amos-ng.com/etl): Oracle Cloud proof of concept, data integration (Oracle, 2022)
+- [Teaching a farm to talk](https://amos-ng.com/farm): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
+- [Getting decoys to compare notes](https://amos-ng.com/honeypot): honeypots and federated learning across three simulated organisations on AWS (2026)
+- [Don't give them another screen](https://amos-ng.com/meerkat): a hackathon prototype that cues a busy preschool teacher on the wrist (HackRift, 2026)
 
 ## Things I made
 
