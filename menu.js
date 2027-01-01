@@ -11,7 +11,7 @@ if (!document.getElementById("menu")) {
 document.querySelector(`#menu a[href="${location.pathname}"]`)?.setAttribute("aria-current", "page");
 
 const root = document.documentElement;
-const seeHow = document.querySelector(".see");
+const openers = [...document.querySelectorAll(".see")];
 const text = document.querySelector(".lede, .col, .in");
 /** @type {Menu} */
 let menu = { kind: "closed" };
@@ -26,7 +26,7 @@ const show = (next) => {
   root.dataset.menu = next.kind;
   if (next.kind === "parting") root.style.setProperty("--parted", `${next.by}px`);
   document.querySelector(".sheet")?.toggleAttribute("inert", next.kind === "open");
-  seeHow?.setAttribute("aria-expanded", String(next.kind === "open"));
+  openers.forEach((opener) => opener.setAttribute("aria-expanded", String(next.kind === "open")));
 };
 const close = () => show({ kind: "closed" });
 close();
@@ -37,7 +37,7 @@ const hit = ({ target }, selector) => (target instanceof Element ? target.closes
 // How near the left edge the mouse must come. It stops short of the words, and further out beside an article.
 const reach = () => {
   const margin = (innerWidth - (text?.clientWidth ?? 0)) / 2;
-  return seeHow ? Math.min(innerWidth / 4, margin) : margin / 2;
+  return openers.length ? Math.min(innerWidth / 4, margin) : margin / 2;
 };
 
 /** @param {PointerEvent} event @returns {Menu} */

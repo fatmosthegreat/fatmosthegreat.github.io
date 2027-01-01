@@ -11,6 +11,14 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .sign { padding-top: 0.9rem; border-top: 1px solid var(--line); text-align: right; color: var(--muted); }
 .name { font-weight: 500; cursor: default; transition: letter-spacing 600ms var(--ease); }
 .name:hover { letter-spacing: 0.04em; }
+/* The menu bulges out of the left edge to offer itself, for anyone who misses See how. It melts back in once the menu is open. */
+.tab { position: absolute; left: 0; top: max(20px, env(safe-area-inset-top)); z-index: 1; }
+.tab svg { display: block; overflow: visible; }
+.tab .bulge { fill: var(--menu-bg); stroke: var(--line); vector-effect: non-scaling-stroke; transform-origin: 0 60px; transition: scale 420ms var(--ease); }
+.tab .lines { stroke: var(--muted); stroke-width: 1.5; transition: stroke 260ms, translate 420ms var(--ease), opacity 200ms; }
+.tab:is(:hover, :focus-visible) { .bulge { scale: 1.2 1.05; } .lines { stroke: var(--pop); translate: 4px; } }
+.tab:active .bulge { scale: 1.35 1.1; }
+[data-menu="open"] .tab { .bulge { scale: 0 0.5; } .lines { opacity: 0; } }
 .spec { font-size: 14px; color: var(--muted); }
 .lede { color: var(--muted); font-size: clamp(18px, 5.4vw, 24px); line-height: 1.45; letter-spacing: -0.015em; text-wrap: balance; }
 .lede .ln { --accent: var(--pop); color: var(--pop); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
@@ -29,5 +37,8 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 
 /* Arrival, on a fresh visit: everything comes into focus together. */
 .new main { animation: focus 2100ms var(--ease) both; }
+.new .tab .bulge { animation: emerge 1100ms 900ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
+.new .tab .lines { animation: focus 700ms 1400ms backwards; }
+@keyframes emerge { from { scale: 0 0.5; } }
 @keyframes focus { from { opacity: 0; filter: blur(12px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
