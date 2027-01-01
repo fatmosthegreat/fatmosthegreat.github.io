@@ -129,19 +129,16 @@
   .live .ico { color: var(--c, var(--green)); }
   .live.berry .ico { --fill: var(--berry); --seed: var(--bg); }
 
-  .split { --burst: 2.6; --flare: #1FE05A; display: grid; gap: 3rem; align-items: start; margin-top: 7.5rem; /* room for the bottom of the hourglass */ }
+  .split { --burst: 2.6; display: grid; gap: 3rem; align-items: start; margin-top: 7.5rem; /* room for the bottom of the hourglass */ }
   .phone { position: relative; width: min(100%, 290px); margin-inline: auto; padding: 46px 14px 54px; border: 1.5px solid var(--line); border-radius: 42px; background: var(--screen); }
   .phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 16px; margin-left: -37px; border-radius: 9px; background: var(--line); }
   .phone .glow { position: absolute; inset: -46%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 55%, transparent), color-mix(in srgb, var(--green) 20%, transparent) 55%, transparent); transition: opacity 1400ms ease, transform 1400ms var(--out); pointer-events: none; }
   .phone .screen { display: grid; gap: 10px; transition: opacity 500ms ease; }
   .js :is(.phone:not(.on), .split:not(.lit) .phone) .screen { opacity: 0; }
   .js :is(.phone:not(.on), .split:not(.lit) .phone) .glow { opacity: 0; transform: scale(0.8); }
-  /* The data arrives: a vivid flash out to the edges of the screen, which settles into the glow above. */
+  /* The data arrives: the glow bursts out to the edges of the screen, then settles. */
   .js .split.lit .phone.on .glow { animation: flare 2600ms both; }
-  .glow::after { content: ""; position: absolute; inset: 0; opacity: 0; background: radial-gradient(closest-side, var(--flare), color-mix(in srgb, var(--flare) 55%, transparent) 45%, transparent); }
-  .js .split.lit .phone.on .glow::after { animation: vivid 2600ms both; }
   @keyframes flare { from { opacity: 0; transform: scale(0.8); animation-timing-function: var(--out); } 30% { opacity: 1; transform: scale(var(--burst)); } 40% { transform: scale(var(--burst)); animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); } }
-  @keyframes vivid { 30%, 40% { opacity: 0.85; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); } }
 
   /* 4. The metal box: every pulse dies at the wall */
   .box { width: 100%; }
@@ -194,10 +191,10 @@
   .field svg { width: 34px; height: 48px; color: var(--berry); --fill: var(--berry); --seed: var(--bg); transition: color 450ms ease, transform 700ms var(--out); transition-delay: var(--d, 0ms); }
   .field use { transition: fill 450ms ease; }
   .js .online:not(.on)::before { opacity: 0; }
-  /* The same flash, in strawberry red. */
-  .online::after { content: ""; position: absolute; inset: -50vh -30vw; z-index: -1; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, #FF1F3A, rgb(255 31 58 / 0.55) 45%, transparent); }
+  /* The same burst, in strawberry red. */
+  .online::after { content: ""; position: absolute; inset: -50vh -30vw; z-index: -1; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--berry) 45%, transparent), color-mix(in srgb, var(--berry) 18%, transparent) 55%, transparent); }
   .js .online.on::after { animation: burst 2600ms both; }
-  @keyframes burst { from { transform: scale(0.3); animation-timing-function: var(--out); } 30%, 40% { opacity: 0.85; transform: none; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); } to { transform: scale(0.5); } }
+  @keyframes burst { from { transform: scale(0.3); animation-timing-function: var(--out); } 30%, 40% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); } to { transform: scale(0.5); } }
   .js .field:not(.on) svg { color: var(--line); --fill: transparent; --seed: transparent; transform: translateY(8px) scale(0.86); }
 
   /* What each part taught me: headline plus this line is the whole story for anyone skimming */
