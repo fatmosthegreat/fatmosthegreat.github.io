@@ -64,8 +64,8 @@ def leg(hind,ph,g,body,far):
     R0=pts[2][1];up=mix(pts[1][0],hk,.86 if hind else .8)
     o=f'<path class="points" d="{cap(up,R0+(.6 if hind else 1),hk,R0)}{chain(pts[2:])}{cap(fet,5,hoof,4.5)}"/>'
     o+=f'<path class="{c}" d="{thigh}{chain(pts[:2]+[(up,R0+1.6)])}"/>'
-    m=mix(hk,fet,.5);sock=f'{"far" if far else "near"}-{"hind" if hind else "fore"}'
-    o+=f'<path class="{sock}" fill="{"#CBC4BB" if far else WHITE}" d="{cap(m,6,fet,6)}{cap(fet,6,hoof,5.4)}"/>'
+    m,low=mix(hk,fet,.5),mix(hk,fet,.85);sock=f'{"far" if far else "near"}-{"hind" if hind else "fore"}'
+    o+=f'<g class="{sock}" fill="{"#CBC4BB" if far else WHITE}"><path class="tall" d="{cap(m,6,fet,6)}"/><path d="{cap(low,6,fet,6)}{cap(fet,6,hoof,5.4)}"/></g>'
     dr=(math.cos(a),-math.sin(a));pr=(-dr[1],dr[0])      # hoof wedge
     q=lambda u,v:(hoof[0]+dr[0]*u+pr[0]*v,hoof[1]+dr[1]*u+pr[1]*v)
     if y<1:poly=[(hoof[0]-6,7),(hoof[0]+5,8),(hoof[0]+10,0),(hoof[0]-7,0)]
@@ -101,7 +101,7 @@ def horse(t,g,ride=None):
     jk=rider(ride,t,g,body,HD) if ride is not None else ''
     return(lg[0]+lg[1]+f'<path class="far" d="{ear(5)}"/><path class="points" d="{tail}"/>'
       f'<path class="coat" d="{torso}{neck}{head}"/>'+lg[2]+lg[3]+
-      f'<path class="coat" d="{ear(0)}"/><path class="shine" d="{sheen}"/><path class="tips" d="{muz}{eart}"/><path class="points" d="{mane}{fore}"/><path class="blaze" fill="{WHITE}" d="{bl}"/>'
+      f'<path class="coat" d="{ear(0)}"/><path class="shine" d="{sheen}"/><path class="tips" d="{muz}{eart}"/><path class="points" d="{mane}{fore}"/><path class="blaze" fill="{WHITE}" d="{bl}"/><path class="star" stroke="#CFC2B8" stroke-width="5.5" stroke-linecap="round" d="M{P(HD((24,4)))}h0"/>'
       f'<path class="shade" d="{cloth}"/>{number}'
       f'<path stroke="#140D0B" stroke-width="5" stroke-linecap="round" d="M{P(e)}h0"/><path class="nostril" stroke-width="3.500" stroke-linecap="round" d="M{P(n)}h0"/>'.replace('3.500','3.5')+jk)
 PANT,PANT2,BOOT,SKIN='#F4F2EE','#B9BABD','#1D1D20','#E9B58C'
@@ -129,6 +129,8 @@ def rider(p,t,g,body,HD):
     pa=lambda c,d,x='':f'<path {"fill" if c[0]=="#" else "class"}="{c}"{x} d="{d}"/>'
     edge=f' stroke="{PANT2}" stroke-width="3.5" paint-order="stroke"'
     toe=add(ft,(9,-3))
+    band=pa('tops',cap(kn,7.4,mix(kn,ft,.2),7))
+    spots=pa('spots',''.join(cap(q,5.6,add(q,(.1,0)),5.6) for q in(mix(wa,sh,k) for k in(.06,.5,.94))))
     if turn:                                   # facing us: two shoulders, a face, one fist in the air
         beat=5*math.sin(2*math.pi*2*t)
         ns=add(sh,(-13*turn,0));e1=mix(el,add(ns,(-21,9+beat*.5)),lift);f1=mix(ha,add(ns,(-15,37+beat)),lift)
@@ -136,9 +138,9 @@ def rider(p,t,g,body,HD):
         dot=lambda x,y,w,c:f'<path stroke="{c}" stroke-width="{w}" stroke-linecap="round" d="M{hh(x,y)}h0"/>'
         return (f'<path fill="none" stroke="{BOOT}" stroke-width="2.5" d="M{P(fa)}L{P(bit)}"/>'
           +pa(SKIN,cap(sh,6,hd,6))
-          +pa(PANT,cap(hip,13.5,wa,12)+cap(hip,13,kn,7.5),edge)+pa(BOOT,cap(kn,7,ft,5)+cap(ft,5,toe,3.5))
+          +pa(PANT,cap(hip,13.5,wa,12)+cap(hip,13,kn,7.5),edge)+pa(BOOT,cap(kn,7,ft,5)+cap(ft,5,toe,3.5))+band
           +pa(SKIN,cap(fa,4.8,add(fa,(2,0)),4.8))+pa('shade',chain([(fs,8.5),(fe,7),(mix(fe,fa,.88),5)]))
-          +pa('silk',chain([(wa,12.5),(mix(wa,sh,.55),14),(sh,11)])+cap(ns,8.5,fs,8.5))
+          +pa('silk',chain([(wa,12.5),(mix(wa,sh,.55),14),(sh,11)])+cap(ns,8.5,fs,8.5))+spots
           +pa(SKIN,cap(h(0,-2),11,h(0,-5),9.5))
           +dot(-4+q,-3,3,BOOT)+dot(4.5+q,-3,3,BOOT)+f'<path fill="#fff" d="M{hh(-5+q,-7.5)}Q{hh(q,-8.5)} {hh(5+q,-7.5)}Q{hh(4+q,-13.5)} {hh(q,-13.5)}Q{hh(-4+q,-13.5)} {hh(-5+q,-7.5)}Z"/>'
           +pa('cap','M'+hh(-13,0)+'C'+hh(-14,18)+' '+hh(14,18)+' '+hh(13,0)+'Z')
@@ -149,8 +151,8 @@ def rider(p,t,g,body,HD):
       +f'<path fill="none" stroke="{BOOT}" stroke-width="2.5" d="M{P(ha)}L{P(bit)}"/>'
       +pa(SKIN,cap(sh,6,hd,6)+cap(h(2,-3),9.5,h(5,-5),8.5))
       +pa(PANT,cap(hip,13.5,wa,12)+cap(hip,13,kn,7.5),edge)
-      +pa('silk',chain([(wa,12.5),(mid,13.5),(sh,11.5)]))
-      +pa(BOOT,cap(kn,7,ft,5)+cap(ft,5,toe,3.5))
+      +pa('silk',chain([(wa,12.5),(mid,13.5),(sh,11.5)]))+spots
+      +pa(BOOT,cap(kn,7,ft,5)+cap(ft,5,toe,3.5))+band
       +pa('cap','M'+P(h(-14,-4))+'C'+P(h(-15,9))+' '+P(h(-7,14))+' '+P(h(1,14))+'C'+P(h(9,14))+' '+P(h(14,8))+' '+P(h(14,1))+'L'+P(h(21,-1))+'L'+P(h(20,-3))+'L'+P(h(4,-2))+'L'+P(h(-4,-6))+'Z')
       +pa(SKIN,cap(ha,4.5,add(ha,(2,0)),4.5))
       +pa('shade',cap(sh,9.7,el,8.2)+cap(el,8.2,ha,5.9))+pa('sleeves',cap(sh,9,el,7)+cap(el,7,mix(el,ha,.85),4.8)))
@@ -172,7 +174,7 @@ Q=POSE;c,d,u=Q['cruise'],Q['drive'],Q['up']
 LV=[Q['crouch'],mix(Q['crouch'],c,.5),c,mix(c,d,.35),mix(c,d,.7),d,mix(d,u,.35),mix(d,u,.75),u,mix(u,Q['cheer'],.55),Q['cheer']]
 STYLE='<style>'+''.join(f'.{k}{{fill:var(--{k})}}' for k in('coat','far','shine','silk','sleeves','cap','shade'))+(
   '.points,.tips{fill:var(--points)}.points{stroke:var(--edge);stroke-width:2.4;paint-order:stroke}.nostril{stroke:var(--edge)}'   # the edge keeps black points visible on a dark page
-  '#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}')+''.join(f'.{k}{{opacity:var(--{k},0)}}' for k in('near-hind','far-hind','near-fore','far-fore','blaze'))+'</style>'
+  '.spots{fill:var(--spots,none)}.tops{fill:var(--tops,none)}#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}')+''.join(f'.{k}{{opacity:var(--{k},0)}}' for k in('near-hind','far-hind','near-fore','far-fore','tall','blaze','star'))+'</style>'
 def sheet(n,rows,extra=''):put(n,grid(rows).replace('">','">'+STYLE+extra,1))
 # the horse, one row each: walking in, settling in the gate (6), galloping without the jockey
 sheet('horse',[[horse(i/N,walk,Q['sit']) for i in range(N)],[horse(.5,st,mix(Q['sit'],Q['ready'],ss(i/5))) for i in range(6)],[horse(i/N,gal) for i in range(N)]],
