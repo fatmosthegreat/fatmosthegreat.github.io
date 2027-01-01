@@ -6,15 +6,15 @@
   --menu-bg: #060707; --menu-fg: #E8E8E6; --menu-muted: #9A9C9F; --rule: #232527; --pop: #fff;
 }
 
-/* Light is ink on warm paper. Colour glows on black but dulls on paper, so here it fills the menu instead of the link:
+/* Light is ink on white, beside a cream menu. Colour glows on black but dulls on white, so here it fills the menu instead of the link:
    menu.js puts the colour of the link under the cursor in --flood. */
 @property --menu-bg { syntax: "<color>"; inherits: true; initial-value: #060707; }
 [data-theme="light"] {
   color-scheme: light; transition: --menu-bg 320ms var(--ease);
-  --bg: #F6F3EC; --fg: #1B1A18; --muted: #66625A; --line: #CBC5B7; --panel: #EEEADF; --screen: #FBF9F4;
+  --bg: #fff; --fg: #1B1A18; --muted: #66635D; --line: #D6D3CC; --panel: #F6F4EF; --screen: #fff;
   --red: #D5371A; --green: #00803C; --berry: #DE2229; --honey: #FFC020; --honey-deep: #D97F00; --honey-pale: #FFD95A; --honey-ink: #1B1A18; --teal: #007885;
   --spark: #FFB000;
-  --menu-bg: var(--flood, #E6DFCF); --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
+  --menu-bg: var(--flood, #F8F1DF); --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
 }
 [data-menu], [data-menu] body { overflow-x: clip; touch-action: pan-y pinch-zoom; }
 [data-menu="parting"] { --edge: calc(1.6 * var(--parted)); }

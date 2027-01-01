@@ -10,7 +10,7 @@
 
   const paint = () => {
     document.documentElement.dataset.theme = theme();
-    bar?.setAttribute("content", theme() === "light" ? "#F6F3EC" : "#111213");
+    bar?.setAttribute("content", theme() === "light" ? "#ffffff" : "#111213");
   };
   paint();
   system.addEventListener("change", paint);
