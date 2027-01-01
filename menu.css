@@ -57,7 +57,7 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
   position: fixed; inset: 0 auto 0 0; z-index: 3; width: var(--menu-w); overflow: hidden; overscroll-behavior: contain;
   direction: rtl; scrollbar-width: thin; /* on a very short screen the scroll bar goes on the left, clear of the page's edge */
   display: flex; flex-direction: column; padding-right: 0;
-  --half: max(38%, 72% - var(--edge)); --tip: max(var(--edge) + 1px, var(--page) - 1px);
+  --half: max(38%, 72% - var(--edge)); --tip: max(min(2 * var(--edge), var(--edge) + 1px), var(--page) - 1px);
   clip-path: ellipse(calc(var(--tip) + var(--far)) calc(var(--half) + var(--far) + 1px) at calc(-1 * var(--far)) 50%);
   transition: --edge 560ms var(--menu-ease), --page 560ms var(--menu-ease), --far 560ms var(--menu-ease);
 }
