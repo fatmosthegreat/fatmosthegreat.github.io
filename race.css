@@ -1,7 +1,7 @@
 /* Tap the line above the name: it drops, a starting gate and a winning post rise, and a horse runs the length of it.
    race.js adds "race" until the horse is gone. --u is one centimetre of horse, and a drawing is 400 by 310 of them. */
-.sign { --u: 0.3px; --drop: calc(330 * var(--u)); --fall: 700ms cubic-bezier(0.45, 0, 0.2, 1); transition: translate var(--fall); }
-@media (min-width: 900px) { .sign { --u: 0.4px; } }
+.sign { --u: 0.2px; --drop: calc(330 * var(--u)); --fall: 700ms cubic-bezier(0.45, 0, 0.2, 1); transition: translate var(--fall); }
+@media (min-width: 900px) { .sign { --u: 0.3px; } }
 .line { position: absolute; inset: -28px 0 auto; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
 .line:focus-visible { outline: 2px solid currentColor; border-radius: 2px; }
 
@@ -31,9 +31,9 @@
   .race .gate::after { scale: 1; transition-delay: 5.9s; }
   .race .track .horse {
     background: url(img/race-horse.svg) 0 0 / 1200%;
-    animation: enter 3.6s 0.9s linear both, stride 0.75s 0.9s steps(12) infinite, settle 1.5s 4.5s step-end, run 5.2s 6s linear forwards, gallop 0.5s 6s steps(12) infinite;
+    animation: enter 3.6s 0.9s linear both, stride 1s 0.9s steps(12) infinite, settle 1.5s 4.5s step-end, run 5.2s 6s linear forwards, gallop 0.56s 6s steps(12) infinite;
   }
-  .race .track .jockey { background: url(img/race-jockey.svg) 0 0 / 1200%; animation: ride 5.2s 6s step-end forwards, stride 0.5s 6s steps(12) infinite; }
+  .race .track .jockey { background: url(img/race-jockey.svg) 0 0 / 1200%; animation: ride 5.2s 6s step-end forwards, stride 0.56s 6s steps(12) infinite; }
 }
 @keyframes enter { from { translate: calc(-360 * var(--u)); } to { translate: calc(24px + 0.2 * var(--length) - 245 * var(--u)); } }
 /* 58% is the winning post, whatever the screen. */
