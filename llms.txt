@@ -201,9 +201,11 @@ With federated learning, each site trains on its own data and shares only what i
 
 That's the idea, and this is the system I designed for it on AWS.
 
-- Each organisation, in its own VPC, three in all: honeypot (Amazon EKS) → logs → log processing (AWS Lambda) → features → local training (AWS Fargate)
+- Each organisation, in its own VPC, three in all: honeypot (Amazon ECS) → logs → log processing (AWS Lambda) → features → local training (AWS Fargate)
 - Between VPCs, over AWS PrivateLink: only model weights go out, and the shared model comes back
 - Coordinator, in a separate VPC: aggregator (Flower on Amazon ECS) → shared model, sent back to everyone
+
+In the end the honeypots ran on Amazon EKS, because we understood the module favoured Kubernetes. I'd still choose ECS for this: each site runs one small honeypot, and that doesn't need a cluster of its own to look after.
 
 ### “Won't training an AI model be too troublesome?”
 

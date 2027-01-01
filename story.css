@@ -1,0 +1,56 @@
+/* What the case studies share. Each page sets --own, its colour, and --own-text where that is too pale to read. */
+:root {
+  --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --panel: #18191B; --screen: #0B0C0D;
+  --own-text: var(--own);
+  --out: cubic-bezier(0.23, 1, 0.32, 1); --inout: cubic-bezier(0.77, 0, 0.175, 1);
+  --pad: max(24px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+:where(h1, h2, p, figure, ul, ol, dl, dd) { margin: 0; padding: 0; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.6 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+main { overflow: hidden; overflow: clip; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--own); outline-offset: 4px; border-radius: 4px; }
+svg { display: block; }
+
+.col { width: min(100% - 2 * var(--pad), 34rem); margin-inline: auto; }
+.wide { width: min(100% - 2 * var(--pad), 42rem); margin-inline: auto; }
+:where(.col > p + p) { margin-top: 1.15rem; }
+p { text-wrap: pretty; }
+h1, h2, .loud, .learnt { font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(42px, 12.4vw, 76px); line-height: 1; letter-spacing: -0.045em; }
+h2 { font-size: clamp(31px, 8.4vw, 44px); line-height: 1.08; letter-spacing: -0.035em; }
+.loud { font-size: clamp(26px, 7vw, 30px); line-height: 1.2; letter-spacing: -0.025em; }
+.gap-s { margin-top: 2rem; } .gap-m { margin-top: 3rem; } .gap-l { margin-top: clamp(5rem, 12vh, 6.5rem); }
+
+.home { display: inline-flex; align-items: center; min-height: 44px; margin-top: max(12px, env(safe-area-inset-top)); font-size: 15px; color: var(--muted); text-decoration: none; }
+.hero { padding-top: clamp(3.5rem, 11vh, 6.5rem); }
+.titled { display: flex; align-items: center; gap: 0.7rem; }
+.meta { margin-top: 1.5rem; font-size: 15px; color: var(--muted); }
+
+/* What each part taught me: headline plus this line is the whole story for anyone skimming */
+.learnt { position: relative; padding-left: 20px; color: var(--own-text); font-size: clamp(22px, 5.8vw, 26px); line-height: 1.28; letter-spacing: -0.02em; }
+.learnt small { display: block; margin-bottom: 0.45rem; font-size: 14px; letter-spacing: 0; font-weight: 400; line-height: 1.4; color: var(--muted); }
+.learnt::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--own); transform-origin: top; transition: transform 900ms var(--out); }
+.js .learnt:not(.on)::before { transform: scaleY(0); }
+
+.links { list-style: none; border-top: 1px solid var(--line); padding-top: 1rem; }
+.links a { display: flex; justify-content: space-between; align-items: center; min-height: 52px; text-decoration: none; }
+.links a span { color: var(--own-text); transition: transform 200ms var(--out); }
+.links .prev { justify-content: flex-start; gap: 0.6rem; }
+.tools { font-size: 15px; color: var(--muted); }
+footer { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+
+.away, .away *, .away *::after { animation-play-state: paused !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home:hover { color: var(--fg); }
+  .links a:hover { color: var(--own-text); } .links a:hover span { transform: translateX(3px); } .links .prev:hover span { transform: translateX(-3px); }
+}
+@media (min-width: 900px) {
+  body { font-size: 20px; }
+  .col { width: 42rem; padding-right: 8rem; }
+  .titled { position: relative; } .titled svg { position: absolute; right: calc(100% + 20px); bottom: 24px; width: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

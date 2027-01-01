@@ -1,0 +1,22 @@
+// @ts-check
+// Limits that keep this code easy to read in one go, whoever or whatever wrote it.
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
+
+export default defineConfig(tseslint.configs.strictTypeChecked, {
+  languageOptions: { parserOptions: { projectService: true } },
+  linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: "error" },
+  rules: {
+    complexity: ["error", 5],
+    "max-depth": ["error", 2],
+    "max-lines": ["error", 130],
+    "max-lines-per-function": ["error", 40],
+    "max-params": ["error", 3],
+    "no-else-return": "error",
+    "no-nested-ternary": "error",
+    "@typescript-eslint/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }],
+    "@typescript-eslint/no-misused-spread": ["error", { allow: ["string"] }],
+    "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+    "@typescript-eslint/switch-exhaustiveness-check": "error",
+  },
+});

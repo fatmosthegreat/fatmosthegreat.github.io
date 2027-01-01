@@ -25,16 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
-<script>
-  // Every visual is written in its finished state. Only when motion is welcome do we add "js",
-  // which winds them back to their "before" state, ready to play.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
-  // On the first case study of a visit the menu peeks, and the opening animation waits for it. menu.js drops "first"
-  // when the peek is over; the timer is for when menu.js never loads, and starts once the tab is seen.
-  if (!sessionStorage.getItem("peeked")) document.documentElement.classList.add("first");
-  sessionStorage.setItem("peeked", "yes");
-  requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.remove("first"), 2500));
-</script>
+<script src="motion.js?v=1"></script>
 <style>
   /* This page wears the Meerkat brand, not the portfolio's: Burrow, Dune, Saffron and Dusk in full-width bands.
      Saffron is never text on Dune (2.06:1), and text on Dusk is always white. */
@@ -175,9 +166,9 @@
   /* Phones can't hover, so it plays by itself while it's on screen: load, light up, buzz, four times over */
   @media (hover: none), (max-width: 600px) {
     .js .face.on .case { animation: none; }
-    .js .face.here .load { animation: load-loop 4s linear 4; }
-    .js .face.here .glow { animation: glow-loop 4s linear 4; }
-    .js .face.here .case { animation: buzz-loop 4s linear 4; }
+    .js .face.on:not(.away) .load { animation: load-loop 4s linear 4; }
+    .js .face.on:not(.away) .glow { animation: glow-loop 4s linear 4; }
+    .js .face.on:not(.away) .case { animation: buzz-loop 4s linear 4; }
   }
   @keyframes load-loop { 0% { stroke-dashoffset: 1; opacity: 1; } 32%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
   @keyframes glow-loop { 0%, 32% { opacity: 0; } 36%, 92% { opacity: 1; } 100% { opacity: 0; } }
@@ -200,9 +191,6 @@
   .rise:not(.on) .w { opacity: 0; transform: translateY(0.55em); }
   .light .w { transition: opacity 250ms linear calc(var(--w) * 40ms); }
   .light:not(.on) .w { opacity: 0.22; }
-
-  /* Reached by a jump, not a scroll: be finished, don't perform. */
-  .now, .now *, .now::before, .now *::after { transition: none !important; animation: none !important; }
 
   @media (hover: hover) and (pointer: fine) {
     /* Hovering winds the ring round again, then it buzzes */
@@ -253,7 +241,7 @@
         <p>We'd been working on seeing, but the problem was telling.</p>
       </div>
     </div>
-    <div class="in gap" aria-hidden="true"><div class="shift" data-cue data-at="0.55"><span>Seeing</span><span>Telling</span></div></div>
+    <div class="in gap" aria-hidden="true"><div class="shift" data-at="0.55"><span>Seeing</span><span>Telling</span></div></div>
   </section>
 
   <section class="band learnt saffron"><div class="in"><small>What I learnt</small><p class="big">Before improving the solution, check it's solving the right problem.</p></div></section>
@@ -281,7 +269,7 @@
     </div>
     <figure class="in gap">
       <div class="dots" aria-hidden="true"><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i class="hit"></i></div>
-      <figcaption class="key"><b><span id="count">16</span> of 33</b><span>Mealtimes and <span class="keep">lunch-to-nap</span></span></figcaption>
+      <figcaption class="key"><b><span class="count">16</span> of 33</b><span>Mealtimes and <span class="keep">lunch-to-nap</span></span></figcaption>
     </figure>
     <div class="in gap">
       <p class="lead">One of them wrote,</p>
@@ -296,7 +284,7 @@
       <h2>That sentence made a lot of decisions for us.</h2>
       <div class="copy"><p>There's no app for teachers, just a buzz on the wrist when a child has been somewhere risky for too long. It comes sooner when the teacher is busy, and later when they're free to handle it themselves.</p></div>
     </div>
-    <div class="in gap"><dl class="wait" data-cue data-at="0.55">
+    <div class="in gap"><dl class="wait" data-at="0.55">
       <div style="--s:3"><dt>Busy<span>3 seconds</span></dt><dd class="wrist" aria-hidden="true"><div class="strap"></div><div class="case"><div class="glass"><div class="glow"></div><svg viewBox="0 0 162 242"><path d="M81 3H133a26 26 0 0 1 26 26V213a26 26 0 0 1-26 26H29a26 26 0 0 1-26-26V29a26 26 0 0 1 26-26Z"/><path class="load" pathLength="1" d="M81 3H133a26 26 0 0 1 26 26V213a26 26 0 0 1-26 26H29a26 26 0 0 1-26-26V29a26 26 0 0 1 26-26Z"/></svg><span class="cue">Door</span></div></div><div class="strap"></div></dd></div>
       <div style="--s:10"><dt>Free<span>10 seconds</span></dt><dd class="wrist" aria-hidden="true"><div class="strap"></div><div class="case"><div class="glass"><div class="glow"></div><svg viewBox="0 0 162 242"><path d="M81 3H133a26 26 0 0 1 26 26V213a26 26 0 0 1-26 26H29a26 26 0 0 1-26-26V29a26 26 0 0 1 26-26Z"/><path class="load" pathLength="1" d="M81 3H133a26 26 0 0 1 26 26V213a26 26 0 0 1-26 26H29a26 26 0 0 1-26-26V29a26 26 0 0 1 26-26Z"/></svg><span class="cue">Door</span></div></div><div class="strap"></div></dd></div>
     </dl></div>
@@ -320,15 +308,16 @@
 
   <section class="band burrow film"><div class="in">
     <h2>It's 12:30, and nobody's watching the door.</h2>
-    <a class="screen" id="film" href="https://www.youtube.com/watch?v=UH0OkfFuR4E" target="_blank" rel="noopener" aria-label="Play the Meerkat demo video, 2 minutes 51 seconds">
+    <a class="screen" href="https://www.youtube.com/watch?v=UH0OkfFuR4E" target="_blank" rel="noopener" aria-label="Play the Meerkat demo video, 2 minutes 51 seconds">
       <img src="img/meerkat-video.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
       <span class="play"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 2.6v16.8a1.6 1.6 0 0 0 2.4 1.4l14.8-8.4a1.6 1.6 0 0 0 0-2.8L3.4 1.2A1.6 1.6 0 0 0 1 2.6z"/></svg></span>
     </a>
+    <template><div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/UH0OkfFuR4E?autoplay=1&amp;rel=0&amp;playsinline=1" title="Meerkat demo video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></template>
     <p class="note">2:51. The classroom footage is AI-generated. The tracking on top is Meerkat's.</p>
   </div></section>
 
   <section class="burrow shift-on">
-    <a class="face" data-cue data-at="0.65" href="https://meerkat-lemon.vercel.app/" target="_blank" rel="noopener">
+    <a class="face" data-loop data-at="0.65" href="https://meerkat-lemon.vercel.app/" target="_blank" rel="noopener">
       <span class="case"><span class="glass"><span class="glow"></span><svg aria-hidden="true"><rect/><rect class="load" pathLength="1"/></svg><b>Test the lookout<small>Open the live demo <span aria-hidden="true">↗</span></small></b></span></span>
     </a>
     <p>Pick a clip and see what Meerkat notices.</p>
@@ -344,78 +333,8 @@
 </div></footer>
 </div>
 
-<script>
-  const root = document.documentElement;
-
-  // Play the video in place. Without JS, on a modified click, or from a local file (YouTube refuses those), it's a normal link.
-  document.getElementById("film").addEventListener("click", (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || location.protocol === "file:") return;
-    e.preventDefault();
-    const box = document.createElement("div"), video = document.createElement("iframe");
-    box.className = "screen";
-    video.src = "https://www.youtube-nocookie.com/embed/UH0OkfFuR4E?autoplay=1&rel=0&playsinline=1";
-    video.title = "Meerkat demo video";
-    video.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-    video.allowFullscreen = true;
-    video.referrerPolicy = "strict-origin-when-cross-origin";
-    box.append(video);
-    e.currentTarget.replaceWith(box);
-    video.focus();
-  });
-
-  if (root.classList.contains("js")) {
-    const words = (el, style) => {
-      let n = 0;
-      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [];
-      while (walk.nextNode()) texts.push(walk.currentNode);
-      texts.forEach((t) => t.replaceWith(...t.data.split(/(\s+)/).filter(Boolean).map((bit) => {
-        if (!bit.trim()) return bit;
-        const s = document.createElement("span");
-        s.className = "w"; s.textContent = bit; s.style.setProperty("--w", n++);
-        return s;
-      })));
-      el.classList.add(style);
-    };
-    const cue = (sel, at, prepare) => document.querySelectorAll(sel).forEach((el) => { el.dataset.cue = ""; el.dataset.at = at; prepare(el); });
-    cue("h1, h2, .loud, .quote, .noon .big", 0.86, (el) => words(el, "rise"));
-    cue(".learnt .big", 0.88, (el) => words(el, "light"));
-    cue(".copy p, .key, .lead, .film .note", 0.9, (el) => el.classList.add("ease"));
-
-    // Tied to the scroll itself, both ways: 0 when the middle of el is at `from` of the screen height, 1 when it's at `to`.
-    const reached = (el, from, to) => {
-      const r = el.getBoundingClientRect(), at = (r.top + r.height / 2) / innerHeight;
-      return Math.max(0, Math.min(1, (from - at) / (from - to)));
-    };
-    const ideas = [...document.querySelectorAll(".ideas li")], dots = document.querySelector(".dots"), hits = [...dots.querySelectorAll(".hit")];
-    const scrub = () => {
-      ideas.forEach((li) => li.style.setProperty("--p", reached(li, 0.78, 0.52)));
-      const n = Math.round(reached(dots, 0.8, 0.45) * hits.length);
-      hits.forEach((dot, k) => dot.classList.toggle("lit", k < n));
-      document.getElementById("count").textContent = n;
-    };
-
-    // data-cue: play once this scrolls into reading position. Scrolled past before it was done? Then it's done.
-    let waiting = [...document.querySelectorAll("[data-cue]")], playing = [];
-    const update = () => {
-      scrub();
-      const vh = innerHeight, end = root.scrollHeight - vh - scrollY < 4;
-      waiting = waiting.filter((el) => {
-        const r = el.getBoundingClientRect();
-        if (Math.min(r.top + r.height / 2, r.top + 160) > vh * el.dataset.at && !end) return true;
-        el.classList.add("on");
-        playing.push(el);
-        return false;
-      });
-      playing = playing.filter((el) => { if (el.getBoundingClientRect().bottom > 0) return true; el.classList.add("now"); return false; });
-    };
-    let queued = false;
-    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
-    new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("here", e.isIntersecting)), { threshold: 0.6 }).observe(document.querySelector(".face"));
-    addEventListener("scroll", soon, { passive: true });
-    addEventListener("resize", soon);
-    update();
-  }
-</script>
-<script type="module" src="menu.js?v=9"></script>
+<script type="module" src="story.js?v=1"></script>
+<script type="module" src="meerkat.js?v=1"></script>
+<script type="module" src="menu.js?v=10"></script>
 </body>
 </html>

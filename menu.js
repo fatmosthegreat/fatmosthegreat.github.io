@@ -42,18 +42,17 @@ const reach = () => {
 
 /** @param {PointerEvent} event @returns {Menu} */
 const under = (event) => {
-  const near = reach() - event.clientX;
-  roamed ||= near < 0;
   if (hit(event, ".see")) return { kind: "parting", by: reach() / 4 };
   // The bulge reaches the cursor before the cursor is all the way over. Touching it is enough.
-  const by = hit(event, "#menu") ? reach() / 2 : Math.min(near, reach() / 2);
-  return roamed && near > 0 ? { kind: "parting", by } : { kind: "closed" };
+  const near = hit(event, "#menu") ? reach() / 2 : reach() - event.clientX;
+  return near > 0 ? { kind: "parting", by: Math.min(near, reach() / 2) } : { kind: "closed" };
 };
 
 /** @param {PointerEvent} event */
 const follow = (event) => {
   if (event.buttons || menu.kind === "open") return;
-  show(under(event));
+  roamed ||= event.clientX > reach();
+  if (roamed) show(under(event));
   // Fully parted for 90ms opens it. A cursor on its way out of the window is gone by then.
   setTimeout(() => menu.kind === "parting" && menu.by === reach() / 2 && show({ kind: "open" }), 90);
 };
@@ -78,9 +77,10 @@ addEventListener("focusin", (event) => flood(hit(event, "#menu .ln:focus-visible
 // open. Phones are too slow for it, and in dark mode it would dazzle, so there the link opens at once.
 const roomy = matchMedia("(min-width: 600px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
 let touched = false;
+const pours = () => touched && roomy.matches && root.dataset.theme === "light";
 addEventListener("click", (event) => {
   const link = hit(event, "#menu .ln:not(.poured, [aria-current])");
-  if (!(touched && roomy.matches && root.dataset.theme === "light" && link instanceof HTMLElement)) return;
+  if (!pours() || !(link instanceof HTMLElement)) return;
   event.preventDefault();
   flood(link);
   root.style.setProperty("--pour-at", `${event.clientX}px ${event.clientY}px`);
@@ -94,10 +94,10 @@ document.addEventListener("visibilitychange", () => {
 });
 
 addEventListener("click", (event) => {
-  const on = hit(event, ".see, #menu, [aria-current]");
-  if (on?.id === "menu") return;
-  if (on) event.preventDefault();
-  show({ kind: on?.matches(".see") ? "open" : "closed" });
+  const own = hit(event, ".see, [aria-current]");
+  if (own) event.preventDefault();
+  else if (hit(event, "#menu")) return;
+  show({ kind: own?.matches(".see") ? "open" : "closed" });
 });
 // iPhones may never send a click for a tap beside the menu, so a touch there closes it at once.
 addEventListener(

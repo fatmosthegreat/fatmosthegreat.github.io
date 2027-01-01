@@ -28,14 +28,7 @@
 <link rel="stylesheet" href="style.css?v=19">
 <link rel="stylesheet" href="menu.css?v=13">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text version for AI agents">
-<script>
-  // The arrival plays once in a tab, and again on a refresh. Anyone coming back from an article finds everything in place.
-  {
-    const refreshed = performance.getEntriesByType("navigation")[0].type === "reload";
-    document.documentElement.classList.toggle("new", refreshed || !sessionStorage.getItem("met"));
-    sessionStorage.setItem("met", "yes");
-  }
-</script>
+<script src="home.js?v=1"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,12 +84,7 @@
   </ul>
 </nav>
 
-<script>
-  // These stories once lived at hash links here; send old links to their own pages.
-  const moved = { "#farming": "/farm", "#legacy": "/etl" }[location.hash];
-  if (moved) location.replace(moved);
-</script>
-<script type="module" src="menu.js?v=9"></script>
+<script type="module" src="menu.js?v=10"></script>
 
 </body>
 </html>
