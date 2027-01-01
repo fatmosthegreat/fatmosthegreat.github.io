@@ -28,7 +28,26 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
   .lede { font-size: 28px; }
 }
 
-/* Arrival, on a fresh visit: everything comes into focus together. */
-.new main { animation: focus 2100ms var(--ease) both; }
-@keyframes focus { from { opacity: 0; filter: blur(12px); } }
+/* Arrival, on a fresh visit: a loose bulb. The first link flickers in the dark and lights the words around it, then it
+   holds, and the light spreads over the page. --lit is how far it reaches from the link, whose middle is at --x, --y. */
+@property --lit { syntax: "<length>"; inherits: true; initial-value: 70rem; }
+.new main {
+  --x: calc(10.8 * clamp(18px, 5.4vw, 24px)); --y: calc((100% + 48px - var(--foot)) / 2 - 58px);
+  mask: radial-gradient(circle at var(--x) var(--y), #000 var(--lit), rgb(0 0 0 / 0.08) calc(var(--lit) + 9rem)); animation: light 2600ms backwards;
+}
+@media (min-width: 900px) { .new main { --x: 302px; --y: calc((100% + 72px - var(--foot)) / 2 - 53px); } }
+.new .see { --hot: #FFF1CF; animation: bulb 2600ms backwards; }
+[data-theme="light"].new .see { --hot: #6B3F00; } /* white would vanish on white, so there it glows around dark letters */
+@keyframes light {
+  0%, 15%, 21%, 32% { --lit: -9rem; animation-timing-function: step-end; }
+  18% { --lit: -2rem; animation-timing-function: step-end; }
+  27% { --lit: 0rem; animation-timing-function: step-end; }
+  37% { --lit: 2rem; animation-timing-function: ease-out; }
+  55% { --lit: 1rem; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+}
+@keyframes bulb {
+  0%, 15%, 21%, 32% { color: var(--muted); animation-timing-function: step-end; }
+  18%, 27% { color: var(--hot); text-shadow: 0 0 14px rgb(255 196 84 / 0.5); animation-timing-function: step-end; }
+  37%, 60% { color: var(--hot); text-shadow: 0 0 24px rgb(255 196 84 / 0.85); }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
