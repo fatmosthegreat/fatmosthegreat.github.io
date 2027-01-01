@@ -18,8 +18,8 @@ main { position: relative; max-width: 34rem; margin-inline: auto; min-height: 10
 @media (max-width: 899px) { .lede > * { display: inline-block; } .lede > .see { line-height: 1.3; } } /* whole blocks, so a phone can animate them cheaply */
 .lede .see { color: var(--pop); } /* the way to the case studies comes first */
 
-/* The work: a second screen under the first, with only an arrow to say so. home.js fills it in; without JavaScript it takes no room. */
-#work:not(:empty) { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 48px; }
+/* The work, in the empty space under the name, 12rem below the middle. It is always tall enough to leave some scrolling. home.js fills it in. */
+#work:not(:empty) { max-width: 34rem; margin: min(0px, 12rem - 50svh) auto 0; min-height: calc(50svh + 2rem); padding-bottom: 48px; scroll-margin-top: 48px; }
 .down { position: absolute; bottom: 8px; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: -50%; color: var(--muted); text-decoration: none; -webkit-text-stroke: 0.03em currentColor; }
 .down span { animation: nudge 1800ms 2400ms ease-in-out 3; }
 .down:focus-visible { outline: 2px solid currentColor; border-radius: 2px; }
@@ -29,17 +29,12 @@ main { position: relative; max-width: 34rem; margin-inline: auto; min-height: 10
 #work small { display: block; margin-top: 2px; }
 #work li { padding-block: 10px; }
 #work ul + p { margin-top: 40px; }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  /* The list waits unseen in the empty space under the name, 12rem below the middle, and fades in over the first bit of scrolling
-     as the arrow fades out. It is always tall enough to leave that much to scroll. Browsers that can't do this yet show it on a second screen. */
-  @supports (animation-timeline: scroll()) {
-    #work:not(:empty) { margin-top: min(0px, 12rem - 50svh); min-height: calc(50svh + 2rem); justify-content: start; padding-top: 0; scroll-margin-top: 48px; animation: rise linear both; animation-timeline: scroll(); animation-range: 0 10rem; }
-    .down { animation: leave linear both; animation-timeline: scroll(); animation-range: 0 3rem; }
-  }
-}
-@keyframes rise { from { opacity: 0; visibility: hidden; translate: 0 24px; } }
-@keyframes leave { to { opacity: 0; visibility: hidden; } }
+/* Nothing of it shows until the page is scrolled. Then the arrow goes and the rows come in one by one. Back at the top they all leave together. */
+#work :is(p, li), .down { transition: 200ms; transition-property: opacity, translate, visibility; }
+html:not(.scrolled) #work :is(p, li) { opacity: 0; visibility: hidden; translate: 0 16px; }
+.scrolled #work :is(p, li) { transition: 700ms calc(var(--place) * 80ms) var(--ease); transition-property: opacity, translate, visibility; }
+.scrolled .down { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media (min-width: 900px) {
   :root { --gap: 2.75rem; --half: 18rem; --size: 22px; }

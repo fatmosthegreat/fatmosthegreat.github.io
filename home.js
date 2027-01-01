@@ -10,13 +10,16 @@
   document.documentElement.classList.toggle("new", refreshed || !sessionStorage.getItem("met"));
   sessionStorage.setItem("met", "yes");
 
-  // The menu's lists, copied in below the first screen with the newest case study first. style.css fades them in on scroll.
+  // The menu's lists, copied in below the first screen with the newest case study first. style.css keeps them
+  // unseen until the page is scrolled, then brings them in row by row.
   addEventListener("DOMContentLoaded", () => {
     const work = document.getElementById("work");
     work?.append(...[...document.querySelectorAll("#menu > :is(p, ul)")].map((part) => part.cloneNode(true)));
     const stories = work?.querySelector("ul");
     stories?.append(...[...stories.children].reverse());
+    work?.querySelectorAll("p, li").forEach((row, place) => row instanceof HTMLElement && row.style.setProperty("--place", String(place)));
   });
+  addEventListener("scroll", () => document.documentElement.classList.toggle("scrolled", scrollY > 16));
 
   // Tap the name and a hand waves. style.css draws it.
   addEventListener("click", ({ target }) => {
