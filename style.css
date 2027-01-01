@@ -20,9 +20,10 @@ main { position: relative; max-width: 34rem; margin-inline: auto; min-height: 10
 
 /* The work: a second screen under the first, with only an arrow to say so. home.js fills it in; without JavaScript it takes no room. */
 #work:not(:empty) { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 48px; }
-.down { position: absolute; bottom: 8px; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: -50%; color: var(--muted); text-decoration: none; -webkit-text-stroke: 0.03em currentColor; animation: nudge 1800ms 2400ms ease-in-out 3; }
+.down { position: absolute; bottom: 8px; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: -50%; color: var(--muted); text-decoration: none; -webkit-text-stroke: 0.03em currentColor; }
+.down span { animation: nudge 1800ms 2400ms ease-in-out 3; }
 .down:focus-visible { outline: 2px solid currentColor; border-radius: 2px; }
-@keyframes nudge { 50% { translate: -50% 6px; } }
+@keyframes nudge { 50% { translate: 0 6px; } }
 #work ul { padding: 0; list-style: none; }
 #work :is(p, small) { font-size: 14px; color: var(--muted); }
 #work small { display: block; margin-top: 2px; }
@@ -30,10 +31,15 @@ main { position: relative; max-width: 34rem; margin-inline: auto; min-height: 10
 #work ul + p { margin-top: 40px; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  /* Each part fades up as it scrolls in. Browsers that can't do this yet show it all in place. */
-  @supports (animation-timeline: view()) { #work > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry calc(100% + 40px); } }
+  /* The list waits unseen in the empty space under the name, 12rem below the middle, and fades in over the first bit of scrolling
+     as the arrow fades out. It is always tall enough to leave that much to scroll. Browsers that can't do this yet show it on a second screen. */
+  @supports (animation-timeline: scroll()) {
+    #work:not(:empty) { margin-top: min(0px, 12rem - 50svh); min-height: calc(50svh + 2rem); justify-content: start; padding-top: 0; scroll-margin-top: 48px; animation: rise linear both; animation-timeline: scroll(); animation-range: 0 10rem; }
+    .down { animation: leave linear both; animation-timeline: scroll(); animation-range: 0 3rem; }
+  }
 }
-@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes rise { from { opacity: 0; visibility: hidden; translate: 0 24px; } }
+@keyframes leave { to { opacity: 0; visibility: hidden; } }
 
 @media (min-width: 900px) {
   :root { --gap: 2.75rem; --half: 18rem; --size: 22px; }
@@ -60,7 +66,7 @@ main { position: relative; max-width: 34rem; margin-inline: auto; min-height: 10
 .new .see { animation: focus 900ms ease-out backwards; }
 .new .lede span { animation: focus 1100ms 750ms ease-out backwards; }
 .new :is(.spec, .sign) { animation: focus 1200ms 1050ms ease-out backwards; }
-.new .down { animation: focus 1200ms 1050ms ease-out backwards, nudge 1800ms 2400ms ease-in-out 3; }
+.new .down span { animation: focus 1200ms 1050ms ease-out backwards, nudge 1800ms 2400ms ease-in-out 3; }
 @keyframes focus { from { opacity: 0; filter: blur(6px); } }
 .new .sheet::before {
   --y: calc(50svh + 0.5 * 1.5 * var(--size)); /* the link's line: the third of four on a phone, of three on a laptop */
