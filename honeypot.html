@@ -190,10 +190,10 @@
   /* The sites agree; one goes bad and drags the average; then the middle value takes over. */
   .odd { --agreed: calc((var(--a) + var(--b) + 48) / 3); }
   .js .odd:not(.on) { .bad { --at: 48 !important; } .bad b { background: var(--muted); } .bad span, .model em, .mean { opacity: 0; } .model { --at: var(--agreed) !important; } }
-  .odd.on { .bad { transition-delay: 900ms; } .bad b { transition-delay: 900ms; } .bad span { transition-delay: 1300ms; } .mean { transition-delay: 2700ms; } .model em { transition-delay: 3200ms; } .model { animation: overrule 3400ms both; } }
+  .odd.on { .bad, .bad b { transition-delay: 500ms; } .bad span { transition-delay: 900ms; } .mean { transition-delay: 1650ms; } .model em { transition-delay: 2150ms; } .model { animation: overrule 2350ms both; } }
   @keyframes overrule {
-    0%, 26% { transform: translateX(calc(var(--agreed) * 1cqw)); animation-timing-function: var(--inout); }
-    50%, 79% { transform: translateX(calc(var(--mean) * 1cqw)); animation-timing-function: var(--out); }
+    0%, 21% { transform: translateX(calc(var(--agreed) * 1cqw)); animation-timing-function: var(--inout); }
+    55%, 70% { transform: translateX(calc(var(--mean) * 1cqw)); animation-timing-function: var(--out); }
   }
 
   .hold-up { display: grid; gap: 20px; }
@@ -294,7 +294,7 @@
   <section class="gap-l">
     <h2 class="col">But what if one of them is wrong?</h2>
     <p class="col gap-s">Combining the updates was my part. Averaging works well until one site sends back something bad and drags everyone with it. So I wrote a strategy that averages when the sites agree, and takes the middle value when one is far off.</p>
-    <figure class="wide gap-m" aria-hidden="true"><div class="odd" data-at="0.55">
+    <figure class="wide gap-m" aria-hidden="true"><div class="odd" data-at="0.7">
       <div class="track"></div>
       <div class="at mean" style="--at:var(--mean)"><b></b><em></em><span>Plain average</span></div>
       <div class="at site-dot" style="--at:var(--a)"><b></b></div>
