@@ -45,7 +45,9 @@ const under = (event) => {
   const near = reach() - event.clientX;
   roamed ||= near < 0;
   if (hit(event, ".see")) return { kind: "parting", by: reach() / 4 };
-  return roamed && near > 0 ? { kind: "parting", by: Math.min(near, reach() / 2) } : { kind: "closed" };
+  // The bulge reaches the cursor before the cursor is all the way over. Touching it is enough.
+  const by = hit(event, "#menu") ? reach() / 2 : Math.min(near, reach() / 2);
+  return roamed && near > 0 ? { kind: "parting", by } : { kind: "closed" };
 };
 
 /** @param {PointerEvent} event */
