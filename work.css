@@ -8,12 +8,16 @@
 .scene b { color: var(--fg); font-weight: 400; }
 .lit { stroke: var(--fg); stroke-width: 1.5; }
 
-/* Oracle: a line sweeps down a list of dates, and each one it passes falls into the same format. */
-.dates { position: relative; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 17px; }
-.dates li { display: grid; padding-block: min(9px, 1.1vh); border-bottom: 1px solid var(--line); }
-.dates li > * { grid-area: 1 / 1; }
-.dates span { opacity: 0; margin-left: var(--x); }
-.dates::after { content: ""; position: absolute; inset: 0; border-top: 1px solid var(--fg); opacity: 0; }
+/* Oracle: a flood of dates, no two columns alike, falls into staging and marches out in one format.
+   The dates are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */
+.etl { --row: 1.5em; font-size: calc(var(--w) * 0.034); }
+.raw, .clean { display: grid; grid-template: 100% / repeat(5, 1fr); height: min(calc(8 * var(--row)), 20vh); overflow: hidden; line-height: var(--row); white-space: pre; }
+.raw { align-items: end; mask-image: linear-gradient(transparent, #000 70%); }
+.clean { color: var(--fg); mask-image: linear-gradient(#000 40%, transparent); }
+.raw i, .clean i { font-style: normal; }
+.raw i::before, .raw i::after { content: attr(data-dates); display: block; }
+.clean i::before { content: "03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a "; }
+.staging { display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-bottom-color: var(--fg); font-size: 12px; }
 
 /* Honeypot: each ring starts with a third of the picture, and ends with all of it. */
 .third { stroke-dasharray: 0.96 2.04; stroke-dashoffset: calc(-1 * var(--t)); }
@@ -31,12 +35,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   #work.passing *, #work.passing *::after { animation-play-state: paused; }
-  .on .dates span { animation: before 7s calc(var(--k) * 240ms) infinite backwards; }
-  .on .dates b { animation: after 7s calc(var(--k) * 240ms) infinite backwards; }
-  .on .dates::after { animation: sweep 7s linear infinite; }
-  @keyframes before { 0%, 15% { opacity: 1; } 18%, 95% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes after { 0%, 15% { opacity: 0; } 18%, 95% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes sweep { 0%, 14% { translate: 0; opacity: 0; } 15% { translate: 0; opacity: 1; } 38% { opacity: 1; } 39%, 100% { translate: 0 100%; opacity: 0; } }
+  .on .raw i { animation: fall var(--s) linear infinite; }
+  .on .clean i { animation: march 500ms linear infinite; }
+  @keyframes fall { to { translate: 0 50%; } }
+  @keyframes march { from { translate: 0 calc(-1 * var(--row)); } to { translate: 0; } }
 
   .pulse { stroke-dasharray: 14 400; stroke-dashoffset: 14; }
   .on .pulse { animation: pulse 3s calc(var(--k) * 1s) linear infinite backwards; }
@@ -51,8 +53,8 @@
   @keyframes pooled { 0%, 27% { stroke-dasharray: 0 3; opacity: 0; } 27.1% { opacity: 1; } 38%, 94% { stroke-dasharray: 0.96 2.04; opacity: 1; } 100% { opacity: 0; } }
   @keyframes learnt { 0%, 61% { stroke-dasharray: 0 3; opacity: 0; } 61.1% { opacity: 1; } 72%, 94% { stroke-dasharray: 0.96 2.04; opacity: 1; } 100% { opacity: 0; } }
 
-  .on .tally::after { animation: count 1100ms 500ms steps(16) backwards; }
+  .on .tally::after { animation: count 6s 300ms infinite backwards; }
   .on .quote { animation: say 600ms 1900ms backwards; }
-  @keyframes count { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes count { 0% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(16); } 20%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
   @keyframes say { from { opacity: 0; } }
 }

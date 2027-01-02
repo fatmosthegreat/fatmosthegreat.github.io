@@ -10,6 +10,12 @@
   document.documentElement.classList.toggle("new", refreshed || !sessionStorage.getItem("met"));
   sessionStorage.setItem("met", "yes");
 
+  // A refresh always lands on home, even from the work screen.
+  if (refreshed) {
+    history.scrollRestoration = "manual";
+    history.replaceState(null, "", location.pathname);
+  }
+
   // Once home has settled, fetch the stories with their styles and scripts, so that they are on hand when tapped. Pictures wait.
   /** @param {string} url */
   const warm = async (url) => {
