@@ -27,18 +27,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <script src="motion.js?v=3"></script>
 <link rel="stylesheet" href="story.css?v=2">
+<link rel="stylesheet" href="article.css?v=3">
 <style>
   :root { --own: var(--green); --green: #82C98C; --berry: #FF6B62; }
 
-  /* Wider than the other stories: a few oversized lines, and pictures that run past the words on tablets. */
-  .wide { width: min(100% - 2 * var(--pad), 56rem); }
-  h2 { font-size: clamp(34px, 9.4vw, 60px); line-height: 1.04; }
-  .loud { font-size: clamp(26px, 7vw, 38px); line-height: 1.18; }
-
-  /* A sprout beside the title: inline on phones, out in the margin on laptops so the text keeps its edge */
-  .titled { gap: 0.75rem; }
-  .titled h1 { font-size: clamp(38px, 12.4vw, 104px); line-height: 0.98; }
-  .sprout { flex: none; width: clamp(46px, 15vw, 104px); overflow: visible; }
+  /* A sprout that grows beside the title */
   .sprout .stem { fill: none; stroke: #5FA86B; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; }
   .sprout .l { fill: #5FA86B; transform-origin: 32px 54px; } .sprout .r { fill: var(--green); transform-origin: 33px 36px; }
   .js .sprout .stem { animation: stem 700ms var(--out) both; }
@@ -50,11 +43,11 @@
   .chart { width: 100%; overflow: visible; }
   .chart path { fill: none; stroke: var(--green); stroke-width: 3; clip-path: inset(-9px -9px -9px -9px); transition: clip-path 1300ms var(--out); } /* uncovered by a clip: a dashed curve is drawn in straight pieces */
   .chart line { stroke: var(--muted); stroke-dasharray: 4 5; }
-  .chart text { fill: var(--muted); font-size: 11px; }
-  .js figure:not(:has(+ div > .loud.on)) > .chart path { clip-path: inset(-9px 50% -9px -9px); } /* pauses where it meets the expected value */
+  .chart text { fill: var(--muted); font-size: 13px; }
+  .js figure:not(:has(+ .loud.on)) > .chart path { clip-path: inset(-9px 50% -9px -9px); } /* pauses where it meets the expected value */
   .js .chart:not(.on) path { clip-path: inset(-9px 100% -9px -9px); transition: none; }
-  .huge { display: block; margin-top: 0.1em; color: var(--green); font-weight: 500; font-size: clamp(56px, 21vw, 200px); line-height: 0.92; letter-spacing: -0.06em; transition: transform 1100ms var(--out), opacity 500ms ease; }
-  .huge small { font-size: 0.36em; letter-spacing: -0.04em; margin-left: 0.3em; }
+  .huge { display: block; color: var(--green); font-weight: 500; font-size: var(--title); line-height: 1.1; letter-spacing: -0.045em; transition: transform 1100ms var(--out), opacity 500ms ease; }
+  .huge small { font-size: var(--lead); letter-spacing: -0.02em; margin-left: 0.3em; }
   .js .huge:not(.on) { transform: translateY(28%); opacity: 0.2; }
 
   /* Real photos: a touch darker so they sit in the page, settling into frame as they arrive */
@@ -94,12 +87,12 @@
   @property --lit { syntax: "<length>"; inherits: false; initial-value: 0px; }
   .js .later { --lit: 40rem; color: transparent; background: radial-gradient(circle at var(--x, 50%) 0, var(--fg) var(--lit), color-mix(in srgb, var(--fg) 30%, var(--bg)) calc(var(--lit) + 5rem)); -webkit-background-clip: text; background-clip: text; transition: --lit 1100ms var(--out); }
   .js .split:not(.lit) .later { --lit: -5rem; }
-  .js .split h2 { transition: opacity 900ms ease 250ms; } .js .split:not(.lit) h2 { opacity: 0.2; }
+  .js .split .loud { transition: opacity 900ms ease 250ms; } .js .split:not(.lit) .loud { opacity: 0.2; }
 
   /* 3. The dashboard, shared by the phone and the climax */
   .tile { position: relative; overflow: hidden; padding: 14px 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-  .tile header { display: flex; align-items: center; gap: 9px; font-weight: 500; font-size: 16px; line-height: 1.3; }
-  .tile .st { position: relative; font-size: 13px; color: var(--muted); height: 1.6em; }
+  .tile header { display: flex; align-items: center; gap: 9px; font-weight: 500; font-size: var(--text); line-height: 1.3; }
+  .tile .st { position: relative; font-size: var(--small); color: var(--muted); height: 1.6em; }
   .tile .st span { position: absolute; left: 0; top: 0; white-space: nowrap; transition: opacity 400ms ease; }
   .trace { height: 62px; width: 100%; }
   .trace path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; transition: opacity 500ms ease; }
@@ -113,7 +106,7 @@
   .live .ico { color: var(--c, var(--green)); }
   .live.berry .ico { --fill: var(--berry); --seed: var(--bg); }
 
-  .split { --burst: 2.6; display: grid; gap: 3rem; align-items: start; margin-top: 7.5rem; /* room for the bottom of the hourglass */ }
+  .split { --burst: 2.6; display: grid; gap: 2rem; align-items: start; margin-top: 6.4rem; /* with the gap, the 7.5rem the hourglass falls */ }
   .phone { position: relative; width: min(100%, 290px); margin-inline: auto; padding: 46px 14px 54px; border: 1.5px solid var(--line); border-radius: 42px; background: var(--screen); }
   .phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 74px; height: 16px; margin-left: -37px; border-radius: 9px; background: var(--line); }
   .phone .glow { position: absolute; inset: -46%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 55%, transparent), color-mix(in srgb, var(--green) 20%, transparent) 55%, transparent); transition: opacity 1400ms ease, transform 1400ms var(--out); pointer-events: none; }
@@ -134,7 +127,7 @@
 
   /* 5. The whole system, assembled as soon as it is seen, in the order the words below name it */
   .sys { width: 100%; max-width: 30rem; margin-inline: auto; }
-  .sys text { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+  .sys text { fill: var(--muted); font-size: 14px; text-anchor: middle; }
   .sys .node { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
   .sys .wire { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 800ms var(--inout); }
   .sys .flow { fill: none; stroke: var(--fg); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 22; animation: flow 1.1s linear infinite; transition: opacity 500ms ease 500ms; }
@@ -176,7 +169,7 @@
   @keyframes flash { from { stroke: var(--fg); fill: var(--green); } }
   @keyframes surge { from { opacity: 1; stroke-dashoffset: 0.3; } 80% { opacity: 1; stroke-dashoffset: -0.7; } to { opacity: 0; stroke-dashoffset: -1; } }
 
-  .cut { display: block; min-width: 9.5rem; margin: 0.5rem auto 0; min-height: 44px; padding: 8px 18px; font: inherit; font-size: 15px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; transition: transform 160ms var(--out), color 160ms ease, border-color 160ms ease, background-color 300ms ease, box-shadow 600ms ease; }
+  .cut { display: block; min-width: 9.5rem; margin: 0.5rem auto 0; min-height: 44px; padding: 8px 18px; font: inherit; font-size: var(--small); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; transition: transform 160ms var(--out), color 160ms ease, border-color 160ms ease, background-color 300ms ease, box-shadow 600ms ease; }
   .cut:active { transform: scale(0.97); }
   .cut[aria-disabled="true"] { cursor: default; transform: none; }
   /* Reconnected: a green flare that settles into a steady glow until the link can be cut again */
@@ -187,14 +180,14 @@
   @keyframes blink { 0%, 40%, 100% { background: transparent; color: var(--fg); box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } 60%, 80% { background: var(--fg); color: var(--bg); box-shadow: 0 0 22px 2px rgb(255 255 255 / 0.35); } }
   .cut { transition-delay: 0s; } .js .sys:not(.on) + .cut { visibility: hidden; }
   html:not(.js) .cut { display: none; }
-  .steps { margin-top: 2rem; }
 
   /* 6. The climax. Until now red has only meant errors. */
-  .online { position: relative; padding-block: clamp(4rem, 10vh, 5rem); }
-  .online::before { content: ""; position: absolute; inset: -5rem 0; z-index: -1; background: radial-gradient(60rem 32rem at 50% 50%, color-mix(in srgb, var(--berry) 22%, transparent), transparent 75%); transition: opacity 1600ms ease; }
+  .online { position: relative; row-gap: 2rem; }
+  .online > * { grid-column: 1 / -1; }
+  .online::before { content: ""; position: absolute; inset: -5rem -50vw; z-index: -1; background: radial-gradient(60rem 32rem at 50% 50%, color-mix(in srgb, var(--berry) 22%, transparent), transparent 75%); transition: opacity 1600ms ease; }
   .online .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .online .say { margin-top: 2.5rem; font-size: clamp(40px, 14.4vw, 124px); line-height: 0.96; letter-spacing: -0.05em; font-weight: 500; text-wrap: balance; }
-  .field { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); justify-items: center; row-gap: 16px; padding-inline: 12px; height: 176px; overflow: hidden; }
+  .part > .say { position: static; font-size: var(--title); line-height: 1.04; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
+  .field { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); justify-items: center; row-gap: 16px; height: 176px; overflow: hidden; }
   .field svg { width: 34px; height: 48px; color: var(--berry); --fill: var(--berry); --seed: var(--bg); transition: color 450ms ease, transform 700ms var(--out); transition-delay: var(--d, 0ms); }
   .field use { transition: fill 450ms ease; }
   .js .online:not(:has(.say.on))::before { opacity: 0; }
@@ -206,15 +199,9 @@
 
   @media (max-width: 370px) { .tile { padding-inline: 11px; } .tile header { gap: 5px; font-size: 13.5px; } .ico { width: 18px; height: 18px; } }
   @media (min-width: 900px) {
-    /* Laptops: one 42rem page with generous margins. Text and pictures share its left edge. */
-    .wide, .field { width: 42rem; } body { font-size: 18px; }
-    .titled h1 { font-size: 76px; } .titled .sprout { right: calc(100% + 18px); bottom: 14px; width: 84px; } h2 { font-size: 44px; } .loud { font-size: 30px; }
-    .huge { font-size: 132px; } .online .say { font-size: 84px; }
-    .field { margin-inline: auto; padding-inline: 0; }
-    .split { --burst: 5; --x: 17rem; grid-template-columns: 1fr 250px; gap: 3rem; }
-    .tile header { font-size: 17px; }
+    .split { --burst: 5; --x: 9rem; grid-template-columns: 1fr 250px; }
     .online .duo { gap: 20px; } .online .trace { height: 84px; }
-    .chart path { stroke-width: 2; } .chart text { font-size: 7px; }
+    .chart path { stroke-width: 2; } .chart text { font-size: 8.5px; } .sys text { font-size: 11px; }
   }
   @media (prefers-reduced-motion: reduce) { .sys .flow { display: none; } }
 </style>
@@ -233,161 +220,153 @@
 </svg>
 
 <main>
-  <div class="wide">
+  <header class="part">
     <a class="home" href="/"><span aria-hidden="true">←</span>&nbsp;Amos Ng</a>
-    <div class="hero titled">
-      <svg class="sprout" viewBox="0 0 64 80" aria-hidden="true"><path class="stem" pathLength="1" d="M32 78C32 62 31 50 33 34"/><path class="lf l" d="M32 54C30 38 19 29 3 29C4 45 15 55 32 54Z"/><path class="lf r" d="M33 36C33 19 43 6 61 3C63 21 52 36 33 36Z"/></svg>
-      <h1>Teaching a farm to talk</h1>
-    </div>
-    <p class="meta">IoT &amp; Cloud Engineer (Contract) · Republic Polytechnic, Singapore · 2023</p>
+  </header>
+  <div class="part opening">
+    <svg class="sprout" viewBox="0 0 64 80" aria-hidden="true"><path class="stem" pathLength="1" d="M32 78C32 62 31 50 33 34"/><path class="lf l" d="M32 54C30 38 19 29 3 29C4 45 15 55 32 54Z"/><path class="lf r" d="M33 36C33 19 43 6 61 3C63 21 52 36 33 36Z"/></svg>
+    <h1>Teaching a farm to talk</h1>
   </div>
 
-  <section class="col gap-m">
-    <p class="loud">My job was calibrating sensors. I wanted to be building the software.</p>
-    <p class="gap-s">One day a soil moisture reading climbed to exactly the number we expected. My lead was ready to accept it. I asked if we could wait.</p>
-  </section>
-  <figure class="wide gap-s" aria-hidden="true">
-    <!-- To scale: the settled value sits 20% higher above the baseline than the target does. -->
-    <svg class="chart" data-at="0.55" viewBox="0 44 320 148"><line x1="0" x2="320" y1="75" y2="75"/><text x="0" y="66">Expected</text><path d="M0 190C26.7 151.4 53.3 127.8 80 110.5C106.7 93.3 133.3 82.7 160 75C186.7 67.3 213.3 62.6 240 59.1C266.7 55.7 293.3 53.5 320 52"/></svg>
-  </figure>
-  <div class="wide gap-s">
-    <p class="loud" data-at="0.65">It kept climbing.</p>
-    <p class="gap-s">It settled <strong class="huge" data-at="0.65">20%<small>higher.</small></strong></p>
-  </div>
-  <div class="col gap-m"><p class="learnt" data-at="0.8"><small>What I learnt</small>Build technology to fit reality, not the other way round.</p></div>
-  <section class="col gap-m">
-    <p>That earned me some trust, so I used it. The team wanted every sensor on one dashboard, visible from anywhere, and it wasn't running. I offered to help, and proposed putting it in the cloud.</p>
-    <p class="loud gap-m">I had never deployed anything end to end.</p>
-  </section>
-
-  <section class="gap-l">
-    <h2 class="col">Then came weeks of Docker errors.</h2>
-    <p class="col gap-s">I worked through documentation and forums. I'd fix one and find another, and eventually my lead was ready to call it.</p>
-    <div class="wide bugs gap-m" data-at="0.65" aria-hidden="true">
-      <i style="--k:0;--w:62%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:3;--c:var(--id)"></b></i>
-      <i style="--k:1;--w:44%;--x:6%"><b style="--n:4;--c:var(--id)"></b><b style="--n:3;--c:var(--ty)"></b><b style="--n:2;--c:var(--id)"></b></i>
-      <i class="bad" style="--e:0;--k:2;--w:78%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:6;--c:var(--tx)"></b></i>
-      <i style="--k:3;--w:35%;--x:12%"><b style="--n:1;--c:var(--no)"></b></i>
-      <i style="--k:4;--w:70%;--x:0%"><b style="--n:3;--c:var(--kw)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--ty)"></b></i>
-      <i class="bad" style="--e:1;--k:5;--w:52%;--x:6%"><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:3;--c:var(--tx)"></b></i>
-      <i style="--k:6;--w:84%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--id)"></b><b style="--n:1;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:5;--c:var(--tx)"></b></i>
-      <i style="--k:7;--w:40%;--x:0%"><b style="--n:1;--c:var(--no)"></b></i>
-      <i class="bad" style="--e:2;--k:8;--w:66%;--x:12%"><b style="--n:3;--c:var(--id)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--tx)"></b></i>
-      <i style="--k:9;--w:48%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--ty)"></b><b style="--n:3;--c:var(--id)"></b></i>
-    </div>
-    <p class="col loud gap-m">If we stopped there, I was going back to calibrating sensors.</p>
-    <p class="col gap-m">But the errors were narrowing. I asked to keep going.</p>
-    <div class="col narrow gap-s" data-at="0.55" aria-hidden="true">
-      <i style="--k:0;--w:100%;--pile:9px"></i><i style="--k:1;--w:66%;--pile:17%"></i><i style="--k:2;--w:38%;--pile:38%"></i><i style="--k:3;--w:17%;--pile:66%"></i><i style="--k:4;--w:9px;--pile:100%"></i>
+  <section class="part">
+    <dl class="facts">
+      <div><dt>Role</dt><dd>IoT &amp; Cloud Engineer (Contract)</dd></div>
+      <div><dt>Where</dt><dd>Republic Polytechnic, Singapore</dd></div>
+      <div><dt>When</dt><dd>2023</dd></div>
+      <div><dt>Built with</dt><dd>Azure, Docker, ThingsBoard, Node-RED, MQTT, Raspberry Pi, JavaScript</dd></div>
+    </dl>
+    <div class="body">
+      <p class="loud">My job was calibrating sensors. I wanted to be building the software.</p>
+      <p>One day a soil moisture reading climbed to exactly the number we expected. My lead was ready to accept it. I asked if we could wait.</p>
+      <!-- To scale: the settled value sits 20% higher above the baseline than the target does. -->
+      <figure class="frame" aria-hidden="true"><svg class="chart" data-at="0.55" viewBox="0 44 320 148"><line x1="0" x2="320" y1="75" y2="75"/><text x="0" y="66">Expected</text><path d="M0 190C26.7 151.4 53.3 127.8 80 110.5C106.7 93.3 133.3 82.7 160 75C186.7 67.3 213.3 62.6 240 59.1C266.7 55.7 293.3 53.5 320 52"/></svg></figure>
+      <p class="loud" data-at="0.65">It kept climbing.</p>
+      <p>It settled <strong class="huge" data-at="0.65">20%<small>higher.</small></strong></p>
+      <p class="learnt" data-at="0.8"><small>What I learnt</small>Build technology to fit reality, not the other way round.</p>
+      <p>That earned me some trust, so I used it. The team wanted every sensor on one dashboard, visible from anywhere, and it wasn't running. I offered to help, and proposed putting it in the cloud.</p>
+      <p class="loud">I had never deployed anything end to end.</p>
     </div>
   </section>
 
-  <section class="wide split">
-    <div>
-      <p class="later" data-at="0.65">A few hours later, my phone lit up with live data from a greenhouse.</p>
-      <h2 class="gap-s" style="color:var(--green)">It felt like magic.</h2>
-    </div>
-    <div class="phone" data-at="0.8" data-loop aria-hidden="true">
-      <div class="glow"></div>
-      <div class="screen">
-        <div class="tile live"><header><svg class="ico"><use href="#leaf"/></svg>Greenhouse</header><div class="st"><span class="yes">Live</span></div>
-          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="wave" d="M0 32C12 32 14 18 25 18S40 44 52 44 66 26 76 26 90 32 100 32 114 18 125 18 140 44 152 44 166 26 176 26 190 32 200 32 214 18 225 18 240 44 252 44 266 26 276 26 290 32 300 32"/></svg></div>
-        <div class="tile berry"><header><svg class="ico"><use href="#berry"/></svg>Strawberries</header><div class="st"><span class="no">Not connected</span></div>
-          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="flat" d="M0 32H200"/></svg></div>
+  <section class="part">
+    <h2>Then came weeks of Docker errors.</h2>
+    <div class="body">
+      <p>I worked through documentation and forums. I'd fix one and find another, and eventually my lead was ready to call it.</p>
+      <div class="frame bugs" data-at="0.65" aria-hidden="true">
+        <i style="--k:0;--w:62%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:3;--c:var(--id)"></b></i>
+        <i style="--k:1;--w:44%;--x:6%"><b style="--n:4;--c:var(--id)"></b><b style="--n:3;--c:var(--ty)"></b><b style="--n:2;--c:var(--id)"></b></i>
+        <i class="bad" style="--e:0;--k:2;--w:78%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:6;--c:var(--tx)"></b></i>
+        <i style="--k:3;--w:35%;--x:12%"><b style="--n:1;--c:var(--no)"></b></i>
+        <i style="--k:4;--w:70%;--x:0%"><b style="--n:3;--c:var(--kw)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--ty)"></b></i>
+        <i class="bad" style="--e:1;--k:5;--w:52%;--x:6%"><b style="--n:3;--c:var(--id)"></b><b style="--n:4;--c:var(--fn)"></b><b style="--n:3;--c:var(--tx)"></b></i>
+        <i style="--k:6;--w:84%;--x:6%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--id)"></b><b style="--n:1;--c:var(--kw)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:5;--c:var(--tx)"></b></i>
+        <i style="--k:7;--w:40%;--x:0%"><b style="--n:1;--c:var(--no)"></b></i>
+        <i class="bad" style="--e:2;--k:8;--w:66%;--x:12%"><b style="--n:3;--c:var(--id)"></b><b style="--n:5;--c:var(--fn)"></b><b style="--n:2;--c:var(--id)"></b><b style="--n:4;--c:var(--tx)"></b></i>
+        <i style="--k:9;--w:48%;--x:0%"><b style="--n:2;--c:var(--kw)"></b><b style="--n:4;--c:var(--ty)"></b><b style="--n:3;--c:var(--id)"></b></i>
       </div>
+      <p class="loud">If we stopped there, I was going back to calibrating sensors.</p>
+      <p>But the errors were narrowing. I asked to keep going.</p>
+      <div class="narrow" data-at="0.55" aria-hidden="true">
+        <i style="--k:0;--w:100%;--pile:9px"></i><i style="--k:1;--w:66%;--pile:17%"></i><i style="--k:2;--w:38%;--pile:38%"></i><i style="--k:3;--w:17%;--pile:66%"></i><i style="--k:4;--w:9px;--pile:100%"></i>
+      </div>
+      <div class="split">
+        <div class="body">
+          <p class="later" data-at="0.65">A few hours later, my phone lit up with live data from a greenhouse.</p>
+          <p class="loud" style="color:var(--green)">It felt like magic.</p>
+        </div>
+        <div class="phone" data-at="0.8" data-loop aria-hidden="true">
+          <div class="glow"></div>
+          <div class="screen">
+            <div class="tile live"><header><svg class="ico"><use href="#leaf"/></svg>Greenhouse</header><div class="st"><span class="yes">Live</span></div>
+              <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="wave" d="M0 32C12 32 14 18 25 18S40 44 52 44 66 26 76 26 90 32 100 32 114 18 125 18 140 44 152 44 166 26 176 26 190 32 200 32 214 18 225 18 240 44 252 44 266 26 276 26 290 32 300 32"/></svg></div>
+            <div class="tile berry"><header><svg class="ico"><use href="#berry"/></svg>Strawberries</header><div class="st"><span class="no">Not connected</span></div>
+              <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="flat" d="M0 32H200"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <p class="learnt" data-at="0.8"><small>What I learnt</small>Keep going when you can see a way through, and once you're on it, back yourself.</p>
     </div>
   </section>
 
-  <div class="col gap-m"><p class="learnt" data-at="0.8"><small>What I learnt</small>Keep going when you can see a way through, and once you're on it, back yourself.</p></div>
-
-  <section class="gap-l">
-    <h2 class="col">It was only one greenhouse.</h2>
-    <figure class="wide photo gap-s" data-at="0.8"><img src="img/farm-dashboard.webp" width="1280" height="645" loading="lazy" decoding="async" alt="A wall screen showing the greenhouse dashboard, with temperature, humidity and pH readings, beside a window onto the greenhouse"></figure>
-    <div class="col gap-s">
+  <section class="part">
+    <h2>It was only one greenhouse.</h2>
+    <div class="body">
+      <figure class="photo" data-at="0.8"><img src="img/farm-dashboard.webp" width="1280" height="645" loading="lazy" decoding="async" alt="A wall screen showing the greenhouse dashboard, with temperature, humidity and pH readings, beside a window onto the greenhouse"></figure>
       <p>But it worked, and the lead who'd been ready to call it gave me the go-ahead for the big one: the strawberries.</p>
-      <p style="margin-top:1.15rem">They were the showpiece, the part of the project everyone got shown.</p>
-      <p style="margin-top:1.15rem">They also grew inside a shipping container, and the metal walls blocked the signal.</p>
-    </div>
-    <svg class="wide box gap-m" data-loop viewBox="0 0 640 260" aria-hidden="true">
-      <clipPath id="in"><rect x="42" y="32" width="556" height="196"/></clipPath>
-      <g class="rib"><path d="M80 32V228M120 32V228M160 32V228M200 32V228M240 32V228M400 32V228M440 32V228M480 32V228M520 32V228M560 32V228"/></g>
-      <g clip-path="url(#in)"><circle style="--k:0" cx="320" cy="130" r="300"/><circle style="--k:1" cx="320" cy="130" r="300"/><circle style="--k:2" cx="320" cy="130" r="300"/></g>
-      <rect class="wall" x="40" y="30" width="560" height="200" rx="4"/>
-      <use class="ico" href="#berry" x="284" y="94" width="72" height="72"/>
-    </svg>
-    <p class="col loud gap-m">This time, no amount of code would fix it.</p>
-  </section>
-
-  <section class="gap-s">
-    <p class="col">So I stopped looking at the code and looked at everything else.</p>
-    <figure class="col gap-s" data-loop>
-      <svg class="sys" data-link="up" data-at="0.55" viewBox="0 0 360 300" aria-hidden="true">
-        <path class="wire w2" pathLength="1" d="M60 232C60 180 110 146 168 146"/><path class="flow f2" d="M60 232C60 180 110 146 168 146"/>
-        <path class="wire w2" pathLength="1" d="M180 232V150"/><path class="flow f2" d="M180 232V150"/>
-        <path class="wire w1" pathLength="1" d="M300 232C300 180 250 146 192 146"/><path class="flow f1" d="M300 232C300 180 250 146 192 146"/>
-        <circle class="rep" cx="292" cy="196" r="6"/><circle class="rep" cx="261" cy="164" r="6"/>
-        <g class="up"><path class="wire trunk" pathLength="1" d="M180 134V56"/><path class="wire w2" pathLength="1" d="M180 134V56"/><path class="flow f2" d="M180 134V56"/></g>
-        <g>
-          <path class="fx ghost" d="M180 130V58"/>
-          <path class="fx half" pathLength="1" d="M180 56V95"/><path class="fx half" pathLength="1" d="M180 134V95"/>
-          <path class="fx spark" d="M170 95h-9M190 95h9M173 88l-6-6M187 88l6-6M173 102l-6 6M187 102l6 6"/>
-          <circle class="fx ring" style="--k:0" cx="180" cy="146" r="46"/><circle class="fx ring" style="--k:1" cx="180" cy="146" r="46"/><circle class="fx ring" style="--k:2" cx="180" cy="146" r="46"/>
-          <path class="fx try" pathLength="1" d="M180 134V56"/>
-          <circle class="fx burst" style="--k:0" cx="180" cy="38" r="56"/><circle class="fx burst" style="--k:1" cx="180" cy="38" r="56"/>
-          <path class="fx surge" pathLength="1" d="M168 146C110 146 60 180 60 232"/><path class="fx surge" pathLength="1" d="M180 150V232"/><path class="fx surge" pathLength="1" d="M192 146C250 146 300 180 300 232"/>
-        </g>
-        <path class="node cloud" d="M158 56a14 14 0 0 1-2-27.800 21 21 0 0 1 40-5 17 17 0 0 1 8 32.800Z"/><text x="244" y="44">Cloud</text>
-        <rect class="node" x="162" y="132" width="36" height="28" rx="6"/><text x="180" y="180" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px">Central Pi</text>
-        <rect class="node" x="34" y="228" width="52" height="40" rx="8"/><use class="ico" href="#leaf" x="49" y="237" width="22" height="22"/><text x="60" y="288">Greenhouse</text>
-        <rect class="node" x="154" y="228" width="52" height="40" rx="8"/><use class="ico" href="#leaf" x="169" y="237" width="22" height="22"/><text x="180" y="288">Greenhouse</text>
-        <rect class="node" x="268" y="228" width="64" height="40" rx="2" style="stroke-width:3"/><use class="ico" href="#berry" x="289" y="237" width="22" height="22"/><text x="300" y="288">Container</text>
+      <p>They were the showpiece, the part of the project everyone got shown.</p>
+      <p>They also grew inside a shipping container, and the metal walls blocked the signal.</p>
+      <svg class="box" data-loop viewBox="38 28 564 204" aria-hidden="true">
+        <clipPath id="in"><rect x="42" y="32" width="556" height="196"/></clipPath>
+        <g class="rib"><path d="M80 32V228M120 32V228M160 32V228M200 32V228M240 32V228M400 32V228M440 32V228M480 32V228M520 32V228M560 32V228"/></g>
+        <g clip-path="url(#in)"><circle style="--k:0" cx="320" cy="130" r="300"/><circle style="--k:1" cx="320" cy="130" r="300"/><circle style="--k:2" cx="320" cy="130" r="300"/></g>
+        <rect class="wall" x="40" y="30" width="560" height="200" rx="4"/>
+        <use class="ico" href="#berry" x="284" y="94" width="72" height="72"/>
       </svg>
-      <button class="cut" type="button">Cut the link</button>
-    </figure>
-    <div class="col steps">
+      <p class="loud">This time, no amount of code would fix it.</p>
+      <p>So I stopped looking at the code and looked at everything else.</p>
+      <figure class="frame" data-loop>
+        <svg class="sys" data-link="up" data-at="0.55" viewBox="0 0 360 300" aria-hidden="true">
+          <path class="wire w2" pathLength="1" d="M60 232C60 180 110 146 168 146"/><path class="flow f2" d="M60 232C60 180 110 146 168 146"/>
+          <path class="wire w2" pathLength="1" d="M180 232V150"/><path class="flow f2" d="M180 232V150"/>
+          <path class="wire w1" pathLength="1" d="M300 232C300 180 250 146 192 146"/><path class="flow f1" d="M300 232C300 180 250 146 192 146"/>
+          <circle class="rep" cx="292" cy="196" r="6"/><circle class="rep" cx="261" cy="164" r="6"/>
+          <g class="up"><path class="wire trunk" pathLength="1" d="M180 134V56"/><path class="wire w2" pathLength="1" d="M180 134V56"/><path class="flow f2" d="M180 134V56"/></g>
+          <g>
+            <path class="fx ghost" d="M180 130V58"/>
+            <path class="fx half" pathLength="1" d="M180 56V95"/><path class="fx half" pathLength="1" d="M180 134V95"/>
+            <path class="fx spark" d="M170 95h-9M190 95h9M173 88l-6-6M187 88l6-6M173 102l-6 6M187 102l6 6"/>
+            <circle class="fx ring" style="--k:0" cx="180" cy="146" r="46"/><circle class="fx ring" style="--k:1" cx="180" cy="146" r="46"/><circle class="fx ring" style="--k:2" cx="180" cy="146" r="46"/>
+            <path class="fx try" pathLength="1" d="M180 134V56"/>
+            <circle class="fx burst" style="--k:0" cx="180" cy="38" r="56"/><circle class="fx burst" style="--k:1" cx="180" cy="38" r="56"/>
+            <path class="fx surge" pathLength="1" d="M168 146C110 146 60 180 60 232"/><path class="fx surge" pathLength="1" d="M180 150V232"/><path class="fx surge" pathLength="1" d="M192 146C250 146 300 180 300 232"/>
+          </g>
+          <path class="node cloud" d="M158 56a14 14 0 0 1-2-27.800 21 21 0 0 1 40-5 17 17 0 0 1 8 32.800Z"/><text x="244" y="44">Cloud</text>
+          <rect class="node" x="162" y="132" width="36" height="28" rx="6"/><text x="180" y="180" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px">Central Pi</text>
+          <rect class="node" x="34" y="228" width="52" height="40" rx="8"/><use class="ico" href="#leaf" x="49" y="237" width="22" height="22"/><text x="60" y="288">Greenhouse</text>
+          <rect class="node" x="154" y="228" width="52" height="40" rx="8"/><use class="ico" href="#leaf" x="169" y="237" width="22" height="22"/><text x="180" y="288">Greenhouse</text>
+          <rect class="node" x="268" y="228" width="64" height="40" rx="2" style="stroke-width:3"/><use class="ico" href="#berry" x="289" y="237" width="22" height="22"/><text x="300" y="288">Container</text>
+        </svg>
+        <button class="cut" type="button">Cut the link</button>
+      </figure>
       <p>With guidance from my lead, we placed repeaters to get a signal out of the container without drilling into it.</p>
       <p class="relink" data-at="0.8">Each greenhouse had its own Pi reporting to a central one, which reconnected itself whenever the link dropped.</p>
     </div>
   </section>
 
-  <section class="online" data-loop>
-    <div class="wide">
-      <div class="duo" aria-hidden="true">
-        <div class="tile live"><header><svg class="ico"><use href="#leaf"/></svg>Greenhouse</header><div class="st"><span class="yes">Live</span></div>
-          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="wave" d="M0 32C12 32 14 18 25 18S40 44 52 44 66 26 76 26 90 32 100 32 114 18 125 18 140 44 152 44 166 26 176 26 190 32 200 32 214 18 225 18 240 44 252 44 266 26 276 26 290 32 300 32"/></svg></div>
-        <div class="tile berry live"><header><svg class="ico"><use href="#berry"/></svg>Strawberries</header><div class="st"><span class="no">Not connected</span><span class="yes">Live</span></div>
-          <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="flat" d="M0 32H200"/><path class="wave" d="M0 30C10 30 16 42 28 42S44 14 56 14 72 36 82 36 92 30 100 30 116 42 128 42 144 14 156 14 172 36 182 36 192 30 200 30 216 42 228 42 244 14 256 14 272 36 282 36 292 30 300 30"/></svg></div>
-      </div>
-      <p class="say" data-at="0.62">And the strawberries came online.</p>
+  <section class="part online" data-loop>
+    <div class="duo" aria-hidden="true">
+      <div class="tile live"><header><svg class="ico"><use href="#leaf"/></svg>Greenhouse</header><div class="st"><span class="yes">Live</span></div>
+        <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="wave" d="M0 32C12 32 14 18 25 18S40 44 52 44 66 26 76 26 90 32 100 32 114 18 125 18 140 44 152 44 166 26 176 26 190 32 200 32 214 18 225 18 240 44 252 44 266 26 276 26 290 32 300 32"/></svg></div>
+      <div class="tile berry live"><header><svg class="ico"><use href="#berry"/></svg>Strawberries</header><div class="st"><span class="no">Not connected</span><span class="yes">Live</span></div>
+        <svg class="trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="flat" d="M0 32H200"/><path class="wave" d="M0 30C10 30 16 42 28 42S44 14 56 14 72 36 82 36 92 30 100 30 116 42 128 42 144 14 156 14 172 36 182 36 192 30 200 30 216 42 228 42 244 14 256 14 272 36 282 36 292 30 300 30"/></svg></div>
     </div>
+    <h2 class="say" data-at="0.62">And the strawberries came online.</h2>
     <div class="field" data-at="0.8" aria-hidden="true"></div>
+    <div class="body">
+      <p>Now the whole farm was connected. More than 50 sensors fed into one stream, and servo motors ran on automatic triggers, so the farm could act on a reading as well as report it.</p>
+      <p class="learnt" data-at="0.8"><small>What I learnt</small>The whole system counts, and the code is only one part of it.</p>
+    </div>
   </section>
 
-  <div class="col">
-    <p>Now the whole farm was connected. More than 50 sensors fed into one stream, and servo motors ran on automatic triggers, so the farm could act on a reading as well as report it.</p>
-    <p class="learnt gap-m" data-at="0.8"><small>What I learnt</small>The whole system counts, and the code is only one part of it.</p>
-  </div>
+  <section class="part">
+    <h2>We grew strawberries in Singapore.</h2>
+    <div class="body">
+      <figure class="photo" data-at="0.8"><img src="img/farm-strawberries.webp" width="1280" height="900" loading="lazy" decoding="async" alt="Two ripe red strawberries hanging from their stems under purple grow lights"></figure>
+      <p>When a full-time team member joined, I showed him how it all worked, and how to fix it when it didn't.</p>
+      <p class="learnt" data-at="0.8"><small>What I learnt</small>Make something useful enough that people keep it running.</p>
+      <p>I'd started out checking whether one sensor was telling the truth.</p>
+      <p class="loud">I left behind a farm that could speak for itself.</p>
+      <figure class="photo" data-at="0.8"><img src="img/farm-amos.webp" width="960" height="960" loading="lazy" decoding="async" alt="Amos smiling between tall racks of strawberry plants inside the container"></figure>
+    </div>
+  </section>
 
-  <section class="gap-l">
-    <h2 class="col">We grew strawberries in Singapore.</h2>
-    <figure class="wide photo gap-s" data-at="0.8"><img src="img/farm-strawberries.webp" width="1280" height="900" loading="lazy" decoding="async" alt="Two ripe red strawberries hanging from their stems under purple grow lights"></figure>
-  </section>
-  <section class="col gap-s">
-    <p>When a full-time team member joined, I showed him how it all worked, and how to fix it when it didn't.</p>
-    <p class="learnt gap-m" data-at="0.8"><small>What I learnt</small>Make something useful enough that people keep it running.</p>
-    <p class="gap-m">I'd started out checking whether one sensor was telling the truth.</p>
-    <p class="loud" style="margin-top:1.15rem">I left behind a farm that could speak for itself.</p>
-  </section>
-  <figure class="wide photo gap-s" data-at="0.8"><img src="img/farm-amos.webp" width="960" height="960" loading="lazy" decoding="async" alt="Amos smiling between tall racks of strawberry plants inside the container"></figure>
+  <footer class="part">
+    <ul class="links">
+      <li><a href="/honeypot">Getting decoys to compare notes<span aria-hidden="true">→</span></a></li>
+      <li><a class="prev" href="/"><span aria-hidden="true">←</span>Back to home</a></li>
+    </ul>
+  </footer>
 </main>
-
-<footer class="col gap-m">
-  <p class="tools">Built with Azure, Docker, ThingsBoard, Node-RED, MQTT, Raspberry Pi and JavaScript.</p>
-  <ul class="links gap-s">
-    <li><a href="/honeypot">Getting decoys to compare notes<span aria-hidden="true">→</span></a></li>
-    <li><a class="prev" href="/"><span aria-hidden="true">←</span>Back to home</a></li>
-  </ul>
-</footer>
 </div>
 
 <link rel="modulepreload" href="story.js">

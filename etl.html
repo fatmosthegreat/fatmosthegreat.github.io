@@ -27,24 +27,21 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <script src="motion.js?v=3"></script>
 <link rel="stylesheet" href="story.css?v=2">
-<link rel="stylesheet" href="article.css?v=2">
+<link rel="stylesheet" href="article.css?v=3">
 <style>
   :root { --own: var(--red); --red: #F2836B; }
 
-  /* A database that stacks itself up by the title */
-  .stacked { width: 48px; overflow: visible; }
+  /* A database that stacks itself up beside the title */
   .disc { stroke: var(--bg); stroke-width: 2.5; stroke-linejoin: round; }
   .disc path { fill: #B9583F; } .disc ellipse { fill: var(--red); }
   .js .disc { animation: disc 750ms var(--out) both; } .js .d2 { animation-delay: 170ms; } .js .d3 { animation-delay: 340ms; }
   @keyframes disc { from { opacity: 0; transform: translateY(-22px); } }
 
   /* 1. The wall of notes: your own scrolling weaves it, and it slowly starts to make sense */
-  .wall { grid-template-columns: minmax(0, 1fr); }
-  .wall .loud { place-self: center; z-index: 1; max-width: 15em; padding: 2.5rem 3rem; text-align: center; background: radial-gradient(closest-side, var(--bg) 62%, transparent); }
+  .wall .loud { margin-block: 0.9rem; text-align: center; white-space: nowrap; font-size: min(var(--lead), 5.3vw); }
   .row { position: relative; left: 50%; width: max-content; transform: translateX(-50%); white-space: nowrap; font-size: var(--text); line-height: 1.7; font-weight: 500; will-change: translate; }
   .row i { font-style: normal; color: var(--line); margin-right: 0.7em; }
   .row i.lit, html:not(.js) .row i { color: var(--red); }
-  html:not(.js) .row:nth-child(n + 5) { display: none; }
   .passed { font-size: var(--title); line-height: 1.1; letter-spacing: -0.045em; font-weight: 500; }
   /* A slow breath out: it rises and settles, nothing more */
   .passed span { display: inline-block; transition: opacity 1400ms ease, transform 1400ms ease; } /* one length for both: with two, Safari can crash */
@@ -147,7 +144,7 @@
       <p class="loud">In 2022 I joined Oracle as an intern, the newest person in the room, and the first thing they gave me was an exam.</p>
       <p>It was the OCI Foundations certification, and until I passed it, I wasn't going near the project.</p>
       <p>It was hard. I read a page, got to the bottom, and went back to the top.</p>
-      <div class="frame wall stack"><div class="rows" aria-hidden="true"></div><p class="loud">Read&nbsp;it. Forget&nbsp;it. Read&nbsp;it&nbsp;again.</p></div>
+      <div class="frame wall"><p class="loud">Read&nbsp;it. Forget&nbsp;it. Read&nbsp;it&nbsp;again.</p></div>
       <p class="passed"><span data-at="0.86">Passed.</span></p>
     </div>
   </section>
@@ -234,7 +231,7 @@
 </div>
 
 <link rel="modulepreload" href="story.js">
-<script type="module" src="etl.js?v=6"></script>
+<script type="module" src="etl.js?v=7"></script>
 <script type="module" src="menu.js?v=17"></script>
 </body>
 </html>

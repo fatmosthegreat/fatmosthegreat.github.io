@@ -5,9 +5,10 @@ import { all, clamp, find, moving, onScroll, reached, wait } from "./story.js";
 const terms = ["regions", "compartments", "subnets", "fault domains", "object storage", "route tables", "availability domains", "IAM policies", "block volumes", "security lists", "tenancy", "compute shapes", "load balancers", "internet gateways", "virtual cloud networks"];
 const wall = find(".wall");
 const words = Math.ceil((Math.max(screen.width, screen.height) * 1.7 + 400) / 125);
-const rows = Array.from(Array(7).keys(), (r) => {
+const rows = Array.from(Array(6).keys(), (r) => {
   const row = document.createElement("div");
   row.className = "row";
+  row.ariaHidden = "true";
   row.append(...Array.from(Array(words).keys(), (w) => {
     const word = document.createElement("i");
     word.textContent = terms[(w * 4 + r * 7) % terms.length] ?? "";
@@ -15,7 +16,9 @@ const rows = Array.from(Array(7).keys(), (r) => {
   }));
   return row;
 });
-find(".rows").append(...rows);
+const line = find(".wall .loud"); // half the words above it, half below
+line.before(...rows.slice(0, 3));
+line.after(...rows.slice(3));
 
 // Scrolling weaves the rows from side to side, and the words light up in an even, unpatterned spread.
 const weave = () => {
