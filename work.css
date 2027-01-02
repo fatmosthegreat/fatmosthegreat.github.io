@@ -1,32 +1,32 @@
-/* The drawing above the cards: one for each story, and only the one whose card is up. Hairlines, black and white.
-   Each rests on its finished picture, so reduced motion shows that; the motion only plays how it got there. */
-.scenes { --pad: 20px; --w: min(82vw - 42px, 298px, 48vh); align-self: stretch; contain: layout; display: grid; place-content: center; grid-template-columns: calc(var(--w) + 2 * var(--pad) + 2px); align-items: center; }
-.scene { position: relative; isolation: isolate; grid-area: 1 / 1; display: none; opacity: 0; transition: opacity 400ms, display 400ms allow-discrete, border-color 300ms; pointer-events: none; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; text-decoration: none; padding: var(--pad); border: 1px solid var(--line); border-radius: 26px; }
+/* One drawing for each story, filling the screen behind the cards, and only the one whose card is up. Hairlines, black and white.
+   Each rests on its finished picture, so reduced motion shows that; the motion only plays how it got there.
+   --foot is the room the cards take, and --hair a fine line in a drawing's own units, which are larger on larger screens. */
+#work { position: relative; overflow: clip; --foot: 156px; --side: max(24px, 5vw); --hair: 0.4; }
+@media (min-width: 600px) { #work { --hair: 0.3; } }
+@media (min-width: 1100px) { #work { --hair: 0.24; } }
+.cards { position: relative; grid-row: 2; z-index: 1; }
+.scenes, .scene, .scene::before, .scene svg { position: absolute; inset: 0; }
+.scene { isolation: isolate; display: none; opacity: 0; transition: opacity 400ms, display 400ms allow-discrete; pointer-events: none; color: var(--muted); line-height: 1.4; font-variant-numeric: tabular-nums; text-decoration: none; }
 /* One that leaves goes on playing as it fades, and is only then taken away; so each starts from its beginning when it comes back. */
-.scene.on { display: block; opacity: 1; transition: border-color 300ms; pointer-events: auto; }
-.scene svg { display: block; width: 100%; overflow: visible; fill: none; stroke: var(--line); stroke-width: 1; }
-.scene::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
+.scene.on { display: block; opacity: 1; transition: none; pointer-events: auto; }
+.scene svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--line); stroke-width: var(--hair); }
+.scene::before { content: ""; z-index: -1; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }
-.lit { stroke: var(--fg); stroke-width: 1.5; }
-.sensor { stroke-width: 3; stroke-linecap: round; }
+.lit { stroke: var(--fg); }
+.lit, .adult { stroke-width: calc(1.6 * var(--hair)); }
 
-/* The drawing opens its story, wherever it is tapped, so it is framed like a card. */
-.scene p { margin-top: 20px; text-wrap: balance; }
-.scene:is(:hover, :active, :focus-visible) { border-color: var(--muted); }
-.card i { position: relative; }
-.card i::after { content: ""; position: absolute; inset: -14px -16px; } /* easier to hit */
+/* The last words of the caption are the picture's title, and the drawing fades behind them: sooner on a phone, where they cover more of it. */
+.scene p { position: absolute; z-index: 1; inset: auto var(--side) calc(var(--foot) + 16px); font-size: clamp(16px, 1.5vw, 22px); text-wrap: balance; pointer-events: none; }
+.scene p b { display: block; margin-top: 0.06em; font-size: clamp(40px, 6vw, 96px); font-weight: 500; line-height: 0.94; letter-spacing: -0.055em; }
+@media (max-height: 480px) { .scene p b { font-size: 36px; } }
+.scene::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 82%, transparent) 55%, var(--bg) 92%); pointer-events: none; }
+@media (max-width: 599px) { .scene::after { inset: 32% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 17%, transparent) 19%, color-mix(in srgb, var(--bg) 40%, transparent) 29%, color-mix(in srgb, var(--bg) 65%, transparent) 40%, color-mix(in srgb, var(--bg) 86%, transparent) 57%, var(--bg) 94%); } }
 
-/* A phone on its side has room for the drawing alone. */
-@media (max-height: 480px) { .scenes { --pad: 12px; --w: min(298px, 100vh - 176px); } .scene p { position: absolute; opacity: 0; } }
-/* On a tablet or a desktop there is room for larger drawings, and a press on a card brings up its drawing. */
-@media (min-width: 600px) and (min-height: 600px) { .scenes { --pad: 28px; --w: min(382px, 46vh); } }
-/* And then for an arrow either side. */
+/* On a desktop, an arrow either way. */
 .step { display: none; }
 @media (min-width: 1100px) {
-  .scenes { --w: min(440px, 46vh); grid-template-columns: 48px calc(var(--w) + 58px) 48px; column-gap: 56px; }
-  .scene { grid-area: 1 / 2; }
-  .step { grid-area: 1 / 1; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color 200ms, border-color 200ms; }
-  .step + .step { grid-column: 3; }
+  .step { position: absolute; z-index: 2; right: calc(var(--side) + 60px); bottom: calc(var(--foot) + 24px); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--muted); font: inherit; cursor: pointer; transition: color 200ms, border-color 200ms; }
+  .step + .step { right: var(--side); }
   .step:is(:hover, :focus-visible) { color: var(--fg); border-color: currentColor; }
 }
 
@@ -38,17 +38,38 @@
 [data-theme="light"] .card.up small { color: inherit; }
 [data-theme="light"] .card i { background: var(--accent); color: var(--fg); }
 [data-theme="light"] .card.up i { background: #fff; }
+.card i { position: relative; }
+.card i::after { content: ""; position: absolute; inset: -14px -16px; } /* easier to hit */
 
-/* Oracle: a flood of dates, no two columns alike, falls into staging and marches out in one format.
-   The dates are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */
-.etl { --row: 1.5em; font-size: calc(var(--w) * 0.034); }
-.raw, .clean { display: grid; grid-template: 100% / repeat(5, 1fr); height: min(calc(8 * var(--row)), 20vh); overflow: hidden; line-height: var(--row); white-space: pre; }
-.raw { align-items: end; mask-image: linear-gradient(transparent, #000 70%); }
-.clean { color: var(--fg); mask-image: linear-gradient(#000 40%, transparent); }
-.raw i, .clean i { font-style: normal; }
-.raw i::before, .raw i::after { content: attr(data-dates); display: block; }
-.clean i::before { content: "03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a "; }
-.staging { display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-bottom-color: var(--fg); font-size: 12px; }
+/* Oracle: dates of every kind stream in from the left, and come out of staging in one format.
+   They are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */
+.etl { height: calc(100% - var(--foot)); display: grid; grid-template: 100% / minmax(0, 60fr) auto minmax(0, 40fr); font-size: 3.8vh; }
+.raw, .clean { display: grid; grid-template: repeat(9, 1fr) / 100%; align-items: center; overflow: hidden; line-height: 1; white-space: pre; }
+.raw { color: color-mix(in srgb, var(--muted) 60%, var(--bg)); mask-image: linear-gradient(90deg, transparent, #000 60%); }
+.clean { color: color-mix(in srgb, var(--fg) 75%, var(--bg)); }
+:is(.raw, .clean) i { width: max-content; font-style: normal; }
+.raw i::before, .raw i::after { content: attr(data-dates); }
+.clean i::before { content: "03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     "; }
+.staging { display: flex; writing-mode: vertical-rl; gap: 2em; padding: 24px 14px; white-space: nowrap; border: 1px solid var(--line); border-width: 0 1px; border-right-color: var(--fg); font-size: 14px; }
+/* On a phone they fall from top to bottom instead: each row is made so narrow that it becomes a column, one date to a line. */
+@media (max-width: 599px) {
+  .etl { grid-template: 58fr auto 42fr / 100%; font-size: min(3.8vh, 6.6vw); }
+  .raw, .clean { grid-template: 100% / repeat(3, 40vw); align-items: start; padding-left: var(--side); line-height: 1.5; white-space: normal; }
+  .raw { mask-image: linear-gradient(transparent, #000 60%); }
+  .clean { mask-image: linear-gradient(#000 20%, transparent 75%); }
+  :is(.raw, .clean) i { width: min-content; }
+  :is(.raw, .clean) i:nth-child(n + 4) { display: none; }
+  .raw i::after { display: block; }
+  .staging { writing-mode: horizontal-tb; justify-content: space-between; padding: 14px var(--side); border-width: 1px 0; border-bottom-color: var(--fg); }
+}
+
+/* Farm: fifty sensors along the ground, and one line up from them all. It is stretched to both edges, so its lines keep their own width.
+   The pulses set off from the ground, so where there is room that stays lit, and only the small words are shaded. */
+.scene .fan, .scene .room { height: calc(100% - var(--foot)); }
+.fan path { vector-effect: non-scaling-stroke; stroke-width: 1; }
+.fan .lit { stroke-width: 1.5; }
+.fan .sensor { stroke-width: 4; stroke-linecap: round; }
+@media (min-width: 600px) { .scene:has(.fan)::after { background: radial-gradient(26% 17% at 13% 36%, color-mix(in srgb, var(--bg) 85%, transparent) 40%, transparent); } }
 
 /* Honeypot: every ring starts with a piece of the picture. They send it in, the middle one fills, and all of them end up whole. */
 .sent, .pulse { opacity: 0; }
@@ -57,39 +78,52 @@
    it on her wrist, and walks over. The rest carry on. */
 .wall { stroke: var(--muted); }
 .kids { fill: var(--muted); stroke: none; }
-.adult { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.adult { fill: var(--bg); stroke: var(--fg); }
 .dot { fill: var(--fg); stroke: none; }
 .child { translate: 286px 248px; }
 .teacher { translate: 180px 226px; }
 .ripple { stroke: var(--fg); opacity: 0; vector-effect: non-scaling-stroke; }
+@media (max-width: 599px) { .scene .room { height: calc(100% - var(--foot) - 112px); } } /* the door stays clear of the words */
 
 @media (prefers-reduced-motion: no-preference) {
   #work.passing *, #work.passing *::after { animation-play-state: paused; }
-  /* First each one builds itself, the way a computer plots a model: a grid, then the lines from the ground up, then it comes alive. */
+  /* First each one builds itself, the way a computer plots a model: a grid, then the lines, then it comes alive. */
   .scene::before { animation: grid 2s 100ms; }
-  .scene .plot { animation: plot 700ms calc(250ms + var(--k) * 45ms) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-  .scene .slow { animation-duration: 1100ms; }
-  .scene .sensor, .scene .arrive { animation: arrive 200ms calc(250ms + var(--k) * 45ms) backwards; }
-  .scene .arrive { animation-delay: calc(1250ms + var(--k) * 70ms); }
-  .scene .own { animation: arrive 500ms 1100ms backwards; }
-  .scene p { animation: arrive 600ms 1300ms backwards; }
-  .scene .staging { animation: across-in 600ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-  .scene .raw { animation: cascade 700ms 700ms ease-in backwards; }
-  .scene .clean { animation: cascade 900ms 1300ms ease-out backwards; }
+  .scene p { animation: arrive 500ms 700ms backwards; }
+  .scene p b { animation: surface 1100ms 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .plot { animation: plot 700ms calc(250ms + var(--k) * 45ms) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .slow { animation-duration: 1100ms; }
+  .arrive { animation: arrive 200ms calc(1250ms + var(--k) * 70ms) backwards; }
+  .own { animation: arrive 500ms 1100ms backwards; }
   @keyframes grid { 0%, 100% { opacity: 0; } 15%, 55% { opacity: 1; } }
+  @keyframes surface { from { translate: 0 0.5em; clip-path: inset(0 0 100%); } to { translate: 0; clip-path: inset(-0.2em -0.2em -0.3em); } }
   @keyframes plot { from { stroke-dasharray: 0 var(--len); } to { stroke-dasharray: var(--len) 0; } }
   @keyframes arrive { from { opacity: 0; } }
-  @keyframes across-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  @keyframes cascade { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 
-  .scene .raw i { animation: fall var(--s) linear infinite; }
-  .scene .clean i { animation: march 500ms linear infinite; }
-  @keyframes fall { to { translate: 0 50%; } }
-  @keyframes march { from { translate: 0 calc(-1 * var(--row)); } to { translate: 0; } }
+  .staging { animation: downward 600ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .raw { animation: rightward 700ms 700ms ease-in backwards; }
+  .clean { animation: rightward 900ms 1300ms ease-out backwards; }
+  .raw i { --from: -50%; animation: flow var(--s) linear infinite; }
+  .clean i { --from: calc(-100% / 12); animation: flow 3s linear infinite; }
+  @media (max-width: 599px) {
+    .staging { animation-name: rightward; }
+    .raw, .clean { animation-name: downward; }
+    .raw i { --from: 0 -50%; animation-duration: calc(var(--s) / 5); }
+    .clean i { --from: 0 calc(-100% / 12); animation-duration: 600ms; }
+  }
+  @keyframes rightward { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes downward { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes flow { from { translate: var(--from); } to { translate: 0; } }
 
-  .pulse { opacity: 1; stroke-dasharray: 14 400; stroke-dashoffset: 14; }
-  .scene .pulse { animation: pulse 3s calc(1500ms + var(--k) * 1s) linear infinite backwards; }
-  @keyframes pulse { to { stroke-dashoffset: -400; } }
+  /* The ground first, then the lines grow up from it. On each, pulses wait below the ground in a queue and set off one by one; once the
+     first is out of sight, they simply go round. */
+  .fan { animation: grow 1500ms 500ms cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+  .fan .plot { animation: none; }
+  .sensor { animation: arrive 200ms calc(var(--k) * 30ms) backwards; }
+  .pulse { --wait: calc(1900ms + var(--k) * 1s); opacity: 1; stroke-dasharray: 14 400; animation: queue 15s var(--wait) linear backwards, pulse 3s calc(var(--wait) + 15s) linear infinite; }
+  @keyframes grow { from { clip-path: inset(98% 0 0); } to { clip-path: inset(0); } }
+  @keyframes queue { from, to { stroke-dasharray: 14 400 14 400 14 400 14 400 14 4000; } from { stroke-dashoffset: 1670; } to { stroke-dashoffset: -400; } }
+  @keyframes pulse { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -400; } }
 
   .sent { stroke-dasharray: 7 200; }
   .scene .sent { animation: give 7s 1300ms linear infinite backwards; }
