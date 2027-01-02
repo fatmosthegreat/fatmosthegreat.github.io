@@ -120,7 +120,7 @@ addEventListener("pointermove", (event) => {
 });
 root.addEventListener("mouseleave", () => menu.kind === "parting" && close());
 addEventListener("pointerdown", (event) => {
-  startX = hit(event, ".cards") ? 0 : event.clientX; // a swipe there turns the cards
+  startX = hit(event, ".cards, .stack") ? 0 : event.clientX; // a swipe there turns the cards
   touched = event.pointerType === "touch";
   root.classList.remove("first");
 });
