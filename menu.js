@@ -90,7 +90,7 @@ document.addEventListener("visibilitychange", () => {
 
 addEventListener("click", (event) => {
   if (hit(event, "[aria-current]")) event.preventDefault();
-  else if (hit(event, "#menu")) return;
+  else if (hit(event, "#menu") && !hit(event, '[href="/#work"]')) return; // from home that only moves down the page
   close();
 });
 // iPhones may never send a click for a tap beside the menu, so a touch there closes it at once.
