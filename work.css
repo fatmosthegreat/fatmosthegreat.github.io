@@ -19,9 +19,8 @@
 .clean i::before { content: "03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a 03 04 2022\a "; }
 .staging { display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-bottom-color: var(--fg); font-size: 12px; }
 
-/* Honeypot: each ring starts with a third of the picture, and ends with all of it. */
-.third { stroke-dasharray: 0.96 2.04; stroke-dashoffset: calc(-1 * var(--t)); }
-.sent { fill: var(--fg); stroke: none; opacity: 0; }
+/* Honeypot: every ring starts with a piece of the picture. They send it in, the middle one fills, and all of them end up whole. */
+.sent { opacity: 0; }
 
 /* Meerkat: 33 teachers, 16 with the same answer. */
 .score { font-size: clamp(56px, 18vw, 76px); line-height: 1; letter-spacing: -0.05em; }
@@ -44,14 +43,15 @@
   .on .pulse { animation: pulse 3s calc(var(--k) * 1s) linear infinite backwards; }
   @keyframes pulse { to { stroke-dashoffset: -400; } }
 
-  .on .sent { animation: give 8s infinite backwards; }
+  .sent { stroke-dasharray: 7 200; }
+  .on .sent { animation: give 7s linear infinite; }
   .on .back { animation-name: take; }
-  .on .hub .third { animation: pooled 8s infinite backwards; }
-  .on .new { animation: learnt 8s infinite backwards; }
-  @keyframes give { 0%, 8% { opacity: 0; translate: 0; } 11% { opacity: 1; } 26% { opacity: 1; translate: var(--dx) -80px; } 28%, 100% { opacity: 0; translate: var(--dx) -80px; } }
-  @keyframes take { 0%, 42% { opacity: 0; translate: var(--dx) -80px; } 45% { opacity: 1; translate: var(--dx) -80px; } 60% { opacity: 1; translate: 0; } 62%, 100% { opacity: 0; translate: 0; } }
-  @keyframes pooled { 0%, 27% { stroke-dasharray: 0 3; opacity: 0; } 27.1% { opacity: 1; } 38%, 94% { stroke-dasharray: 0.96 2.04; opacity: 1; } 100% { opacity: 0; } }
-  @keyframes learnt { 0%, 61% { stroke-dasharray: 0 3; opacity: 0; } 61.1% { opacity: 1; } 72%, 94% { stroke-dasharray: 0.96 2.04; opacity: 1; } 100% { opacity: 0; } }
+  .on .pooled { animation: pool 7s infinite; }
+  .on .learnt { animation: learn 7s infinite; }
+  @keyframes give { 0%, 6% { opacity: 1; stroke-dashoffset: 7; } 26% { opacity: 1; stroke-dashoffset: -90; } 27%, 100% { opacity: 0; stroke-dashoffset: -90; } }
+  @keyframes take { 0%, 44% { opacity: 0; stroke-dashoffset: -90; } 45% { opacity: 1; stroke-dashoffset: -90; } 65% { opacity: 1; stroke-dashoffset: 7; } 66%, 100% { opacity: 0; stroke-dashoffset: 7; } }
+  @keyframes pool { 0%, 14% { stroke-dasharray: 0 1; opacity: 0; } 14.1% { opacity: 1; } 40%, 94% { stroke-dasharray: 1 0; opacity: 1; } 100% { stroke-dasharray: 1 0; opacity: 0; } }
+  @keyframes learn { 0%, 56% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
 
   .on .tally::after { animation: count 6s 300ms infinite backwards; }
   .on .quote { animation: say 600ms 1900ms backwards; }
