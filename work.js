@@ -27,12 +27,25 @@ const show = (next) => {
 };
 
 // A swipe along the row changes the drawing as it goes. When the row slides to a card that was pressed, the drawings it passes stay away.
+// Something may cut the slide short, such as the browser's own scroll to a card reached with Tab. If so, it slides again from there.
 let sliding = 0;
+/** @param {number} i */
+const middle = (i) => row ? ((row.scrollWidth - row.clientWidth) * i) / (cards.length - 1) : 0;
 const slide = () => {
   clearTimeout(sliding);
-  sliding = setTimeout(() => (sliding = 0), 150);
+  sliding = setTimeout(() => {
+    sliding = 0;
+    if (row && Math.abs(row.scrollLeft - middle(current)) > 2) pick(current);
+  }, 150);
 };
-row?.addEventListener("pointerdown", () => (sliding = 0));
+const takeOver = () => {
+  clearTimeout(sliding);
+  sliding = 0;
+};
+row?.addEventListener("pointerdown", takeOver);
+row?.addEventListener("wheel", (event) => {
+  if (event instanceof WheelEvent && Math.abs(event.deltaX) > Math.abs(event.deltaY)) takeOver();
+}, { passive: true });
 row?.addEventListener("scroll", () => {
   if (sliding !== 0) {
     slide();
@@ -46,11 +59,13 @@ row?.addEventListener("scroll", () => {
 const pick = (i) => {
   show(i);
   slide();
-  if (row) row.scrollTo({ left: ((row.scrollWidth - row.clientWidth) * i) / (cards.length - 1), behavior: "smooth" });
+  row?.scrollTo({ left: middle(i), behavior: "smooth" });
 };
 const roomy = matchMedia("(min-width: 600px) and (min-height: 600px)"); // as in work.css
 for (const [i, card] of cards.entries()) {
-  card.addEventListener("focusin", () => show(i));
+  card.addEventListener("focusin", () => {
+    if (card.matches(":focus-visible")) pick(i);
+  });
   card.addEventListener("click", (event) => {
     const fromKeyboard = event.detail === 0;
     if (!roomy.matches || fromKeyboard || (event.target instanceof Element && event.target.closest("i"))) return;
@@ -64,9 +79,11 @@ const steps = [...document.querySelectorAll(".step")];
 /** @param {number} by */
 const step = (by) => pick((current + by + cards.length) % cards.length);
 steps.forEach((button, i) => button.addEventListener("click", () => step(i ? 1 : -1)));
-addEventListener("keydown", ({ key }) => {
-  const by = { ArrowLeft: -1, ArrowRight: 1 }[key];
-  if (by !== undefined && seen && steps[0]?.checkVisibility() === true) step(by);
+addEventListener("keydown", (event) => {
+  const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (by === undefined || !seen || steps[0]?.checkVisibility() !== true) return;
+  event.preventDefault(); // or the browser scrolls the row as well
+  step(by);
 });
 
 // Each starts from its beginning when the screen arrives. It holds still until the screen has settled, and again as it leaves:
