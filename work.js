@@ -49,10 +49,10 @@ for (const [i, card] of cards.entries()) {
   });
 }
 
-// The arrows beside the drawing, or on the keyboard, go round all four.
+// The arrows beside the drawing, or on the keyboard, go round them all.
 const steps = [...document.querySelectorAll(".step")];
 /** @param {number} by */
-const step = (by) => show((current + by + cards.length) % cards.length);
+const step = (by) => pick((current + by + cards.length) % cards.length);
 steps.forEach((button, i) => button.addEventListener("click", () => step(i ? 1 : -1)));
 addEventListener("keydown", ({ key }) => {
   const by = { ArrowLeft: -1, ArrowRight: 1 }[key];

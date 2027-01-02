@@ -21,8 +21,7 @@
 @media (max-height: 480px) { .scenes { --pad: 12px; --w: min(298px, 100vh - 176px); } .scene p { position: absolute; opacity: 0; } }
 /* On a tablet or a desktop there is room for larger drawings, and a press on a card brings up its drawing. */
 @media (min-width: 600px) and (min-height: 600px) { .scenes { --pad: 28px; --w: min(382px, 46vh); } }
-@media (min-width: 1100px) and (max-width: 1230px) { .card small { font-size: 12px; } } /* four fit, but only just */
-/* Where all four cards fit, an arrow either side. */
+/* And then for an arrow either side. */
 .step { display: none; }
 @media (min-width: 1100px) {
   .scenes { --w: min(440px, 46vh); grid-template-columns: 48px calc(var(--w) + 58px) 48px; column-gap: 56px; }
