@@ -45,8 +45,8 @@
   .row i { font-style: normal; color: var(--line); margin-right: 0.7em; }
   .row i.lit, html:not(.js) .row i { color: var(--red); }
   html:not(.js) .row:nth-child(n + 5) { display: none; }
-  .drift { padding-block: 3.5rem; text-align: center; }
-  .passed { padding-block: 24vh 0; text-align: center; font-size: clamp(60px, 18vw, 112px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 500; }
+  .drift { padding: 3.5rem 24px 0; text-align: center; text-wrap: balance; }
+  .passed { padding-block: 10vh 0; text-align: center; font-size: clamp(60px, 18vw, 112px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 500; }
   /* A slow breath out: it comes into focus and settles, nothing more */
   .passed span { display: inline-block; transition: opacity 1300ms ease, filter 1300ms ease, transform 1800ms var(--out); }
   .js .passed span:not(.on) { opacity: 0; filter: blur(8px); transform: translateY(14px) scale(0.97); }
@@ -153,12 +153,7 @@
 
   <section class="wall">
     <div class="rows" aria-hidden="true"></div>
-    <p class="drift loud">Read it.</p>
-    <div class="rows" aria-hidden="true"></div>
-    <p class="drift loud">Forget it.</p>
-    <div class="rows" aria-hidden="true"></div>
-    <p class="drift loud">Read it again.</p>
-    <div class="rows" aria-hidden="true"></div>
+    <p class="drift loud">Read it. Forget it. Read it again.</p>
   </section>
   <p class="passed"><span data-at="0.86">Passed.</span></p>
   <div class="col gap-m"><p class="learnt" data-at="0.8"><small>What I learnt</small>Fundamentals come first. Knowing the platform properly is what lets you talk about it with confidence.</p></div>
@@ -257,7 +252,7 @@
 </div>
 
 <script type="module" src="story.js?v=1"></script>
-<script type="module" src="etl.js?v=1"></script>
+<script type="module" src="etl.js?v=2"></script>
 <script type="module" src="menu.js?v=14"></script>
 </body>
 </html>
