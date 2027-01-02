@@ -1,15 +1,16 @@
 /* Tap the line above the name: it drops, turf, a starting gate and a winning post rise, and a horse runs the length of it.
    race.js adds "course" on a tap, and "race" once the horse is ready, until it is gone. --u is one centimetre of horse, and a drawing is 400 by 310 of them. */
 .sign { --u: 0.15px; --drop: calc(330 * var(--u)); --fall: 700ms cubic-bezier(0.45, 0, 0.2, 1); transition: translate var(--fall); }
-.sheet { overflow-y: clip; } /* or the page could scroll while the line is down */
+.sheet:has(.course) { overflow-y: clip; } /* or the page could scroll while the line is down */
 @media (min-width: 480px) { .sign { --u: 0.25px; } }
 .line { position: absolute; inset: -28px 0 auto; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
 .line:focus-visible { outline: 2px solid currentColor; border-radius: 2px; }
 
-/* The course stands on the line, which hides whatever sinks below it. Its ends fade, for screens wider than the line. */
+/* The course stands on the line, which hides whatever sinks below it. Its ends fade, for screens wider than the line.
+   Until a tap it is not there at all: merely hidden, it made the words jump on iPhones as the page arrived. */
 .track {
   position: absolute; inset: auto -24px 100%; height: var(--drop); overflow: clip; container-type: inline-size; pointer-events: none;
-  visibility: hidden; transition: visibility 0s 700ms; mask-image: linear-gradient(90deg, transparent, #000 24px calc(100% - 24px), transparent);
+  display: none; transition: display 700ms allow-discrete; mask-image: linear-gradient(90deg, transparent, #000 24px calc(100% - 24px), transparent);
 }
 .track i { --length: calc(100cqi - 48px); position: absolute; bottom: 0; background-size: 100%; background-repeat: no-repeat; }
 .gate, .post, .track::after { translate: 0 var(--drop); transition: translate var(--fall); }
@@ -28,8 +29,9 @@
 /* In seconds: 0.4 walk in, 4 settle, 5.4 the gate opens, 5.5 run. This counts from when the drawings have loaded, which starts on the tap. */
 @media (prefers-reduced-motion: no-preference) {
   .course { translate: 0 var(--drop); }
-  .course .track { visibility: visible; transition-delay: 0s; }
+  .course .track { display: block; }
   .course :is(.gate, .post), .course .track::after { translate: 0; transition-delay: 150ms; }
+  @starting-style { .course :is(.gate, .post), .course .track::after { translate: 0 var(--drop); } }
   .race .gate::after { scale: 1; transition-delay: 5.4s; }
   .race .track .horse {
     background: var(--horse) 0 0 / 1200%;
