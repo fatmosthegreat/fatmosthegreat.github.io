@@ -17,13 +17,13 @@ main { max-width: calc(34rem + 48px); padding-inline: 24px; margin-inline: auto;
 .reach a:is(:hover, :active, :focus-visible) { color: var(--fg); }
 .spec { align-self: end; font-size: 14px; color: var(--muted); }
 .spec a { padding-block: 14px; color: inherit; text-decoration: none; cursor: default; } /* a secret: each word leads to the story behind it, and nothing gives it away */
-.lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
+.lede { max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
 
 /* The way down to the work, and the only sign of it: a faint arrow that breathes. */
 main { position: relative; }
-.down { position: absolute; left: 50%; bottom: 14%; translate: -50%; padding: 12px 16px; color: var(--muted); text-decoration: none; opacity: 0.6; animation: breathe 1800ms ease-in-out infinite alternate; }
-@keyframes breathe { from { opacity: 0.2; } to { opacity: 0.75; } }
-.down:focus-visible { opacity: 1; animation: none; outline: 2px solid currentColor; border-radius: 4px; }
+.down { position: absolute; left: 50%; bottom: 14%; translate: -50%; padding: 12px 16px; color: var(--muted); text-decoration: none; animation: breathe 1800ms ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: 0.3; } to { opacity: 1; } }
+.down:focus-visible { animation: none; outline: 2px solid currentColor; border-radius: 4px; }
 @media (max-height: 560px) { .down { bottom: 0; padding-block: 8px; } }
 
 /* Two screens, home and work, and the view only ever rests on one. They scroll inside .sheet, not the page itself:
