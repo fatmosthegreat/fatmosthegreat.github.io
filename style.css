@@ -34,7 +34,7 @@ main, #work { scroll-snap-align: start; scroll-snap-stop: always; }
 @media (prefers-reduced-motion: no-preference) { body > .sheet { scroll-behavior: smooth; } }
 
 /* The case studies, as many as there are: one in the middle, and the next always showing at the edge as the only hint that they swipe.
-   The row is never wider than the sentence on the home screen. */
+   The row is as wide as the sentence on the home screen. */
 .cards {
   --w: min(82vw, 340px); --row: min(100vw, 36rem); width: var(--row); margin-inline: auto; display: flex; gap: 14px; padding-inline: calc((var(--row) - var(--w)) / 2);
   overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom;
@@ -56,7 +56,9 @@ main, #work { scroll-snap-align: start; scroll-snap-stop: always; }
   .lede { max-width: 20.6em; }
 }
 
-@media (min-width: 600px) { .cards { mask: linear-gradient(90deg, transparent, #000 48px calc(100% - 48px), transparent); } }
+@media (min-width: 600px) { .cards { --fade: 48px; mask: linear-gradient(90deg, transparent, #000 var(--fade) calc(100% - var(--fade)), transparent); } }
+/* On a desktop three show in full, and a quarter of the next on either side. */
+@media (min-width: 1100px) { .cards { --w: min(340px, (100vw - 104px) / 3.5); --row: calc(3.5 * var(--w) + 56px); --fade: calc(var(--w) / 4); } }
 
 /* Tap the name: a hand comes up from behind the line and waves, and the signature says hi. home.js adds "hi" until it is over. */
 .hand { position: absolute; right: 12px; bottom: 100%; overflow: visible; clip-path: inset(-20px -30px 0); visibility: hidden; }
