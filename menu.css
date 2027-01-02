@@ -13,7 +13,7 @@
   color-scheme: light; transition: --menu-bg 320ms var(--ease);
   --bg: #fff; --fg: #1B1A18; --muted: #66635D; --line: #D6D3CC; --panel: #F6F4EF; --screen: #fff;
   --red: #D5371A; --green: #00803C; --berry: #DE2229; --honey: #FBAF00; --honey-deep: #D97F00; --honey-pale: #FFD95A; --honey-ink: #1B1A18; --teal: #007885;
-  --spark: #FFB000;
+  --spark: #FFB000; --card: #fff;
   --menu-bg: var(--flood, #fff); --seam: var(--own, rgb(0 0 0 / 0.35)); --lift: 0%; --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
 }
 html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparent; }
@@ -131,3 +131,11 @@ html:has(.poured) { --menu-bg: var(--flood); transition: --menu-bg 80ms 160ms; }
 @media (any-hover: none) { .ln { transition: none; } }
 @media (min-width: 900px) { :root { --peek: min(10vw, 140px); } .menu { padding-left: 40px; } }
 @media (prefers-reduced-motion: reduce) { .sheet, .sheet > *, body::after, .menu, .menu *, .ln { transition: none !important; animation: none !important; } }
+
+/* From one page to another: one fades out, then the other in. The row of cards sinks a little as it goes, and rises as it comes back. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: page; } }
+:active-view-transition-type(page) .cards { view-transition-name: cards; }
+:active-view-transition-type(page)::view-transition-old(*) { animation: 140ms ease-in both leave; }
+:active-view-transition-type(page)::view-transition-new(*) { animation: 260ms 120ms ease-out both leave reverse; }
+::view-transition-old(cards), ::view-transition-new(cards) { --sink: 8px; }
+@keyframes leave { to { opacity: 0; translate: 0 var(--sink, 0); } }

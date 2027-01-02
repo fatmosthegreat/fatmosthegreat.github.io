@@ -10,6 +10,18 @@
   document.documentElement.classList.toggle("new", refreshed || !sessionStorage.getItem("met"));
   sessionStorage.setItem("met", "yes");
 
+  // Once home has settled, fetch the stories with their styles and scripts, so that they are on hand when tapped. Pictures wait.
+  /** @param {string} url */
+  const warm = async (url) => {
+    const story = await (await fetch(url)).text();
+    await Promise.all([...story.matchAll(/"([\w./]+\.(?:css|js)\?v=\d+)"/g)].map(([, file]) => fetch(`/${file ?? ""}`)));
+  };
+  const { connection } = /** @type {Navigator & { connection?: { saveData: boolean } }} */ (navigator);
+  addEventListener("load", () => {
+    if (connection?.saveData) return;
+    for (const card of document.querySelectorAll(".card")) warm(card.getAttribute("href") ?? "/").catch(() => undefined); // offline: no harm done
+  });
+
   // Tap the name and a hand waves. style.css draws it.
   addEventListener("click", ({ target }) => {
     if (target instanceof Element) target.closest(".name")?.parentElement?.classList.toggle("hi");

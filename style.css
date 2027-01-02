@@ -1,5 +1,5 @@
 /* One column, top-left, one typeface. The page is a short letter; the care is in how things move. */
-:root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --gap: 2.5rem; --size: clamp(17px, 4.7vw, 20px); color-scheme: dark; }
+:root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --card: #17191B; --gap: 2.5rem; --size: clamp(17px, 4.7vw, 20px); color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
 body { margin: 0; font: 17px/1.55 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
@@ -7,44 +7,43 @@ body { margin: 0; font: 17px/1.55 "Geist", ui-sans-serif, system-ui, -apple-syst
 p, ul { margin: 0; }
 
 /* The sentence sits dead centre, whatever is above and below it. svh leaves room for a phone browser's address bar. */
-main { max-width: calc(34rem + 48px); margin-inline: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto 1fr; gap: var(--gap); padding-block: 48px; }
+main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto 1fr; gap: var(--gap); padding-block: 48px; }
 .sign { padding-top: 0.9rem; border-top: 1px solid var(--line); position: relative; text-align: right; color: var(--muted); }
 .name { margin: -10px; padding: 10px; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; -webkit-user-select: none; user-select: none; transition: letter-spacing 600ms var(--ease); }
 .name:hover { letter-spacing: 0.04em; }
 .spec { align-self: end; font-size: 14px; color: var(--muted); }
 .spec a { padding-block: 14px; color: inherit; text-decoration: none; cursor: default; } /* a secret: each word leads to the story behind it, and nothing gives it away */
 .lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
-.lede .see { --accent: var(--pop); color: var(--pop); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
 
-/* Two screens, home and work, and the page only ever rests on one. Each is as tall as the screen without Safari's see-through bar,
-   so neither shows behind it on the other. What they hold is centred in the part that is always visible. */
-html { scroll-snap-type: y mandatory; scrollbar-width: none; }
-.sheet { padding-inline: 0; }
-main { padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); margin-bottom: calc(100lvh - 100svh); scroll-snap-align: start; scroll-snap-stop: always; }
-#work { height: 100vh; height: 100lvh; padding-bottom: calc(100lvh - 100svh); display: grid; align-items: center; background: var(--panel, var(--menu-bg)); scroll-snap-align: start; scroll-snap-stop: always; }
+/* One screen, nothing to scroll to on a phone. Short screens still need it, and so does the menu without JavaScript. */
+@media (hover: none) and (min-height: 480px) { [data-menu] { overflow: hidden; overscroll-behavior: none; } }
+
+/* The case studies, along the foot of the screen. The next one always shows at the edge, as the only hint that they swipe. */
 .cards {
-  --w: min(82vw, 860px); height: min(80svh, 620px); display: flex; gap: clamp(12px, 2vw, 24px); padding-inline: calc(50vw - var(--w) / 2);
-  overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom;
+  --w: min(82vw, 340px); position: absolute; inset-inline: 0; top: calc(100svh - 132px); display: flex; gap: 14px; padding-inline: calc(50% - var(--w) / 2);
+  overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pinch-zoom;
 }
-.card { flex: none; width: var(--w); scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; border-radius: 28px; padding: 10px; background: var(--c); color: #1B1A18; text-decoration: none; }
-.card img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: 20px; }
-.card img[src$=".svg"] { object-fit: contain; background: var(--dark); } /* a drawing is shown whole */
-.about { display: grid; gap: 6px; padding: 18px 12px 12px; font-size: 15px; line-height: 1.4; }
-.about strong { font-size: clamp(21px, 5.6vw, 32px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
-.about small { font-size: 13px; opacity: 0.78; }
-@media (prefers-reduced-motion: no-preference) { html, .cards { scroll-behavior: smooth; } }
+.card {
+  flex: none; width: var(--w); height: 104px; scroll-snap-align: center; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 16px 20px;
+  border: 1px solid var(--line); border-radius: 26px; background: var(--card); color: inherit; text-decoration: none; font-size: 15px; line-height: 1.35;
+}
+.card strong { display: block; font-weight: 500; margin-bottom: 4px; }
+.card small { display: block; font-size: 13px; color: var(--muted); }
+.card i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--accent); color: #1B1A18; font-style: normal; }
+@media (max-height: 599px), (min-width: 480px) and (max-height: 780px) { main { padding-bottom: 140px; } } /* keeps the signature clear of the cards */
 
 @media (min-width: 900px) {
   :root { --gap: 2.75rem; --size: 22px; }
   body { font-size: 18px; }
-  main { max-width: calc(36rem + 48px); }
+  main { max-width: 36rem; }
   .name { font-size: 19px; }
   .spec { font-size: 15px; }
   .lede { max-width: 20.6em; }
-  .card { flex-direction: row-reverse; }
-  .card img { min-width: 0; }
-  .about { flex: 0 0 38%; align-content: end; padding: 24px; }
+  .cards { top: calc(100svh - 148px); }
 }
+
+@media (min-width: 600px) { .cards { padding-inline: max(24px, 50% - 17rem); } } /* in line with the sentence */
+@media (min-width: 1100px) { .cards { --w: min(300px, 25vw - 24px); padding-inline: 24px; justify-content: safe center; } } /* room for four */
 
 /* Tap the name: a hand comes up from behind the line and waves, and the signature says hi. home.js adds "hi" until it is over. */
 .hand { position: absolute; right: 12px; bottom: 100%; overflow: visible; clip-path: inset(-20px -30px 0); visibility: hidden; }
