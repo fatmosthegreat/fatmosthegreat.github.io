@@ -17,7 +17,7 @@ const paint = async (part, { number, pattern, face, socks, ...colours }) => {
   const size = `${50 - 8 * String(number).length}px`; // smaller for two digits
   const look = { ...colours, ...trim(pattern), ...trim(face), ...Object.fromEntries(socks.map((sock) => [sock, "1"])), size };
   const style = Object.entries(look).map(([name, value]) => `--${name}:${value}`).join(";");
-  const drawing = await (await fetch(`/race/${part}.svg?v=2`)).text();
+  const drawing = await (await fetch(`/race/${part}.svg?v=3`)).text();
   const painted = drawing.replace("<svg", `<svg style="${style}"`).replace("NUMBER", String(number));
   return `url(${URL.createObjectURL(new Blob([painted], { type: "image/svg+xml" }))})`;
 };
@@ -29,6 +29,7 @@ const race = async () => {
   sign.dataset.race = "set";
   const [body, jockey] = await Promise.all([paint("horse", horse), paint("jockey", horse)]);
   sign.style.cssText = `--horse: ${body}; --jockey: ${jockey}`;
+  sign.dataset.walk = horse.walk;
   sign.dataset.race = "go";
 };
 const end = () => sign?.removeAttribute("data-race");

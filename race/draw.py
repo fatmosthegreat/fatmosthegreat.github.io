@@ -45,15 +45,17 @@ def foot(ph,duty,front,back,lift,fold):
     return x,y,a
 def mix(a,b,k):return tuple(x+(y-x)*k if isinstance(x,(int,float)) else mix(x,y,k) for x,y in zip(a,b))
 def leg(hind,ph,g,body,far):
+    if hind and far:g=dict(g,**g.get('halt',{}))
     piv=body((-60,130) if hind else (44,122))
     fr,bk=(g['hf'],g['hb']) if hind else (g['ff'],g['fb'])
     x,y,a=foot(ph,g['duty'],fr,bk,g['hl'] if hind else g['fl'],g['fold'])
+    if g.get('hang'):y=min(g['hang'],y);x+=g['reach']*y/g['hang'];a+=.5*y/g['hang']
     base=-68 if hind else 42
     hoof=(base+x,y+5)
     # a: angle of the pastern, from the hoof back up to the fetlock (90 = upright, above 90 = behind)
     fet=(hoof[0]-15*math.cos(a),hoof[1]+15*math.sin(a))
     if hind:
-        s=x/60;st=add(piv,rot((0,-36),.42+.33*s+.10*y/40))
+        s=x/60;st=add(piv,rot((0,-36),.42+.33*s+(.45 if g.get('hang') else .10)*y/40))
         hk=ik(st,fet,45,39,-1);pts=[(piv,27),(st,15),(hk,7.5),(fet,5)]
         thigh=cap(body((-66,128)),24,st,15)
     else:
@@ -133,7 +135,7 @@ def rider(p,t,g,body,HD):
     band=pa('tops',cap(kn,7.4,mix(kn,ft,.2),7))
     spots=pa('spots',''.join(cap(q,5.6,add(q,(.1,0)),5.6) for q in(mix(wa,sh,k) for k in(.06,.5,.94))))
     lean=math.atan2(sh[1]-wa[1],sh[0]-wa[0]);edge_of=lambda k,out:P(add(mix(wa,sh,k),rot((0,out),lean)))
-    pattern=spots+f'<path class="sash" d="M{edge_of(.9,8)}L{edge_of(.1,-7)}"/>'
+    pattern=spots+f'<path class="hoop" d="M{edge_of(.5,13.5)}L{edge_of(.5,-13.5)}"/><path class="sash" d="M{edge_of(.9,8)}L{edge_of(.1,-7)}"/>'
     if turn:                                   # facing us: two shoulders, a face, one fist in the air
         beat=5*math.sin(2*math.pi*2*t)
         ns=add(sh,(-13*turn,0));e1=mix(el,add(ns,(-21,9+beat*.5)),lift);f1=mix(ha,add(ns,(-15,37+beat)),lift)
@@ -166,6 +168,8 @@ walk=dict(duty=.62,hf=30,hb=-34,ff=32,fb=-32,hl=11,fl=13,fold=45,bob=1.5,bn=2,bp
 gal=dict(duty=.25,hf=52,hb=-50,ff=56,fb=-46,hl=34,fl=36,fold=88,bob=5,bn=1,bp=.62,pit=r(4),pp=.05,nod=r(5),np=.55,neck=r(22),head=r(-28),ear=-9,sway=5,flow=1,tail=r(8),tc=r(-16),
   legs=[(1,0,1),(0,.34,1),(1,.12,0),(0,.48,0)])
 still=dict(walk,hf=0,hb=0,ff=0,fb=0,hl=0,fl=0,fold=0,bob=0,pit=0,nod=0,duty=1,sway=0,neck=r(42),head=r(-46))
+# stringhalt: the far hind, his left, snaps up under the belly at the walk, hangs there and is set down hard. It is gone at a gallop
+halt=dict(walk,halt=dict(duty=.5,hl=110,hang=36,reach=46,fold=35,hf=30,hb=-30))
 def svg(w,h,b):return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{b}</svg>\n'
 def grid(rows):return svg(W*12,H*len(rows),''.join(f'<g transform="translate({x*W} {y*H})">{c}</g>' for y,row in enumerate(rows) for x,c in enumerate(row)))
 N=12
@@ -178,11 +182,11 @@ LV=[Q['crouch'],mix(Q['crouch'],c,.5),c,mix(c,d,.35),mix(c,d,.7),d,mix(d,u,.35),
 STYLE=('<style>.coat{fill:var(--coat)}.far{fill:var(--far,color-mix(in srgb,var(--coat) 69%,#000))}.shine{fill:var(--shine,color-mix(in srgb,var(--coat) 80%,#FFB58A))}'
   '.silk{fill:var(--silk)}.sleeves{fill:var(--sleeves,var(--silk))}.cap{fill:var(--cap,var(--silk))}.cloth{fill:var(--cloth,color-mix(in srgb,var(--silk) 70%,#000))}'
   '.points,.tips{fill:var(--points,#2A2120)}.points{stroke:#6B534B;stroke-width:2.4;paint-order:stroke}.nostril{stroke:#6B534B}'   # the edge keeps black points visible on a dark page
-  '.star{stroke:var(--star,none)}.blaze{fill:var(--blaze,none)}.sash{fill:none;stroke:var(--sash,none);stroke-width:10;stroke-linecap:round}.spots{fill:var(--spots,none)}.tops{fill:var(--tops,none)}#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}'
+  '.star{stroke:var(--star,none)}.blaze{fill:var(--blaze,none)}.sash{fill:none;stroke:var(--sash,none);stroke-width:10;stroke-linecap:round}.hoop{stroke:var(--hoop,none);stroke-width:9}.spots{fill:var(--spots,none)}.tops{fill:var(--tops,none)}#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}'
   +''.join(f'.{k}{{opacity:var(--{k},0)}}' for k in('near-hind','far-hind','near-fore','far-fore','tall'))+'</style>')
 def sheet(n,rows,extra=''):put(n,grid(rows).replace('">','">'+STYLE+extra,1))
-# the horse, one row each: walking in, settling in the gate (6), galloping without the jockey
-sheet('horse',[[horse(i/N,walk,Q['sit']) for i in range(N)],[horse(.5,st,mix(Q['sit'],Q['ready'],ss(i/5))) for i in range(6)],[horse(i/N,gal) for i in range(N)]],
+# the horse, one row each: walking in, settling in the gate (6), galloping without the jockey, walking in with stringhalt
+sheet('horse',[[horse(i/N,walk,Q['sit']) for i in range(N)],[horse(.5,st,mix(Q['sit'],Q['ready'],ss(i/5))) for i in range(6)],[horse(i/N,gal) for i in range(N)],[horse(i/N,halt,Q['sit']) for i in range(N)]],
   '<defs><text id="number" dy=".36em">NUMBER</text></defs>')
 sheet('jockey',[[horse(i/N,dict(gal,only=1),p) for i in range(N)] for p in LV])
 # The course, which every horse shares. Not upside down like the horses: y runs down the page.
@@ -206,4 +210,4 @@ def blades(n,lo,hi,c):
         x=round((i+.5)*TURF/n+random.uniform(-2,2));h=random.randint(lo,hi);l=random.randint(-4,4)
         d+=f'M{x-3} 22l{3+l}-{h} {3-l} {h}z'
     return f'<path fill="{c}" d="{d}"/>'
-put('course/turf',svg(TURF,28,blades(420,9,19,GD)+blades(380,6,15,G)+blades(130,5,12,GL)+R(0,19,TURF,9,GD)))
+put('course/turf',svg(TURF,28,blades(420,9,19,GD)+blades(380,6,15,G)+blades(130,5,12,GL)+R(0,19,TURF,9,GD)).replace('<svg','<svg preserveAspectRatio="none"',1))   # or its height is rounded and it is centred in what is left, short of the line
