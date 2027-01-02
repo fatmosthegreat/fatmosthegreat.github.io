@@ -11,6 +11,7 @@ export default defineConfig(tseslint.configs.strictTypeChecked, {
     "max-depth": ["error", 2],
     "max-lines": ["error", 130],
     "max-lines-per-function": ["error", 40],
+    "max-nested-callbacks": ["error", 3],
     "max-params": ["error", 3],
     "no-else-return": "error",
     "no-nested-ternary": "error",

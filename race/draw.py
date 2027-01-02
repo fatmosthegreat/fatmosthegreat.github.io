@@ -101,7 +101,7 @@ def horse(t,g,ride=None):
     jk=rider(ride,t,g,body,HD) if ride is not None else ''
     return(lg[0]+lg[1]+f'<path class="far" d="{ear(5)}"/><path class="points" d="{tail}"/>'
       f'<path class="coat" d="{torso}{neck}{head}"/>'+lg[2]+lg[3]+
-      f'<path class="coat" d="{ear(0)}"/><path class="shine" d="{sheen}"/><path class="tips" d="{muz}{eart}"/><path class="points" d="{mane}{fore}"/><path class="blaze" fill="{WHITE}" d="{bl}"/><path class="star" stroke-width="6" stroke-linecap="round" d="M{P(HD((24,4)))}h0"/>'
+      f'<path class="coat" d="{ear(0)}"/><path class="shine" d="{sheen}"/><path class="tips" d="{muz}{eart}"/><path class="points" d="{mane}{fore}"/><path class="blaze" d="{bl}"/><path class="star" stroke-width="6" stroke-linecap="round" d="M{P(HD((24,4)))}h0"/>'
       f'<path class="cloth" d="{cloth}"/>{number}'
       f'<path stroke="#140D0B" stroke-width="5" stroke-linecap="round" d="M{P(e)}h0"/><path class="nostril" stroke-width="3.500" stroke-linecap="round" d="M{P(n)}h0"/>'.replace('3.500','3.5')+jk)
 PANT,PANT2,BOOT,SKIN='#F4F2EE','#B9BABD','#1D1D20','#E9B58C'
@@ -175,9 +175,11 @@ st=dict(still,legs=[(1,.35,1),(0,.55,1),(1,.5,0),(0,.5,0)],hf=8,hb=-8,ff=5,fb=-5
 Q=POSE;c,d,u=Q['cruise'],Q['drive'],Q['up']
 # the jockey at a gallop, one row each: 0 breaking, 1 rising, 2 cruising in hand, 3-5 pushing harder, 6-8 standing up, 9 turning to us, 10 celebrating
 LV=[Q['crouch'],mix(Q['crouch'],c,.5),c,mix(c,d,.35),mix(c,d,.7),d,mix(d,u,.35),mix(d,u,.75),u,mix(u,Q['cheer'],.55),Q['cheer']]
-STYLE='<style>'+''.join(f'.{k}{{fill:var(--{k})}}' for k in('coat','far','shine','silk','sleeves','cap','cloth'))+(
-  '.points,.tips{fill:var(--points)}.points{stroke:var(--edge);stroke-width:2.4;paint-order:stroke}.nostril{stroke:var(--edge)}'   # the edge keeps black points visible on a dark page
-  '.star{stroke:var(--star,none)}.sash{fill:none;stroke:var(--sash,none);stroke-width:10;stroke-linecap:round}.spots{fill:var(--spots,none)}.tops{fill:var(--tops,none)}#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}')+''.join(f'.{k}{{opacity:var(--{k},0)}}' for k in('near-hind','far-hind','near-fore','far-fore','tall','blaze'))+'</style>'
+STYLE=('<style>.coat{fill:var(--coat)}.far{fill:var(--far,color-mix(in srgb,var(--coat) 69%,#000))}.shine{fill:var(--shine,color-mix(in srgb,var(--coat) 80%,#FFB58A))}'
+  '.silk{fill:var(--silk)}.sleeves{fill:var(--sleeves,var(--silk))}.cap{fill:var(--cap,var(--silk))}.cloth{fill:var(--cloth,color-mix(in srgb,var(--silk) 70%,#000))}'
+  '.points,.tips{fill:var(--points,#2A2120)}.points{stroke:#6B534B;stroke-width:2.4;paint-order:stroke}.nostril{stroke:#6B534B}'   # the edge keeps black points visible on a dark page
+  '.star{stroke:var(--star,none)}.blaze{fill:var(--blaze,none)}.sash{fill:none;stroke:var(--sash,none);stroke-width:10;stroke-linecap:round}.spots{fill:var(--spots,none)}.tops{fill:var(--tops,none)}#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}'
+  +''.join(f'.{k}{{opacity:var(--{k},0)}}' for k in('near-hind','far-hind','near-fore','far-fore','tall'))+'</style>')
 def sheet(n,rows,extra=''):put(n,grid(rows).replace('">','">'+STYLE+extra,1))
 # the horse, one row each: walking in, settling in the gate (6), galloping without the jockey
 sheet('horse',[[horse(i/N,walk,Q['sit']) for i in range(N)],[horse(.5,st,mix(Q['sit'],Q['ready'],ss(i/5))) for i in range(6)],[horse(i/N,gal) for i in range(N)]],
