@@ -13,6 +13,7 @@
 .scene::before { content: ""; z-index: -1; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }
 .lit { stroke: var(--fg); }
+.tint, .learnt, .wait { stroke: var(--accent); } /* each drawing carries a little of its story's colour */
 .lit, .adult { stroke-width: calc(1.6 * var(--hair)); }
 
 /* The last words of the caption are the picture's title, and the drawing fades behind them: sooner on a phone, where they cover more of it. */
@@ -48,7 +49,8 @@
 .raw { color: color-mix(in srgb, var(--muted) 60%, var(--bg)); mask-image: linear-gradient(90deg, transparent, #000 60%); }
 .clean { color: color-mix(in srgb, var(--fg) 75%, var(--bg)); }
 :is(.raw, .clean) i { width: max-content; font-style: normal; }
-.raw i::before, .raw i::after { content: attr(data-dates); }
+.raw i ::before { content: attr(data-text); }
+.raw b { color: var(--accent); } /* not even a date: it goes into staging and never comes out */
 .clean i::before { content: "03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     "; }
 .staging { display: flex; writing-mode: vertical-rl; gap: 2em; padding: 24px 14px; white-space: nowrap; border: 1px solid var(--line); border-width: 0 1px; border-right-color: var(--fg); font-size: 14px; }
 /* On a phone they fall from top to bottom instead: each row is made so narrow that it becomes a column, one date to a line. */
@@ -59,7 +61,6 @@
   .clean { mask-image: linear-gradient(#000 20%, transparent 75%); }
   :is(.raw, .clean) i { width: min-content; }
   :is(.raw, .clean) i:nth-child(n + 4) { display: none; }
-  .raw i::after { display: block; }
   .staging { writing-mode: horizontal-tb; justify-content: space-between; padding: 14px var(--side); border-width: 1px 0; border-bottom-color: var(--fg); }
 }
 
@@ -81,6 +82,7 @@
 .adult { fill: var(--bg); stroke: var(--fg); }
 .dot { fill: var(--fg); stroke: none; }
 .child { translate: 286px 248px; }
+.wait { stroke-width: calc(4 * var(--hair)); }
 .teacher { translate: 180px 226px; }
 .ripple { stroke: var(--fg); opacity: 0; vector-effect: non-scaling-stroke; }
 @media (max-width: 599px) { .scene .room { height: calc(100% - var(--foot) - 112px); } } /* the door stays clear of the words */
