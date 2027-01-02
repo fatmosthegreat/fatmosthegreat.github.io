@@ -49,7 +49,16 @@ const scrub = () => {
   find(".count").textContent = String(count);
 };
 
+// The recordings play by themselves while on screen. If the phone won't have it, as in Low Power Mode, the play button returns.
+const roll = new IntersectionObserver((seen) => seen.forEach(({ target, isIntersecting }) => {
+  const clip = /** @type {HTMLVideoElement} */ (target);
+  clip.controls = false;
+  if (isIntersecting) clip.play().catch(() => { clip.controls = clip.paused; });
+  else clip.pause();
+}), { threshold: 0.35 });
+
 if (moving) {
+  all(".clip video").forEach((clip) => roll.observe(clip));
   const worded = all("h1, h2, .loud, .big");
   worded.forEach((text) => {
     split(text);
