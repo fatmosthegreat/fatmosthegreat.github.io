@@ -22,6 +22,12 @@
     for (const card of document.querySelectorAll(".card")) warm(card.getAttribute("href") ?? "/").catch(() => undefined); // offline: no harm done
   });
 
+  // A phone swipes between home and work by itself. One turn of a mouse wheel is too short for that, so this finishes it.
+  addEventListener("wheel", ({ deltaX, deltaY, ctrlKey }) => {
+    if (ctrlKey || Math.abs(deltaX) > Math.abs(deltaY)) return;
+    document.querySelector(`[data-menu="closed"] ${deltaY > 0 ? "#work" : "#home"}`)?.scrollIntoView();
+  }, { passive: true });
+
   // Tap the name and a hand waves. style.css draws it.
   addEventListener("click", ({ target }) => {
     if (target instanceof Element) target.closest(".name")?.parentElement?.classList.toggle("hi");
