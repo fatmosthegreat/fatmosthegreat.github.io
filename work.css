@@ -13,7 +13,7 @@
 .scene::before { content: ""; z-index: -1; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }
 .lit { stroke: var(--fg); }
-.tint, .learnt, .wait { stroke: var(--accent); } /* each drawing carries a little of its story's colour */
+.tint, .pooled, .learnt, .wait { stroke: var(--accent); } /* each drawing carries a little of its story's colour */
 .lit, .adult { stroke-width: calc(1.6 * var(--hair)); }
 
 /* The last words of the caption are the picture's title, and the drawing fades behind them: sooner on a phone, where they cover more of it. */
