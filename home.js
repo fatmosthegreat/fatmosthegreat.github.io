@@ -14,10 +14,6 @@
   addEventListener("click", ({ target }) => {
     if (target instanceof Element) target.closest(".name")?.parentElement?.classList.toggle("hi");
   });
-  // The list of work lies still under the page, so the browser sees no need to scroll when the Tab key reaches it.
-  addEventListener("focusin", ({ target }) => {
-    if (target instanceof Element && target.matches(".menu :focus-visible")) document.querySelector("#work")?.scrollIntoView();
-  });
   addEventListener("animationend", ({ animationName }) => {
     if (animationName === "greet") document.querySelector(".hi")?.classList.remove("hi");
   });

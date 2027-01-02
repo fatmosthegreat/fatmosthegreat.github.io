@@ -3,13 +3,15 @@
 
 /** @typedef {{ kind: "closed" } | { kind: "parting", by: number } | { kind: "open" }} Menu */
 
-// Case studies borrow the homepage's list of work, so its links are written once.
-const home = new DOMParser().parseFromString(await (await fetch("/")).text(), "text/html");
-document.body.append(...home.querySelectorAll("#menu"));
+// Case studies borrow the homepage's menu, so its links are written once.
+if (!document.getElementById("menu")) {
+  const home = new DOMParser().parseFromString(await (await fetch("/")).text(), "text/html");
+  document.body.append(...home.querySelectorAll("#menu"));
+}
 document.querySelector(`#menu a[href="${location.pathname}"]`)?.setAttribute("aria-current", "page");
 
 const root = document.documentElement;
-const text = document.querySelector(".col, .in");
+const text = document.querySelector(".lede, .col, .in");
 /** @type {Menu} */
 let menu = { kind: "closed" };
 // Using the menu leaves the cursor in its reach, on this page or the next, so that counts only once it has been out.
@@ -35,6 +37,7 @@ const reach = () => (innerWidth - (text?.clientWidth ?? 0)) / 4;
 
 /** @param {PointerEvent} event @returns {Menu} */
 const under = (event) => {
+  if (hit(event, ".cards")) return { kind: "closed" };
   // The bulge reaches the cursor before the cursor is all the way over. Touching it is enough.
   const near = hit(event, "#menu") ? reach() / 2 : reach() - event.clientX;
   return near > 0 ? { kind: "parting", by: Math.min(near, reach() / 2) } : { kind: "closed" };
@@ -107,7 +110,7 @@ addEventListener("pointermove", (event) => {
 });
 root.addEventListener("mouseleave", () => menu.kind === "parting" && close());
 addEventListener("pointerdown", (event) => {
-  startX = event.clientX;
+  startX = hit(event, ".cards") ? 0 : event.clientX; // a swipe there turns the cards
   touched = event.pointerType === "touch";
   root.classList.remove("first");
 });

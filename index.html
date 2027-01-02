@@ -25,11 +25,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="style.css?v=51">
 <link rel="stylesheet" href="menu.css?v=19">
 <link rel="stylesheet" href="race/race.css?v=8">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text version for AI agents">
-<script src="home.js?v=6"></script>
+<script src="home.js?v=7"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +60,26 @@
     <button class="name" type="button"><span class="greeting">Hi, I'm </span>Amos Ng</button>
   </p>
 </main>
-<span id="work"></span>
+<section id="work" aria-label="Case studies">
+  <div class="cards">
+    <a class="card" href="/etl" style="--c: #F2836B; --dark: #2A1712">
+      <img src="img/banner-etl.svg" alt="Dates written four different ways, lined up into one format" loading="lazy" decoding="async">
+      <span class="about"><strong>Modernising a legacy system</strong>Getting messy data to agree on what day it was, then explaining why it mattered.<small>Solutions engineering intern · Oracle · OCI, ODI</small></span>
+    </a>
+    <a class="card" href="/farm" style="--c: #82C98C">
+      <img src="img/farm-amos.webp" alt="Amos smiling between tall racks of strawberry plants" loading="lazy" decoding="async" style="object-position: 50% 18%">
+      <span class="about"><strong>Teaching a farm to talk</strong>More than 50 sensors, one live view of the whole farm.<small>IoT &amp; cloud engineer · Republic Polytechnic · Azure, Docker, MQTT</small></span>
+    </a>
+    <a class="card" href="/honeypot" style="--c: #FFC020; --dark: #231C08">
+      <img src="img/banner-honeypot.svg" alt="Three separate networks, each joined to one coordinator" loading="lazy" decoding="async">
+      <span class="about"><strong>Getting decoys to compare notes</strong>Three honeypots that learn from each other without sharing their logs.<small>Cloud lead, team of seven · AWS, Flower</small></span>
+    </a>
+    <a class="card" href="/meerkat" style="--c: #C9A3CB">
+      <img src="img/meerkat-video.webp" alt="AI-generated classroom footage with Meerkat’s tracking drawn on top" loading="lazy" decoding="async" style="object-position: 100% 50%">
+      <span class="about"><strong>Don't give them another screen</strong>Helping a busy preschool teacher in the moment, with a tap on the wrist.<small>Product lead · HackRift · Python, YOLOv8, OpenCV</small></span>
+    </a>
+  </div>
+</section>
 </div>
 
 <nav id="menu" class="menu" aria-label="Case studies, projects and contact">
@@ -88,6 +107,8 @@
   </ul>
 </nav>
 
+<script type="module" src="menu.js?v=14"></script>
+<script type="module" src="cards.js?v=1"></script>
 <script type="module" src="race/race.js?v=6"></script>
 
 </body>

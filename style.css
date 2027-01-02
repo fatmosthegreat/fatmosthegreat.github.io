@@ -1,5 +1,5 @@
 /* One column, top-left, one typeface. The page is a short letter; the care is in how things move. */
-:root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --gap: 2.5rem; --half: 17rem; --size: clamp(17px, 4.7vw, 20px); color-scheme: dark; }
+:root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --gap: 2.5rem; --size: clamp(17px, 4.7vw, 20px); color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
 body { margin: 0; font: 17px/1.55 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
@@ -7,7 +7,7 @@ body { margin: 0; font: 17px/1.55 "Geist", ui-sans-serif, system-ui, -apple-syst
 p, ul { margin: 0; }
 
 /* The sentence sits dead centre, whatever is above and below it. svh leaves room for a phone browser's address bar. */
-main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto 1fr; gap: var(--gap); padding-block: 48px; }
+main { max-width: calc(34rem + 48px); margin-inline: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto 1fr; gap: var(--gap); padding-block: 48px; }
 .sign { padding-top: 0.9rem; border-top: 1px solid var(--line); position: relative; text-align: right; color: var(--muted); }
 .name { margin: -10px; padding: 10px; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; -webkit-user-select: none; user-select: none; transition: letter-spacing 600ms var(--ease); }
 .name:hover { letter-spacing: 0.04em; }
@@ -16,25 +16,34 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
 .lede .see { --accent: var(--pop); color: var(--pop); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
 
-/* The page is a sheet of paper over the list of work, which the case studies use as their side menu. Scrolling lifts the sheet,
-   and the list stays still beneath it. The rounded corners start below the screen, so the first view never shows them. */
-body > .sheet { min-height: calc(100vh + 36px); min-height: calc(100lvh + 36px); border-radius: 0 0 36px 36px; box-shadow: inset 0 -1px var(--line); }
-#work { position: absolute; bottom: 0; } /* where the link scrolls to. The list itself never moves, so it cannot be scrolled to */
-body > .menu {
-  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
-  padding-inline: max(24px, 50% - var(--half)); font-size: clamp(15px, 4vw, 18px); background: var(--panel, var(--menu-bg));
+/* Two screens, home and work, and the page only ever rests on one. Each is as tall as the screen without Safari's see-through bar,
+   so neither shows behind it on the other. What they hold is centred in the part that is always visible. */
+html { scroll-snap-type: y mandatory; scrollbar-width: none; }
+.sheet { padding-inline: 0; }
+main { padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); margin-bottom: calc(100lvh - 100svh); scroll-snap-align: start; scroll-snap-stop: always; }
+#work { height: 100vh; height: 100lvh; padding-bottom: calc(100lvh - 100svh); display: grid; align-items: center; background: var(--panel, var(--menu-bg)); scroll-snap-align: start; scroll-snap-stop: always; }
+.cards {
+  --w: min(82vw, 860px); height: min(80svh, 620px); display: flex; gap: clamp(12px, 2vw, 24px); padding-inline: calc(50vw - var(--w) / 2);
+  overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom;
 }
-.menu .icon[href="/"] { display: none; } /* already home */
-@media (min-height: 600px) { .menu { position: sticky; bottom: 0; } } /* on a shorter screen the list scrolls up like any other */
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.card { flex: none; width: var(--w); scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; border-radius: 28px; padding: 10px; background: var(--c); color: #1B1A18; text-decoration: none; }
+.card img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: 20px; }
+.card img[src$=".svg"] { object-fit: contain; background: var(--dark); } /* a drawing is shown whole */
+.about { display: grid; gap: 6px; padding: 18px 12px 12px; font-size: 15px; line-height: 1.4; }
+.about strong { font-size: clamp(21px, 5.6vw, 32px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.about small { font-size: 13px; opacity: 0.78; }
+@media (prefers-reduced-motion: no-preference) { html, .cards { scroll-behavior: smooth; } }
 
 @media (min-width: 900px) {
-  :root { --gap: 2.75rem; --half: 18rem; --size: 22px; }
+  :root { --gap: 2.75rem; --size: 22px; }
   body { font-size: 18px; }
-  main { max-width: 36rem; }
+  main { max-width: calc(36rem + 48px); }
   .name { font-size: 19px; }
   .spec { font-size: 15px; }
   .lede { max-width: 20.6em; }
+  .card { flex-direction: row-reverse; }
+  .card img { min-width: 0; }
+  .about { flex: 0 0 38%; align-content: end; padding: 24px; }
 }
 
 /* Tap the name: a hand comes up from behind the line and waves, and the signature says hi. home.js adds "hi" until it is over. */
