@@ -5,7 +5,7 @@ import { all, clamp, find, moving, onScroll, reached, wait } from "./story.js";
 const terms = ["regions", "compartments", "subnets", "fault domains", "object storage", "route tables", "availability domains", "IAM policies", "block volumes", "security lists", "tenancy", "compute shapes", "load balancers", "internet gateways", "virtual cloud networks"];
 const wall = find(".wall");
 const words = Math.ceil((Math.max(screen.width, screen.height) * 1.7 + 400) / 125);
-const rows = Array.from(Array(10).keys(), (r) => {
+const rows = Array.from(Array(7).keys(), (r) => {
   const row = document.createElement("div");
   row.className = "row";
   row.append(...Array.from(Array(words).keys(), (w) => {
@@ -48,6 +48,15 @@ const pass = async (chip, date) => {
   chip.classList.add("landed");
 };
 
+// Both seats on the call hold the same drawing. The new teammate's fills in with the scrolling, and stays filled.
+const theirs = find(".theirs");
+theirs.innerHTML = find(".mine").innerHTML;
+const pieces = all(".theirs .pc");
+const explain = () => {
+  const told = (innerHeight * 0.78 - theirs.getBoundingClientRect().top) / (innerHeight * 0.42);
+  pieces.slice(0, Math.max(0, told * pieces.length)).forEach((piece) => piece.classList.add("in"));
+};
+
 const load = async () => {
   const chips = all(".elt .chip").map((chip) => ({ chip, date: chip.textContent }));
   chips.forEach(({ chip }) => (chip.textContent = chip.dataset.raw ?? ""));
@@ -73,6 +82,7 @@ const ask = async () => {
 
 if (moving) {
   onScroll(weave);
+  onScroll(explain);
   void load();
   void ask();
 }

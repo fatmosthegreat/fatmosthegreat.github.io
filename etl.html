@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <script src="motion.js?v=3"></script>
 <link rel="stylesheet" href="story.css?v=2">
-<link rel="stylesheet" href="article.css?v=1">
+<link rel="stylesheet" href="article.css?v=2">
 <style>
   :root { --own: var(--red); --red: #F2836B; }
 
@@ -39,6 +39,8 @@
   @keyframes disc { from { opacity: 0; transform: translateY(-22px); } }
 
   /* 1. The wall of notes: your own scrolling weaves it, and it slowly starts to make sense */
+  .wall { grid-template-columns: minmax(0, 1fr); }
+  .wall .loud { place-self: center; z-index: 1; max-width: 15em; padding: 2.5rem 3rem; text-align: center; background: radial-gradient(closest-side, var(--bg) 62%, transparent); }
   .row { position: relative; left: 50%; width: max-content; transform: translateX(-50%); white-space: nowrap; font-size: var(--text); line-height: 1.7; font-weight: 500; will-change: translate; }
   .row i { font-style: normal; color: var(--line); margin-right: 0.7em; }
   .row i.lit, html:not(.js) .row i { color: var(--red); }
@@ -87,6 +89,17 @@
   .js .hold.on .thought b { animation: float 4s ease-in-out 1s infinite; }
   @keyframes float { 50% { transform: translateY(-5px); } }
 
+  /* The call: both seats hold the same drawing, and theirs fills in as you scroll */
+  .call { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .seat { border-radius: 10px; background: var(--panel); padding: 14px 14px 0; }
+  .seat .who { width: 74px; margin: 12px auto 0; color: var(--line); }
+  .plan { width: 100%; }
+  .pc { stroke: var(--fg); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity 600ms ease, transform 700ms var(--out); }
+  .hot { stroke: var(--red); }
+  .js .theirs .pc:not(.in) { opacity: 0; transform: translateY(6px); }
+  .hang { grid-column: 1 / -1; display: flex; justify-content: center; gap: 10px; }
+  .hang i { width: 26px; height: 26px; border-radius: 13px; background: var(--line); } .hang i:last-child { background: var(--red); width: 40px; }
+
   /* Demo day: the jargon gets crossed out, and what it means takes its place */
   .plain div { padding-block: 16px; border-top: 1px solid var(--line); }
   .plain div:last-child { border-bottom: 1px solid var(--line); }
@@ -134,8 +147,7 @@
       <p class="loud">In 2022 I joined Oracle as an intern, the newest person in the room, and the first thing they gave me was an exam.</p>
       <p>It was the OCI Foundations certification, and until I passed it, I wasn't going near the project.</p>
       <p>It was hard. I read a page, got to the bottom, and went back to the top.</p>
-      <figure class="frame wall" aria-hidden="true"><div class="rows"></div></figure>
-      <p class="loud">Read&nbsp;it. Forget&nbsp;it. Read&nbsp;it&nbsp;again.</p>
+      <div class="frame wall stack"><div class="rows" aria-hidden="true"></div><p class="loud">Read&nbsp;it. Forget&nbsp;it. Read&nbsp;it&nbsp;again.</p></div>
       <p class="passed"><span data-at="0.86">Passed.</span></p>
     </div>
   </section>
@@ -168,6 +180,14 @@
     <h2>Then someone new joined our team.</h2>
     <div class="body">
       <p>We were halfway through, and they were overseas, so we met over Zoom. I started from the beginning: what we were building, why, and every decision we'd made so far. By the end, we were both seeing the same project.</p>
+      <figure class="frame call" aria-hidden="true">
+        <div class="seat mine">
+          <svg class="plan" viewBox="0 0 160 116"><rect class="pc" x="12" y="6" width="28" height="16" rx="4"/><rect class="pc" x="66" y="6" width="28" height="16" rx="4"/><rect class="pc" x="120" y="6" width="28" height="16" rx="4"/><path class="pc" d="M26 22L66 42M80 22V38M134 22L94 42"/><path class="pc" d="M52 47v26c0 4 12 8 28 8s28-4 28-8V47M52 47c0-4 12-8 28-8s28 4 28 8-12 8-28 8-28-4-28-8"/><path class="pc hot" d="M68 64h24M68 71h24"/><path class="pc" d="M80 81v9"/><path class="pc" d="M56 90h48v20H56zM48 114h64"/></svg>
+          <svg class="who" viewBox="0 0 74 44" fill="currentColor"><circle cx="37" cy="14" r="12"/><path d="M8 44c2-12 14-16 29-16s27 4 29 16Z"/></svg>
+        </div>
+        <div class="seat theirs"></div>
+        <div class="hang"><i></i><i></i><i></i></div>
+      </figure>
     </div>
   </section>
 
@@ -214,7 +234,7 @@
 </div>
 
 <link rel="modulepreload" href="story.js">
-<script type="module" src="etl.js?v=4"></script>
+<script type="module" src="etl.js?v=6"></script>
 <script type="module" src="menu.js?v=17"></script>
 </body>
 </html>
