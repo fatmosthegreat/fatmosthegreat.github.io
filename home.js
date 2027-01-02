@@ -28,11 +28,29 @@
     for (const card of document.querySelectorAll(".card")) warm(card.getAttribute("href") ?? "/").catch(() => undefined); // offline: no harm done
   });
 
-  // A phone swipes between home and work by itself. One turn of a mouse wheel is too short for that, so this finishes it.
-  addEventListener("wheel", ({ deltaX, deltaY, ctrlKey }) => {
-    if (ctrlKey || Math.abs(deltaX) > Math.abs(deltaY)) return;
-    document.querySelector(`[data-menu="closed"] ${deltaY > 0 ? "#work" : "#home"}`)?.scrollIntoView();
-  }, { passive: true });
+  // A finger on a phone moves between home and work by itself. A wheel or a trackpad gets one slide for each swipe: a trackpad sends
+  // dozens of small scrolls and goes on coasting, and if those moved the page too, they would pull against the slide.
+  let heading = 0;
+  let quiet = 0;
+  /** @param {number} way */
+  const slide = (way) => {
+    clearTimeout(quiet);
+    quiet = setTimeout(() => (heading = 0), 160);
+    if (way === heading) return;
+    heading = way;
+    document.querySelector(way > 0 ? "#work" : "#home")?.scrollIntoView();
+  };
+  // Not with the menu out, or zoomed in so far that a screen no longer fits and has to scroll.
+  const fits = () => {
+    const sheet = document.querySelector('[data-menu="closed"] .sheet');
+    return sheet !== null && sheet.scrollHeight <= 2 * sheet.clientHeight + 2;
+  };
+  addEventListener("wheel", (event) => {
+    const { deltaX, deltaY, ctrlKey } = event;
+    if (ctrlKey || Math.abs(deltaX) > Math.abs(deltaY) || !fits()) return;
+    event.preventDefault();
+    if (Math.abs(deltaY) > 3) slide(Math.sign(deltaY));
+  }, { passive: false });
 
   // Coming back from a story finds the cards again, even where the browser forgot the place.
   addEventListener("click", ({ target }) => {
