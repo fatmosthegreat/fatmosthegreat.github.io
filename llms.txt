@@ -163,7 +163,7 @@ What I learnt: The whole system counts, and the code is only one part of it.
 
 When a full-time team member joined, I showed him how it all worked, and how to fix it when it didn't.
 
-It's still running today.
+After I left, it kept running without me.
 
 What I learnt: Make something useful enough that people keep it running.
 
