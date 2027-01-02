@@ -163,7 +163,7 @@ Three honeypots on AWS that learn from each other without sharing their logs.
 
 - Role: Cloud lead, team of seven
 - When: 2026
-- Tools: AWS (EKS, Lambda, Fargate, ECS, PrivateLink), Kubernetes, Flower
+- Designed with: AWS (ECS, Fargate, Lambda, PrivateLink), Flower
 
 Seven of us were building on AWS, and I was the only one who'd worked with cloud before.
 
