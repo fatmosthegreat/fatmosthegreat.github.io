@@ -12,12 +12,15 @@
 [preserveAspectRatio="none"] .lit { stroke-width: 1.5; }
 [preserveAspectRatio="none"] .sensor { stroke-width: 4; }
 
-/* Staging runs across the middle of the screen. */
-.etl { height: 100%; display: grid; grid-template-rows: 1fr auto 1fr; font-size: 4vh; }
-.raw, .clean { height: auto; min-height: 0; grid-template-columns: repeat(5, max(6em, 20vw)); padding-left: var(--edge-gap); }
-.raw { color: color-mix(in srgb, var(--muted) 55%, var(--bg)); }
-.clean { color: color-mix(in srgb, var(--fg) 32%, var(--bg)); mask-image: linear-gradient(#000, transparent 75%); }
-.staging { padding: 14px var(--edge-gap); border-inline: 0; font-size: 14px; }
+/* Dates of every kind stream in from the left, and come out of staging in one format. */
+.etl { height: calc(100% - var(--foot)); display: grid; grid-template-columns: minmax(0, 60fr) auto minmax(0, 40fr); font-size: 3.8vh; }
+.raw, .clean { display: grid; grid-template: repeat(9, 1fr) / 100%; align-items: center; height: auto; line-height: 1; mask-image: none; }
+.raw { color: color-mix(in srgb, var(--muted) 60%, var(--bg)); mask-image: linear-gradient(90deg, transparent, #000 60%); }
+.clean { color: color-mix(in srgb, var(--fg) 75%, var(--bg)); }
+.raw i, .clean i { width: max-content; }
+.raw i::before, .raw i::after { display: inline; }
+.clean i::before { content: "03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     "; }
+.staging { writing-mode: vertical-rl; justify-content: start; gap: 2em; padding: 24px 14px; border: 0; border-inline: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--fg); font-size: 14px; }
 
 /* The last words of the caption are the picture's title. */
 .scene p { position: absolute; inset: auto var(--edge-gap) calc(var(--foot) + 16px); margin: 0; font-size: clamp(16px, 1.5vw, 22px); pointer-events: none; }
@@ -36,4 +39,20 @@
   .on p { animation: arrive 500ms 700ms backwards; }
   .on p b { animation: surface 1100ms 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   @keyframes surface { from { translate: 0 0.5em; clip-path: inset(0 0 100%); } to { translate: 0; clip-path: inset(-0.2em -0.2em -0.3em); } }
+
+  /* The ground first, then the lines grow up from it, and only then does anything travel along them. */
+  .on [preserveAspectRatio="none"] { animation: grow 1500ms 500ms cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+  .on [preserveAspectRatio="none"] .plot { animation: none; }
+  .on [preserveAspectRatio="none"] .sensor { animation-delay: calc(var(--k) * 30ms); }
+  .on [preserveAspectRatio="none"] .pulse { --wait: calc(1900ms + var(--k) * 1s); animation: pulse 3s var(--wait) linear infinite backwards, arrive 200ms var(--wait) backwards; }
+  @keyframes grow { from { clip-path: inset(98% 0 0); } to { clip-path: inset(0); } }
+
+  .on .staging { animation-name: down; }
+  .on .raw, .on .clean { animation-name: stream; }
+  .on .raw i { animation: along-in var(--s) linear infinite; }
+  .on .clean i { animation: out 3s linear infinite; }
+  @keyframes down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes stream { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes along-in { from { translate: -50%; } to { translate: 0; } }
+  @keyframes out { from { translate: -12.5%; } to { translate: 0; } }
 }
