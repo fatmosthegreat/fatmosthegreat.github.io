@@ -1,8 +1,9 @@
 /* The drawing above the cards: one for each story, and only the one whose card is up. Hairlines, black and white.
    Each rests on its finished picture, so reduced motion shows that; the motion only plays how it got there. */
 .scenes { --pad: 20px; --w: min(82vw - 42px, 298px, 48vh); align-self: stretch; contain: layout; display: grid; place-content: center; grid-template-columns: calc(var(--w) + 2 * var(--pad) + 2px); align-items: center; }
-.scene { position: relative; isolation: isolate; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 200ms, border-color 300ms; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; text-decoration: none; padding: var(--pad); border: 1px solid var(--line); border-radius: 26px; }
-.scene.on { visibility: visible; opacity: 1; transition: border-color 300ms; }
+.scene { position: relative; isolation: isolate; grid-area: 1 / 1; display: none; opacity: 0; transition: opacity 400ms, display 400ms allow-discrete, border-color 300ms; pointer-events: none; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; text-decoration: none; padding: var(--pad); border: 1px solid var(--line); border-radius: 26px; }
+/* One that leaves goes on playing as it fades, and is only then taken away; so each starts from its beginning when it comes back. */
+.scene.on { display: block; opacity: 1; transition: border-color 300ms; pointer-events: auto; }
 .scene svg { display: block; width: 100%; overflow: visible; fill: none; stroke: var(--line); stroke-width: 1; }
 .scene::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }
@@ -65,49 +66,49 @@
 @media (prefers-reduced-motion: no-preference) {
   #work.passing *, #work.passing *::after { animation-play-state: paused; }
   /* First each one builds itself, the way a computer plots a model: a grid, then the lines from the ground up, then it comes alive. */
-  .on::before { animation: grid 2s 100ms; }
-  .on .plot { animation: plot 700ms calc(250ms + var(--k) * 45ms) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-  .on .slow { animation-duration: 1100ms; }
-  .on .sensor, .on .arrive { animation: arrive 200ms calc(250ms + var(--k) * 45ms) backwards; }
-  .on .arrive { animation-delay: calc(1250ms + var(--k) * 70ms); }
-  .on .own { animation: arrive 500ms 1100ms backwards; }
-  .on p { animation: arrive 600ms 1300ms backwards; }
-  .on .staging { animation: across-in 600ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-  .on .raw { animation: cascade 700ms 700ms ease-in backwards; }
-  .on .clean { animation: cascade 900ms 1300ms ease-out backwards; }
+  .scene::before { animation: grid 2s 100ms; }
+  .scene .plot { animation: plot 700ms calc(250ms + var(--k) * 45ms) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .scene .slow { animation-duration: 1100ms; }
+  .scene .sensor, .scene .arrive { animation: arrive 200ms calc(250ms + var(--k) * 45ms) backwards; }
+  .scene .arrive { animation-delay: calc(1250ms + var(--k) * 70ms); }
+  .scene .own { animation: arrive 500ms 1100ms backwards; }
+  .scene p { animation: arrive 600ms 1300ms backwards; }
+  .scene .staging { animation: across-in 600ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .scene .raw { animation: cascade 700ms 700ms ease-in backwards; }
+  .scene .clean { animation: cascade 900ms 1300ms ease-out backwards; }
   @keyframes grid { 0%, 100% { opacity: 0; } 15%, 55% { opacity: 1; } }
   @keyframes plot { from { stroke-dasharray: 0 var(--len); } to { stroke-dasharray: var(--len) 0; } }
   @keyframes arrive { from { opacity: 0; } }
   @keyframes across-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes cascade { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 
-  .on .raw i { animation: fall var(--s) linear infinite; }
-  .on .clean i { animation: march 500ms linear infinite; }
+  .scene .raw i { animation: fall var(--s) linear infinite; }
+  .scene .clean i { animation: march 500ms linear infinite; }
   @keyframes fall { to { translate: 0 50%; } }
   @keyframes march { from { translate: 0 calc(-1 * var(--row)); } to { translate: 0; } }
 
   .pulse { opacity: 1; stroke-dasharray: 14 400; stroke-dashoffset: 14; }
-  .on .pulse { animation: pulse 3s calc(1500ms + var(--k) * 1s) linear infinite backwards; }
+  .scene .pulse { animation: pulse 3s calc(1500ms + var(--k) * 1s) linear infinite backwards; }
   @keyframes pulse { to { stroke-dashoffset: -400; } }
 
   .sent { stroke-dasharray: 7 200; }
-  .on .sent { animation: give 7s 1300ms linear infinite backwards; }
-  .on .back { animation-name: take; }
-  .on .pooled { animation: pool 7s 1300ms infinite backwards; }
-  .on .learnt { animation: learn 7s 1300ms infinite backwards; }
+  .scene .sent { animation: give 7s 1300ms linear infinite backwards; }
+  .scene .back { animation-name: take; }
+  .scene .pooled { animation: pool 7s 1300ms infinite backwards; }
+  .scene .learnt { animation: learn 7s 1300ms infinite backwards; }
   @keyframes give { 0%, 5.9% { opacity: 0; stroke-dashoffset: 7; } 6% { opacity: 1; stroke-dashoffset: 7; } 26% { opacity: 1; stroke-dashoffset: -90; } 27%, 100% { opacity: 0; stroke-dashoffset: -90; } }
   @keyframes take { 0%, 44% { opacity: 0; stroke-dashoffset: -90; } 45% { opacity: 1; stroke-dashoffset: -90; } 65% { opacity: 1; stroke-dashoffset: 7; } 66%, 100% { opacity: 0; stroke-dashoffset: 7; } }
   @keyframes pool { 0%, 14% { stroke-dasharray: 0 1; opacity: 0; } 14.1% { opacity: 1; } 40%, 94% { stroke-dasharray: 1 0; opacity: 1; } 100% { stroke-dasharray: 1 0; opacity: 0; } }
   @keyframes learn { 0%, 56% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
 
-  .on .roam { animation: var(--s) var(--d) ease-in-out infinite alternate; animation-name: across, along; animation-duration: var(--s), calc(var(--s) * 1.37); }
+  .scene .roam { animation: var(--s) var(--d) ease-in-out infinite alternate; animation-name: across, along; animation-duration: var(--s), calc(var(--s) * 1.37); }
   @keyframes across { to { translate: var(--dx) 0; } }
   @keyframes along { to { transform: translateY(var(--dy)); } }
-  .on .child { animation: stray 12s 1700ms linear infinite backwards; }
-  .on .child circle:not(.dot) { animation: linger 12s 1700ms linear infinite backwards; }
-  .on .teacher { animation: fetch 12s 1700ms linear infinite backwards; }
-  .on .ripple { animation: buzz 12s 1700ms infinite backwards; }
-  .on .late { animation-delay: 2000ms; }
+  .scene .child { animation: stray 12s 1700ms linear infinite backwards; }
+  .scene .child circle:not(.dot) { animation: linger 12s 1700ms linear infinite backwards; }
+  .scene .teacher { animation: fetch 12s 1700ms linear infinite backwards; }
+  .scene .ripple { animation: buzz 12s 1700ms infinite backwards; }
+  .scene .late { animation-delay: 2000ms; }
   @keyframes stray {
     0% { translate: 150px 160px; animation-timing-function: ease-in; } 10% { translate: 212px 186px; } 17% { translate: 226px 250px; animation-timing-function: ease-out; }
     26%, 62% { translate: 286px 248px; } 62% { animation-timing-function: ease-in; } 72% { translate: 226px 254px; } 82% { translate: 214px 196px; animation-timing-function: ease-out; } 96%, 100% { translate: 150px 160px; }

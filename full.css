@@ -58,31 +58,31 @@
 }
 @media (max-height: 480px) { .scene p { opacity: 1; } .scene p b { font-size: 36px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .on p { animation: arrive 500ms 700ms backwards; }
-  .on p b { animation: surface 1100ms 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .scene p { animation: arrive 500ms 700ms backwards; }
+  .scene p b { animation: surface 1100ms 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   @keyframes surface { from { translate: 0 0.5em; clip-path: inset(0 0 100%); } to { translate: 0; clip-path: inset(-0.2em -0.2em -0.3em); } }
 
   /* The ground first, then the lines grow up from it, and only then does anything travel along them. */
-  .on [preserveAspectRatio="none"] { animation: grow 1500ms 500ms cubic-bezier(0.4, 0, 0.2, 1) backwards; }
-  .on [preserveAspectRatio="none"] .plot { animation: none; }
-  .on [preserveAspectRatio="none"] .sensor { animation-delay: calc(var(--k) * 30ms); }
-  .on [preserveAspectRatio="none"] .pulse { --wait: calc(1900ms + var(--k) * 1s); animation: pulse 3s var(--wait) linear infinite backwards, arrive 200ms var(--wait) backwards; }
+  .scene [preserveAspectRatio="none"] { animation: grow 1500ms 500ms cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+  .scene [preserveAspectRatio="none"] .plot { animation: none; }
+  .scene [preserveAspectRatio="none"] .sensor { animation-delay: calc(var(--k) * 30ms); }
+  .scene [preserveAspectRatio="none"] .pulse { --wait: calc(1900ms + var(--k) * 1s); animation: pulse 3s var(--wait) linear infinite backwards, arrive 200ms var(--wait) backwards; }
   @keyframes grow { from { clip-path: inset(98% 0 0); } to { clip-path: inset(0); } }
 
-  .on .staging { animation-name: down; }
-  .on .raw, .on .clean { animation-name: stream; }
-  .on .raw i { animation: along-in var(--s) linear infinite; }
-  .on .clean i { animation: out 3s linear infinite; }
+  .scene .staging { animation-name: down; }
+  .scene .raw, .scene .clean { animation-name: stream; }
+  .scene .raw i { animation: along-in var(--s) linear infinite; }
+  .scene .clean i { animation: out 3s linear infinite; }
   @keyframes down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
   @keyframes stream { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes along-in { from { translate: -50%; } to { translate: 0; } }
   @keyframes out { from { translate: calc(-100% / 12); } to { translate: 0; } }
 
   @media (max-width: 599px) {
-    .on .staging { animation-name: across-in; }
-    .on .raw, .on .clean { animation-name: cascade; }
-    .on .raw i { animation: drop calc(var(--s) / 5) linear infinite; }
-    .on .clean i { animation: march-down 600ms linear infinite; }
+    .scene .staging { animation-name: across-in; }
+    .scene .raw, .scene .clean { animation-name: cascade; }
+    .scene .raw i { animation: drop calc(var(--s) / 5) linear infinite; }
+    .scene .clean i { animation: march-down 600ms linear infinite; }
   }
   @keyframes drop { from { translate: 0 -50%; } to { translate: 0; } }
   @keyframes march-down { from { translate: 0 calc(-100% / 12); } to { translate: 0; } }
