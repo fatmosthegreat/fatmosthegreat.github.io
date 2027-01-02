@@ -1,48 +1,64 @@
 // @ts-check
-// Draws the globe on the about page. It stands still, and turns while a mouse is over its tile.
+// Draws the globe on the about page. It stands still, and turns while a mouse is over it.
 import { find } from "./story.js";
 import { land } from "./land.js";
 
-const canvas = find(".globe");
+/** @typedef {{ x: number, y: number, near: number }} Spot */
+
+const canvas = find(".globe canvas");
 const tile = find("#travel-tile");
 const radian = Math.PI / 180;
-const tilt = 14 * radian;
-const home = { across: 103.8, up: 1.35 }; // Singapore
+const tilt = 16 * radian;
+/** Longitude, latitude. @type {[number, number][]} */
+const places = [[103.8, 1.35]]; // Singapore
 
-const dots = land.flatMap((row, i) => [...row].flatMap((dot, j) => (dot === "#" ? [{ across: (j / row.length) * 360 - 180, up: 80 - i * 3.4 }] : [])));
-
-/** Where a place is on a globe one wide and seen from longitude `facing`: near is 1 in the middle and 0 at the edge.
- * @param {typeof home} place @param {number} facing */
-const spot = ({ across, up }, facing) => {
+/** Where a place is on a globe of radius 1, seen from longitude `facing`. It is on our side when near is above 0.
+ * @param {number} across @param {number} up @param {number} facing @returns {Spot} */
+const spot = (across, up, facing) => {
   const turn = (across - facing) * radian;
   const [flat, high] = [Math.cos(up * radian), Math.sin(up * radian)];
   const ahead = flat * Math.cos(turn);
   return { x: flat * Math.sin(turn), y: ahead * Math.sin(tilt) - high * Math.cos(tilt), near: high * Math.sin(tilt) + ahead * Math.cos(tilt) };
 };
 
+/** The outline of a piece of land. What has gone round the back stays at the rim. @param {number[]} piece @param {number} facing */
+const outline = (piece, facing) => {
+  const spots = piece.flatMap((across, i) => (i % 2 ? [] : [spot(across, piece[i + 1] ?? 0, facing)]));
+  if (spots.every(({ near }) => near < 0)) return [];
+  return spots.map(({ x, y, near }) => (near < 0 ? { x: x / Math.hypot(x, y), y: y / Math.hypot(x, y) } : { x, y }));
+};
+
 /** @param {CanvasRenderingContext2D} pen @param {number} facing */
 const draw = (pen, facing) => {
   const half = pen.canvas.width / 2;
-  /** @param {typeof home} place @param {number} size */
-  const mark = (place, size) => {
-    const { x, y, near } = spot(place, facing);
-    if (near < 0.04) return;
-    pen.beginPath();
-    pen.arc(half + x * half * 0.97, half + y * half * 0.97, size * half * (0.55 + 0.45 * near), 0, 7);
-    pen.fill();
-  };
-  pen.clearRect(0, 0, 2 * half, 2 * half);
+  pen.setTransform(half, 0, 0, half, half, half);
+  pen.clearRect(-1, -1, 2, 2);
+  pen.beginPath();
+  for (const piece of land) {
+    const [first, ...rest] = outline(piece, facing);
+    if (first) pen.moveTo(first.x, first.y);
+    for (const { x, y } of rest) pen.lineTo(x, y);
+  }
   pen.fillStyle = "#82C98C";
-  for (const dot of dots) mark(dot, 0.042); // large enough to run together into land
-  pen.fillStyle = "#1B1A18";
-  mark(home, 0.05);
-  pen.fillStyle = "#FFC020";
-  mark(home, 0.036);
+  pen.fill();
+  for (const [across, up] of places) pin(pen, spot(across, up, facing));
+};
+
+/** @param {CanvasRenderingContext2D} pen @param {Spot} at */
+const pin = (pen, { x, y, near }) => {
+  if (near < 0) return;
+  pen.beginPath();
+  pen.arc(x, y, 0.035, 0, 7);
+  pen.fillStyle = "#FFCB5C";
+  pen.fill();
+  pen.lineWidth = 0.016;
+  pen.strokeStyle = "#1B1A18";
+  pen.stroke();
 };
 
 const pen = canvas instanceof HTMLCanvasElement ? canvas.getContext("2d") : null;
 if (pen) {
-  let facing = 85;
+  let facing = 80;
   let speed = 0;
   let over = false;
   const turn = () => {

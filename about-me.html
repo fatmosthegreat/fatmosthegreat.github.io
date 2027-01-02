@@ -12,53 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&text=%270123456789&display=swap">
 <link rel="stylesheet" href="story.css?v=1">
-<style>
-  :root { --own: #FFCB5C; }
-  /* Five tiles, each with something in it that comes alive under a mouse. On a phone they keep still. */
-  .tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(172px, 46vw, 250px); gap: 12px; margin: 2rem -8px 4rem; }
-  .tile { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); text-decoration: none; }
-  .wide-tile { grid-column: span 2; } .tall-tile { grid-row: span 2; }
-  .tile b { position: absolute; left: 18px; bottom: 14px; font-weight: 500; }
-  .tile b span { color: var(--muted); }
-  .tile svg { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-  .globe { position: absolute; left: 51%; top: 9%; width: 54%; border-radius: 50%; background: #6FA8DC; }
-  @media (min-width: 600px) { .globe { top: -8%; } }
-  .disc { position: absolute; left: 22%; top: 12%; height: 68%; }
-  .camera { position: absolute; left: 25%; top: 18%; width: 50%; stroke: #C9A3CB; } .lens { fill: #C9A3CB; }
-  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
-  .clapper { position: absolute; left: 23%; top: 14%; width: 54%; overflow: visible; stroke: #4FB3A6; }
-  .arm { transform-origin: 8px 34px; rotate: -14deg; }
-  /* A racecourse with nobody on it: the rail, and the grass from the home page's line. */
-  #horses-tile { background: linear-gradient(var(--panel) 46%, color-mix(in srgb, #5FA86B 26%, var(--panel)) 46%); }
-  .rail { position: absolute; inset: 26% 0 54%; border-top: 4px solid #E8E8E6; background: repeating-linear-gradient(90deg, transparent 0 84px, #C9C9C5 84px 87px); }
-  .grass { position: absolute; right: 14%; bottom: 20%; width: 108px; height: 27px; overflow: visible; }
-  .tile .grass { fill: #5FA86B; } .grass path { transform-box: fill-box; transform-origin: 50% 100%; }
-  [data-theme="light"] .rail { border-color: #fff; background: repeating-linear-gradient(90deg, transparent 0 84px, #fff 84px 87px); }
-  [data-theme="light"] #horses-tile { background: linear-gradient(#DDE9F0 46%, #BFDDC3 46%); }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .disc { animation: spin 1.8s linear infinite paused; }
-    .tile:hover .disc { animation-play-state: running; }
-    .tile:hover .flash { animation: flash 700ms 120ms ease-out; }
-    .tile:hover .lens { animation: shutter 260ms; } .lens { transform-box: fill-box; transform-origin: center; }
-    .tile:hover .arm { animation: cut 520ms cubic-bezier(0.5, 0, 0.9, 0.4); }
-    .tile:hover .grass path { animation: sway 1.6s calc(var(--k) * 60ms) ease-in-out infinite; }
-    .tile b span { display: inline-block; transition: translate 250ms var(--out); } .tile:hover b span { translate: 4px; }
-  }
-  @keyframes spin { to { rotate: 360deg; } }
-  @keyframes flash { 8% { opacity: 0.95; } }
-  @keyframes shutter { 50% { scale: 0.15; } }
-  @keyframes cut { 0%, 100% { rotate: -14deg; } 35% { rotate: -26deg; } 62%, 74% { rotate: 0deg; } }
-  @keyframes sway { 30% { rotate: 9deg; } 70% { rotate: -6deg; } }
-
-  /* A story grows out of its tile. about-me.js measures where that is. */
-  .more { position: fixed; inset: 0; z-index: 3; overflow: auto; overscroll-behavior: contain; background: var(--bg); display: none; clip-path: inset(var(--tile, 50%) round 24px); transition: clip-path 420ms var(--inout), display 420ms allow-discrete; }
-  .more:target { display: block; clip-path: inset(0); @starting-style { clip-path: inset(var(--tile, 50%) round 24px); } }
-  .more .hero { padding-bottom: 6rem; }
-  .close { position: fixed; z-index: 1; top: max(12px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 26px; line-height: 1; color: var(--muted); text-decoration: none; }
-  html:has(.more:target) { overflow: hidden; }
-</style>
+<link rel="stylesheet" href="about-me.css?v=1">
 <link rel="stylesheet" href="menu.css?v=25">
 </head>
 <body>
@@ -69,23 +25,28 @@
     <a class="home" href="/"><span aria-hidden="true">←</span>&nbsp;Amos Ng</a>
     <div class="hero"><h1>Hi, I'm Amos Ng</h1></div>
     <nav class="tiles" aria-label="About me">
-      <a class="tile wide-tile" id="travel-tile" href="#travel"><canvas class="globe" width="840" height="840"></canvas><b>Places I've been <span aria-hidden="true">→</span></b></a>
-      <a class="tile tall-tile" id="vinyl-tile" href="#vinyl"><svg class="disc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.500" fill="#0A0A0B" stroke="#3A3C40" stroke-width=".7"/><path fill="none" stroke="#2A2C2F" stroke-width=".7" d="M50 7a43 43 0 1 1-.1 0M50 13a37 37 0 1 1-.1 0M50 19a31 31 0 1 1-.1 0M50 25a25 25 0 1 1-.1 0"/><path fill="none" stroke="#6A6D72" stroke-width="1.200" d="M50 10A40 40 0 0 1 84.600 30M50 90A40 40 0 0 1 15.400 70"/><circle cx="50" cy="50" r="17" fill="#F2836B"/><path fill="none" stroke="#1B1A18" stroke-opacity=".5" stroke-width="1.200" d="M42 41h16M45 44.500h10"/><circle cx="50" cy="50" r="2" fill="#111213"/></svg><b>Vinyl <span aria-hidden="true">→</span></b></a>
-      <a class="tile" id="photography-tile" href="#photography"><svg class="camera" viewBox="0 0 100 74" aria-hidden="true"><path d="M8 18h20l7-11h30l7 11h20v50H8z"/><circle cx="50" cy="42" r="18"/><circle class="lens" cx="50" cy="42" r="9"/><path d="M78 28h6"/></svg><span class="flash"></span><b>Photography <span aria-hidden="true">→</span></b></a>
-      <a class="tile" id="movies-tile" href="#movies"><svg class="clapper" viewBox="0 0 120 92" aria-hidden="true"><path d="M8 36h104v42a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6zM8 54h104"/><g class="arm"><path d="M8 34V22h104v12zM30 22 22 34M52 22 44 34M74 22 66 34M96 22 88 34"/></g></svg><b>Movies <span aria-hidden="true">→</span></b></a>
-      <a class="tile wide-tile" id="horses-tile" href="#horses"><span class="rail"></span><svg class="grass" viewBox="0 0 72 18" width="72" height="18" aria-hidden="true"><path style="--k: 8" d="M1.6 18Q1.4 14.5 0.3 10.9Q2.5 14.5 3.0 18z"/><path style="--k: 7" opacity=".6" d="M4.3 18Q4.3 13.8 4.6 9.6Q5.6 13.8 5.7 18z"/><path style="--k: 6" d="M7.6 18Q7.0 14.6 1.8 11.1Q7.3 14.6 9.0 18z"/><path style="--k: 6" d="M10.5 18Q10.5 14.7 11.2 11.4Q11.8 14.7 11.7 18z"/><path style="--k: 5" opacity=".6" d="M12.2 18Q12.4 14.6 14.9 11.1Q14.3 14.6 13.8 18z"/><path style="--k: 4" d="M16.4 18Q15.8 12.5 11.6 7.0Q16.3 12.5 17.6 18z"/><path style="--k: 4" d="M18.1 18Q18.4 13.8 20.9 9.7Q20.0 13.8 19.5 18z"/><path style="--k: 3" opacity=".6" d="M19.9 18Q19.4 11.4 16.4 4.8Q20.5 11.4 21.5 18z"/><path style="--k: 2" d="M23.3 18Q23.1 11.9 21.8 5.8Q24.1 11.9 24.7 18z"/><path style="--k: 2" d="M25.5 18Q25.7 13.5 28.3 9.1Q27.3 13.5 26.7 18z"/><path style="--k: 1" opacity=".6" d="M29.2 18Q29.5 12.7 33.4 7.4Q31.7 12.7 30.8 18z"/><path style="--k: 0" d="M31.8 18Q31.9 10.5 33.1 2.9Q33.5 10.5 33.4 18z"/><path style="--k: 0" d="M33.2 18Q33.4 11.5 36.4 5.0Q35.1 11.5 34.4 18z"/><path style="--k: 1" opacity=".6" d="M37.6 18Q37.6 10.2 38.0 2.4Q38.9 10.2 39.0 18z"/><path style="--k: 1" d="M39.2 18Q39.7 12.2 44.4 6.3Q41.7 12.2 40.6 18z"/><path style="--k: 2" d="M40.8 18Q41.0 13.3 44.1 8.6Q43.1 13.3 42.4 18z"/><path style="--k: 3" opacity=".6" d="M44.4 18Q44.6 12.2 46.7 6.5Q46.3 12.2 46.0 18z"/><path style="--k: 3" d="M46.6 18Q46.7 12.1 49.0 6.1Q48.5 12.1 48.0 18z"/><path style="--k: 4" d="M49.0 18Q49.0 13.7 50.1 9.4Q50.7 13.7 50.6 18z"/><path style="--k: 5" opacity=".6" d="M52.2 18Q52.2 12.8 53.1 7.5Q53.5 12.8 53.4 18z"/><path style="--k: 5" d="M54.1 18Q54.6 12.4 59.0 6.9Q56.5 12.4 55.5 18z"/><path style="--k: 6" d="M58.0 18Q58.5 13.4 64.4 8.8Q61.0 13.4 59.6 18z"/><path style="--k: 7" opacity=".6" d="M60.2 18Q60.8 13.0 67.2 8.0Q63.2 13.0 61.6 18z"/><path style="--k: 8" d="M64.0 18Q64.2 14.7 66.6 11.3Q65.7 14.7 65.2 18z"/><path style="--k: 8" d="M66.4 18Q66.4 15.6 67.0 13.2Q67.9 15.6 68.0 18z"/><path style="--k: 9" opacity=".6" d="M69.0 18Q69.7 15.4 75.8 12.9Q71.7 15.4 70.2 18z"/></svg><b>Horses <span aria-hidden="true">→</span></b></a>
+      <a class="tile wide-tile" id="travel-tile" href="#travel"><span class="in"><span class="globe"><canvas width="720" height="720"></canvas><svg class="face" viewBox="17 37 30 15" aria-hidden="true"><ellipse fill="#FF9E7A" cx="21.5" cy="47" rx="3.2" ry="2.2"/><ellipse fill="#FF9E7A" cx="42.5" cy="47" rx="3.2" ry="2.2"/><circle fill="#6B3F1D" cx="26.5" cy="42" r="2.1"/><circle fill="#6B3F1D" cx="37.5" cy="42" r="2.1"/><path fill="none" stroke="#6B3F1D" stroke-width="2" stroke-linecap="round" d="M28.500 47q3.500 3.600 7 0"/></svg></span></span>Places I've been<span aria-hidden="true">→</span></a>
+      <a class="tile tall-tile" id="vinyl-tile" href="#vinyl"><span class="in"><span class="record"><img src="img/splatter.svg?v=2" alt="" width="400" height="400"><svg class="face" viewBox="17 37 30 15" aria-hidden="true"><ellipse fill="#FF9E7A" cx="21.5" cy="47" rx="3.2" ry="2.2"/><ellipse fill="#FF9E7A" cx="42.5" cy="47" rx="3.2" ry="2.2"/><circle fill="#6B3F1D" cx="26.5" cy="42" r="2.1"/><circle fill="#6B3F1D" cx="37.5" cy="42" r="2.1"/><path fill="none" stroke="#6B3F1D" stroke-width="2" stroke-linecap="round" d="M28.500 47q3.500 3.600 7 0"/></svg></span><span class="sleeve"></span></span>Vinyl<span aria-hidden="true">→</span></a>
+      <a class="tile" id="photography-tile" href="#photography"><span class="in"><span class="print"><svg viewBox="0 0 120 100" aria-hidden="true"><path fill="#6FA8DC" d="M0 0h120v100H0z"/><path fill="#82C98C" d="M0 78Q40 62 120 74V100H0z"/><g fill="none" stroke-linecap="round" transform="translate(14 16)">
+      <path stroke="#5EC4CD" stroke-width="22" d="M32 74v40"/><path stroke="#2F8F99" stroke-width="9" d="M23 64h18"/>
+      <path stroke="#FFCB5C" stroke-width="9.500" d="M20 38 13.500 20.500M28 34 25.500 12.500M36.500 34 38.500 12.500M44 38 50.500 20.500M19 50 6.500 40"/><ellipse fill="#FFCB5C" cx="32" cy="44" rx="17.500" ry="16"/>
+      <ellipse fill="#FF9E7A" cx="21.500" cy="47" rx="3.200" ry="2.200"/><ellipse fill="#FF9E7A" cx="42.500" cy="47" rx="3.200" ry="2.200"/>
+      <circle fill="#6B3F1D" cx="26.500" cy="42" r="2.100"/><circle fill="#6B3F1D" cx="37.500" cy="42" r="2.100"/><path stroke="#6B3F1D" stroke-width="2" d="M28.500 47q3.500 3.600 7 0"/>
+    </g></svg><time>'27 1 2</time></span><span class="flash"></span></span>Photos<span aria-hidden="true">→</span></a>
+      <a class="tile" id="movies-tile" href="#movies"><span class="in"><span class="ticket"><span><svg class="face" viewBox="17 37 30 15" aria-hidden="true"><ellipse fill="#FF9E7A" cx="21.5" cy="47" rx="3.2" ry="2.2"/><ellipse fill="#FF9E7A" cx="42.5" cy="47" rx="3.2" ry="2.2"/><circle fill="#6B3F1D" cx="26.5" cy="42" r="2.1"/><circle fill="#6B3F1D" cx="37.5" cy="42" r="2.1"/><path fill="none" stroke="#6B3F1D" stroke-width="2" stroke-linecap="round" d="M28.500 47q3.500 3.600 7 0"/></svg></span><span class="stub"></span></span></span>Movies<span aria-hidden="true">→</span></a>
+      <a class="tile wide-tile" id="horses-tile" href="#horses"><span class="in"><span class="rosette"><svg viewBox="0 0 200 250" aria-hidden="true"><path fill="#2F8F99" d="M62 130h34v118l-22-16-24 16z"/><path fill="#5EC4CD" d="M138 130h-34v118l22-16 24 16z"/><path fill="#E2684F" d="M100 88L177 74Q190 88 177 102z"/><path fill="#F2836B" d="M100 88L177 102Q185 119 168 127z"/><path fill="#E2684F" d="M100 88L168 127Q169 146 150 148z"/><path fill="#F2836B" d="M100 88L150 148Q145 166 127 161z"/><path fill="#E2684F" d="M100 88L127 161Q116 177 100 166z"/><path fill="#F2836B" d="M100 88L100 166Q84 177 73 161z"/><path fill="#E2684F" d="M100 88L73 161Q55 166 50 148z"/><path fill="#F2836B" d="M100 88L50 148Q31 146 32 127z"/><path fill="#E2684F" d="M100 88L32 127Q15 119 23 102z"/><path fill="#F2836B" d="M100 88L23 102Q10 88 23 74z"/><path fill="#E2684F" d="M100 88L23 74Q15 57 32 49z"/><path fill="#F2836B" d="M100 88L32 49Q31 30 50 28z"/><path fill="#E2684F" d="M100 88L50 28Q55 10 73 15z"/><path fill="#F2836B" d="M100 88L73 15Q84 -1 100 10z"/><path fill="#E2684F" d="M100 88L100 10Q116 -1 127 15z"/><path fill="#F2836B" d="M100 88L127 15Q145 10 150 28z"/><path fill="#E2684F" d="M100 88L150 28Q169 30 168 49z"/><path fill="#F2836B" d="M100 88L168 49Q185 57 177 74z"/><circle cx="100" cy="88" r="55" fill="#FFCB5C"/></svg><svg class="face" viewBox="17 37 30 15" aria-hidden="true"><ellipse fill="#FF9E7A" cx="21.5" cy="47" rx="3.2" ry="2.2"/><ellipse fill="#FF9E7A" cx="42.5" cy="47" rx="3.2" ry="2.2"/><circle fill="#6B3F1D" cx="26.5" cy="42" r="2.1"/><circle fill="#6B3F1D" cx="37.5" cy="42" r="2.1"/><path fill="none" stroke="#6B3F1D" stroke-width="2" stroke-linecap="round" d="M28.500 47q3.500 3.600 7 0"/></svg></span><svg class="grass" viewBox="0 0 72 18" width="72" height="18" aria-hidden="true"><path style="--k: 8" d="M1.6 18Q1.4 14.5 0.3 10.9Q2.5 14.5 3.0 18z"/><path style="--k: 7" opacity=".6" d="M4.3 18Q4.3 13.8 4.6 9.6Q5.6 13.8 5.7 18z"/><path style="--k: 6" d="M7.6 18Q7.0 14.6 1.8 11.1Q7.3 14.6 9.0 18z"/><path style="--k: 6" d="M10.5 18Q10.5 14.7 11.2 11.4Q11.8 14.7 11.7 18z"/><path style="--k: 5" opacity=".6" d="M12.2 18Q12.4 14.6 14.9 11.1Q14.3 14.6 13.8 18z"/><path style="--k: 4" d="M16.4 18Q15.8 12.5 11.6 7.0Q16.3 12.5 17.6 18z"/><path style="--k: 4" d="M18.1 18Q18.4 13.8 20.9 9.7Q20.0 13.8 19.5 18z"/><path style="--k: 3" opacity=".6" d="M19.9 18Q19.4 11.4 16.4 4.8Q20.5 11.4 21.5 18z"/><path style="--k: 2" d="M23.3 18Q23.1 11.9 21.8 5.8Q24.1 11.9 24.7 18z"/><path style="--k: 2" d="M25.5 18Q25.7 13.5 28.3 9.1Q27.3 13.5 26.7 18z"/><path style="--k: 1" opacity=".6" d="M29.2 18Q29.5 12.7 33.4 7.4Q31.7 12.7 30.8 18z"/><path style="--k: 0" d="M31.8 18Q31.9 10.5 33.1 2.9Q33.5 10.5 33.4 18z"/><path style="--k: 0" d="M33.2 18Q33.4 11.5 36.4 5.0Q35.1 11.5 34.4 18z"/><path style="--k: 1" opacity=".6" d="M37.6 18Q37.6 10.2 38.0 2.4Q38.9 10.2 39.0 18z"/><path style="--k: 1" d="M39.2 18Q39.7 12.2 44.4 6.3Q41.7 12.2 40.6 18z"/><path style="--k: 2" d="M40.8 18Q41.0 13.3 44.1 8.6Q43.1 13.3 42.4 18z"/><path style="--k: 3" opacity=".6" d="M44.4 18Q44.6 12.2 46.7 6.5Q46.3 12.2 46.0 18z"/><path style="--k: 3" d="M46.6 18Q46.7 12.1 49.0 6.1Q48.5 12.1 48.0 18z"/><path style="--k: 4" d="M49.0 18Q49.0 13.7 50.1 9.4Q50.7 13.7 50.6 18z"/><path style="--k: 5" opacity=".6" d="M52.2 18Q52.2 12.8 53.1 7.5Q53.5 12.8 53.4 18z"/><path style="--k: 5" d="M54.1 18Q54.6 12.4 59.0 6.9Q56.5 12.4 55.5 18z"/><path style="--k: 6" d="M58.0 18Q58.5 13.4 64.4 8.8Q61.0 13.4 59.6 18z"/><path style="--k: 7" opacity=".6" d="M60.2 18Q60.8 13.0 67.2 8.0Q63.2 13.0 61.6 18z"/><path style="--k: 8" d="M64.0 18Q64.2 14.7 66.6 11.3Q65.7 14.7 65.2 18z"/><path style="--k: 8" d="M66.4 18Q66.4 15.6 67.0 13.2Q67.9 15.6 68.0 18z"/><path style="--k: 9" opacity=".6" d="M69.0 18Q69.7 15.4 75.8 12.9Q71.7 15.4 70.2 18z"/></svg></span>Horses<span aria-hidden="true">→</span></a>
     </nav>
   </div>
-  <section class="more" id="travel"><a class="close" href="#travel-tile" aria-label="Close">×</a><div class="col hero"><h2>Places I've been</h2><p class="gap-s">I'm still writing this one.</p></div></section>
-  <section class="more" id="vinyl"><a class="close" href="#vinyl-tile" aria-label="Close">×</a><div class="col hero"><h2>Vinyl</h2><p class="gap-s">Before 1990, I want it on vinyl. After that, a CD will do.</p></div></section>
-  <section class="more" id="photography"><a class="close" href="#photography-tile" aria-label="Close">×</a><div class="col hero"><h2>Photography</h2><p class="gap-s">I'm still writing this one.</p></div></section>
-  <section class="more" id="movies"><a class="close" href="#movies-tile" aria-label="Close">×</a><div class="col hero"><h2>Movies</h2><p class="gap-s">I'm still writing this one.</p></div></section>
-  <section class="more" id="horses"><a class="close" href="#horses-tile" aria-label="Close">×</a><div class="col hero"><h2>Horses</h2><p class="gap-s">I'm still writing this one.</p></div></section>
+  <section class="more" id="travel"><a class="close" href="#travel-tile" aria-label="Close">×</a><div class="col"><h2>Places I've been</h2><p class="gap-s">I'm still writing this one.</p></div></section>
+  <section class="more" id="vinyl"><a class="close" href="#vinyl-tile" aria-label="Close">×</a><div class="col"><h2>Vinyl</h2><p class="gap-s">Before 1990, I want it on vinyl. After that, a CD will do.</p></div></section>
+  <section class="more" id="photography"><a class="close" href="#photography-tile" aria-label="Close">×</a><div class="col"><h2>Photos</h2><p class="gap-s">I'm still writing this one.</p></div></section>
+  <section class="more" id="movies"><a class="close" href="#movies-tile" aria-label="Close">×</a><div class="col"><h2>Movies</h2><p class="gap-s">I'm still writing this one.</p></div></section>
+  <section class="more" id="horses"><a class="close" href="#horses-tile" aria-label="Close">×</a><div class="col"><h2>Horses</h2><p class="gap-s">I'm still writing this one.</p></div></section>
 </main>
 </div>
 
-<script type="module" src="about-me.js?v=1"></script>
-<script type="module" src="globe.js?v=2"></script>
+<script type="module" src="about-me.js?v=2"></script>
+<script type="module" src="globe.js?v=3"></script>
 <script type="module" src="menu.js?v=16"></script>
 </body>
 </html>
