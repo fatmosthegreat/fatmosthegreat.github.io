@@ -26,7 +26,7 @@
 }
 [data-theme="light"] .scene p { color: #4A463E; }
 [data-theme="light"] .scene p b { color: #1B1A18; }
-[data-theme="light"] :is(.scene::before, .pulse[style="--k: 1"]) { display: none; }
+[data-theme="light"] .scene::before, [data-theme="light"] .pulse[style="--k: 1"] { display: none; }
 
 /* The last words of the caption are the picture's title, and the drawing fades behind them: sooner on a phone, where they cover more of it. */
 .scene p { position: absolute; z-index: 1; inset: auto var(--side) calc(var(--foot) + 16px); font-size: clamp(16px, 1.5vw, 22px); text-wrap: balance; pointer-events: none; }
