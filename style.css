@@ -20,6 +20,12 @@ main { max-width: calc(34rem + 48px); padding-inline: 24px; margin-inline: auto;
 .lede .see { --accent: var(--pop); color: var(--pop); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; }
 .lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
 
+/* The only sign that there is more below: a faint arrow that breathes. */
+main { position: relative; }
+.down { position: absolute; left: 50%; bottom: 14%; translate: -50%; padding: 12px 16px; color: var(--muted); text-decoration: none; opacity: 0.6; animation: breathe 1800ms ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: 0.2; } to { opacity: 0.75; } }
+@media (max-height: 560px) { .down { display: none; } }
+
 /* Two screens, home and work, and the view only ever rests on one. They scroll inside .sheet, not the page itself:
    iPhones jump back from a link when it is the page that snaps. */
 body > .sheet { height: 100vh; height: 100dvh; overflow: hidden auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
