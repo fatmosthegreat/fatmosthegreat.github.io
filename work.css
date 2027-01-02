@@ -15,7 +15,7 @@
 .scene.on:active { opacity: 0.6; }
 .step, .scene .go { display: none; }
 
-/* On a tablet or a desktop a press on a card brings up its drawing, and the drawing is framed like a card, with the same arrow. The card whose drawing is up wears its own colour. */
+/* On a tablet or a desktop a press on a card brings up its drawing, and the drawing is framed like a card, with the same arrow. */
 @media (min-width: 600px) and (min-height: 600px) {
   .scenes { --w: min(440px, 46vh); }
   .scene { padding: 28px 28px 20px; border: 1px solid var(--line); border-radius: 26px; transition: opacity 200ms, visibility 200ms, border-color 300ms; }
@@ -28,8 +28,6 @@
   .scene:is(:hover, :active, :focus-visible) .go { translate: 4px; }
   .card i { position: relative; }
   .card i::after { content: ""; position: absolute; inset: -14px -16px; } /* easier to hit */
-  .card.up { border-color: var(--accent); box-shadow: inset 0 0 40px color-mix(in srgb, var(--accent) 16%, transparent); }
-  .card.up i { background: var(--accent); color: #1B1A18; }
 }
 
 @media (min-width: 1100px) and (max-width: 1230px) { .card small { font-size: 12px; } } /* four fit, but only just */
@@ -42,9 +40,11 @@
   .step:is(:hover, :focus-visible) { color: var(--fg); border-color: currentColor; }
 }
 
-/* In light mode the card whose drawing is up is filled with its colour, on a phone too. */
+/* The card whose drawing is up wears its own colour: an outline and its button in dark mode, the whole card in light. */
 .card, .card i { transition: border-color 300ms, background-color 300ms, color 300ms, box-shadow 300ms; }
-[data-theme="light"] .card.up { background: var(--accent); border-color: var(--accent); box-shadow: none; }
+.card.up { border-color: var(--accent); box-shadow: inset 0 0 40px color-mix(in srgb, var(--accent) 16%, transparent); }
+.card.up i { background: var(--accent); color: #1B1A18; }
+[data-theme="light"] .card.up { background: var(--accent); box-shadow: none; }
 [data-theme="light"] .card.up small { color: inherit; }
 [data-theme="light"] .card i { background: var(--accent); color: var(--fg); }
 [data-theme="light"] .card.up i { background: #fff; }
