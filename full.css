@@ -36,7 +36,7 @@
 
 /* The last words of the caption are the picture's title. */
 .scene p { position: absolute; inset: auto var(--edge-gap) calc(var(--foot) + 16px); margin: 0; font-size: clamp(16px, 1.5vw, 22px); pointer-events: none; }
-.scene p b { display: block; margin-top: 0.06em; font-size: clamp(52px, 9vw, 150px); font-weight: 500; line-height: 0.94; letter-spacing: -0.055em; text-wrap: balance; }
+.scene p b { display: block; margin-top: 0.06em; font-size: clamp(40px, 6vw, 96px); font-weight: 500; line-height: 0.94; letter-spacing: -0.055em; text-wrap: balance; }
 .scene::after { content: ""; position: absolute; inset: 45% 0 0; z-index: 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 82%, transparent) 55%, var(--bg) 92%); pointer-events: none; }
 .scene p { z-index: 1; }
 
@@ -49,14 +49,14 @@
 @media (min-width: 600px) {
   #work { --hair: 0.3; }
   /* The farm's pulses set off from the ground, so that stays lit, and only the small words are shaded. */
-  .scene[href="/farm"]::after { background: radial-gradient(26% 17% at 13% 26%, color-mix(in srgb, var(--bg) 85%, transparent) 40%, transparent); }
+  .scene[href="/farm"]::after { background: radial-gradient(26% 17% at 13% 36%, color-mix(in srgb, var(--bg) 85%, transparent) 40%, transparent); }
 }
 @media (min-width: 1100px) {
   #work { --hair: 0.24; }
   .step { position: absolute; z-index: 2; right: calc(var(--edge-gap) + 60px); bottom: calc(var(--foot) + 24px); background: var(--bg); }
   .step + .step { right: var(--edge-gap); }
 }
-@media (max-height: 480px) { .scene p { opacity: 1; } .scene p b { font-size: 44px; } }
+@media (max-height: 480px) { .scene p { opacity: 1; } .scene p b { font-size: 36px; } }
 @media (prefers-reduced-motion: no-preference) {
   .on p { animation: arrive 500ms 700ms backwards; }
   .on p b { animation: surface 1100ms 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
