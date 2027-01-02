@@ -13,7 +13,7 @@
   color-scheme: light; transition: --menu-bg 320ms var(--ease);
   --bg: #fff; --fg: #1B1A18; --muted: #66635D; --line: #D6D3CC; --panel: #F6F4EF; --screen: #fff;
   --red: #D5371A; --green: #00803C; --berry: #DE2229; --honey: #FBAF00; --honey-deep: #D97F00; --honey-pale: #FFD95A; --honey-ink: #1B1A18; --teal: #007885;
-  --spark: #FFB000; --card: #fff;
+  --spark: #FFB000; --card: linear-gradient(#fff, #ECEAE4);
   --menu-bg: var(--flood, #fff); --seam: var(--own, rgb(0 0 0 / 0.35)); --lift: 0%; --menu-fg: #1B1A18; --menu-muted: #454138; --rule: rgb(0 0 0 / 0.2); --pop: #000; --ink: #1B1A18;
 }
 html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparent; }

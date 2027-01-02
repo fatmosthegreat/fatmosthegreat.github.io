@@ -20,7 +20,6 @@
 
 /* In seconds: 0.4 walk in, 4 settle, 5.4 the gate opens, 5.5 run. Each drawing is a sheet, 12 strides across and one pace to a row. */
 @media (prefers-reduced-motion: no-preference) {
-  .sheet:has([data-race]) { overflow-y: clip; } /* or the page could scroll while the line is down */
   [data-race] { translate: 0 var(--drop); }
   [data-race] .track { display: block; }
   [data-race] .course { translate: 0; transition-delay: 150ms; @starting-style { translate: 0 var(--drop); } }

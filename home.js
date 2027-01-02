@@ -28,6 +28,14 @@
     document.querySelector(`[data-menu="closed"] ${deltaY > 0 ? "#work" : "#home"}`)?.scrollIntoView();
   }, { passive: true });
 
+  // Coming back from a story finds the cards again, even where the browser forgot the place.
+  addEventListener("click", ({ target }) => {
+    if (target instanceof Element && target.closest(".card")) history.replaceState(null, "", "#work");
+  });
+  addEventListener("DOMContentLoaded", () => {
+    if (location.hash === "#work") document.querySelector("#work")?.scrollIntoView({ behavior: "instant" });
+  });
+
   // Tap the name and a hand waves. style.css draws it.
   addEventListener("click", ({ target }) => {
     if (target instanceof Element) target.closest(".name")?.parentElement?.classList.toggle("hi");
