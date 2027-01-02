@@ -2,7 +2,7 @@
 :root { --bg: #111213; --fg: #E8E8E6; --muted: #9A9C9F; --line: #34363A; --card: linear-gradient(#26282B, #0B0C0D); --gap: 2.5rem; --size: clamp(17px, 4.7vw, 20px); color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
-body { margin: 0; font: 17px/1.55 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font: 17px/1.55 "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 .sheet { padding-inline: 0; }
 h1, p, ul { margin: 0; }
 

@@ -68,7 +68,7 @@
 
 /* Oracle: dates of every kind stream in from the left, and come out of staging in one format.
    They are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */
-.etl { height: calc(100% - var(--foot)); display: grid; grid-template: 100% / minmax(0, 60fr) auto minmax(0, 40fr); font-size: 3.8vh; }
+.etl { height: calc(100% - var(--foot)); display: grid; grid-template: 100% / minmax(0, 60fr) auto minmax(0, 40fr); font-size: 3.8vh; font-variant-numeric: normal; }
 .raw, .clean { display: grid; grid-template: repeat(9, 1fr) / 100%; align-items: center; overflow: hidden; line-height: 1; white-space: pre; }
 .raw { color: var(--drawn-grey); mask-image: linear-gradient(90deg, transparent, #000 60%); }
 .clean { color: var(--drawn); }

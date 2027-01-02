@@ -8,7 +8,7 @@
 }
 * { box-sizing: border-box; }
 :where(h1, h2, p, figure, ul, ol, dl, dd) { margin: 0; padding: 0; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.6 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.6 "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 main { overflow: hidden; overflow: clip; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--own); outline-offset: 4px; border-radius: 4px; }

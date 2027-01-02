@@ -13,7 +13,7 @@
 .pane { flex: 1; display: flex; flex-direction: column; }
 .window.wide .pane { flex-direction: row; }
 
-.block { flex: 1.35; display: grid; place-items: center; font-size: clamp(64px, 17cqi, 92px); font-weight: 500; line-height: 1; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; background: var(--well); }
+.block { flex: 1.35; display: grid; place-items: center; font-size: clamp(64px, 17cqi, 92px); font-weight: 500; line-height: 1; letter-spacing: -0.055em; background: var(--well); }
 .block > * { color: transparent; background: linear-gradient(100deg, var(--glow)); -webkit-background-clip: text; background-clip: text; padding: 0.08em 0.06em; }
 .list { flex: 1; display: block; padding: 10px 6px 8px; font-variant-numeric: tabular-nums; }
 .row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 5px; white-space: nowrap; }
