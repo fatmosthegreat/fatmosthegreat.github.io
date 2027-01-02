@@ -126,7 +126,6 @@ html:has(.poured) { --menu-bg: var(--flood); transition: --menu-bg 80ms 160ms; }
   .ln:hover .g { width: 1em; margin-left: 0.2em; opacity: 1; translate: 0; }
   .menu .icon:hover { color: var(--pop); }
   .list:has(.ln:hover) .ln:not(:hover) { opacity: 0.42; }
-  [data-menu="parting"]:has(.see:hover) .menu { transition-delay: 250ms; } /* a cursor only crossing the link is gone by then */
 }
 /* A finger gets its answer at once: the next page would cut any animation short. */
 @media (any-hover: none) { .ln { transition: none; } }

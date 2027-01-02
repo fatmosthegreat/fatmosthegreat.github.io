@@ -3,16 +3,13 @@
 
 /** @typedef {{ kind: "closed" } | { kind: "parting", by: number } | { kind: "open" }} Menu */
 
-// Case studies borrow the homepage's menu, so its links are written once.
-if (!document.getElementById("menu")) {
-  const home = new DOMParser().parseFromString(await (await fetch("/")).text(), "text/html");
-  document.body.append(...home.querySelectorAll("#menu"));
-}
+// Case studies borrow the homepage's list of work, so its links are written once.
+const home = new DOMParser().parseFromString(await (await fetch("/")).text(), "text/html");
+document.body.append(...home.querySelectorAll("#menu"));
 document.querySelector(`#menu a[href="${location.pathname}"]`)?.setAttribute("aria-current", "page");
 
 const root = document.documentElement;
-const seeHow = document.querySelector(".see");
-const text = document.querySelector(".lede, .col, .in");
+const text = document.querySelector(".col, .in");
 /** @type {Menu} */
 let menu = { kind: "closed" };
 // Using the menu leaves the cursor in its reach, on this page or the next, so that counts only once it has been out.
@@ -26,7 +23,6 @@ const show = (next) => {
   root.dataset.menu = next.kind;
   if (next.kind === "parting") root.style.setProperty("--parted", `${next.by}px`);
   document.querySelector(".sheet")?.toggleAttribute("inert", next.kind === "open");
-  seeHow?.setAttribute("aria-expanded", String(next.kind === "open"));
 };
 const close = () => show({ kind: "closed" });
 close();
@@ -34,15 +30,11 @@ close();
 /** @param {Event} event @param {string} selector */
 const hit = ({ target }, selector) => (target instanceof Element ? target.closest(selector) : null);
 
-// How near the left edge the mouse must come. It stops short of the words, and further out beside an article.
-const reach = () => {
-  const margin = (innerWidth - (text?.clientWidth ?? 0)) / 2;
-  return seeHow ? Math.min(innerWidth / 4, margin) : margin / 2;
-};
+// How near the left edge the mouse must come.
+const reach = () => (innerWidth - (text?.clientWidth ?? 0)) / 4;
 
 /** @param {PointerEvent} event @returns {Menu} */
 const under = (event) => {
-  if (hit(event, ".see")) return { kind: "parting", by: reach() / 4 };
   // The bulge reaches the cursor before the cursor is all the way over. Touching it is enough.
   const near = hit(event, "#menu") ? reach() / 2 : reach() - event.clientX;
   return near > 0 ? { kind: "parting", by: Math.min(near, reach() / 2) } : { kind: "closed" };
@@ -94,10 +86,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 addEventListener("click", (event) => {
-  const own = hit(event, ".see, [aria-current]");
-  if (own) event.preventDefault();
+  if (hit(event, "[aria-current]")) event.preventDefault();
   else if (hit(event, "#menu")) return;
-  show({ kind: own?.matches(".see") ? "open" : "closed" });
+  close();
 });
 // iPhones may never send a click for a tap beside the menu, so a touch there closes it at once.
 addEventListener(
