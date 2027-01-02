@@ -16,8 +16,17 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 .lede { color: var(--muted); max-width: 16.3em; font-size: var(--size); line-height: 1.5; letter-spacing: -0.015em; text-wrap: balance; }
 .lede .see { --accent: var(--pop); color: var(--pop); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; } /* Colour belongs to the projects. */
 
-/* One screen, nothing to scroll to on a phone. Short screens still need it, and so does the menu without JavaScript. */
-@media (hover: none) and (min-height: 480px) { [data-menu] { overflow: hidden; overscroll-behavior: none; } }
+/* The page is a sheet of paper over the list of work, which the case studies use as their side menu. Scrolling lifts the sheet,
+   and the list stays still beneath it. The rounded corners start below the screen, so the first view never shows them. */
+body > .sheet { min-height: calc(100vh + 36px); min-height: calc(100lvh + 36px); border-radius: 0 0 36px 36px; box-shadow: inset 0 -1px var(--line); }
+#work { position: absolute; bottom: 0; } /* where the link scrolls to. The list itself never moves, so it cannot be scrolled to */
+body > .menu {
+  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  padding-inline: max(24px, 50% - var(--half)); font-size: clamp(15px, 4vw, 18px); background: var(--panel, var(--menu-bg));
+}
+.menu .icon[href="/"] { display: none; } /* already home */
+@media (min-height: 600px) { .menu { position: sticky; bottom: 0; } } /* on a shorter screen the list scrolls up like any other */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media (min-width: 900px) {
   :root { --gap: 2.75rem; --half: 18rem; --size: 22px; }
@@ -38,18 +47,7 @@ main { max-width: 34rem; margin-inline: auto; min-height: 100vh; min-height: 100
 @keyframes greet { from, to { translate: 0 100px; } 16%, 82% { translate: 0; } }
 @keyframes wave { 25% { rotate: 16deg; } 75% { rotate: -9deg; } }
 
-/* Arrival, on a fresh visit: the first link comes into focus alone, then a soft glow rises behind it and the rest follows.
-   Only opacity and blur move, so the graphics chip does the work and phones stay smooth.
-   Nothing flashes, as that can trigger seizures. */
-.new .see { animation: focus 900ms ease-out backwards; }
-.new .lede span { animation: focus 1100ms 750ms ease-out backwards; }
-.new :is(.spec, .sign) { animation: focus 1200ms 1050ms ease-out backwards; }
-@keyframes focus { from { opacity: 0; filter: blur(6px); } }
-.new .sheet::before {
-  --y: calc(50% + 0.75 * var(--size)); /* the link's line: the second of two */
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at calc(max(24px, 50% - var(--half)) + 11.2 * var(--size)) var(--y), rgb(255 226 178 / 0.13), rgb(255 226 178 / 0.05) 9rem, transparent 22rem);
-  animation: glow 2200ms 500ms ease-in-out;
-}
-@keyframes glow { 45% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
+/* On a fresh visit the page comes into focus, all at once. */
+.new main { animation: focus 1200ms ease-out; }
+@keyframes focus { from { opacity: 0; filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
