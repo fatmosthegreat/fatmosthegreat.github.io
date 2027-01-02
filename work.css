@@ -10,13 +10,12 @@
 .lit { stroke: var(--fg); stroke-width: 1.5; }
 .sensor { stroke-width: 3; stroke-linecap: round; }
 
-/* On a phone the card is what opens a story, and the drawing only goes with it. */
+/* The drawing opens its story, wherever it is tapped. */
 .scene { text-decoration: none; }
+.scene.on:active { opacity: 0.6; }
 .step, .scene .go { display: none; }
-@media not ((min-width: 600px) and (min-height: 600px)) { .scene { pointer-events: none; } }
 
-/* On a tablet or a desktop a press on a card brings up its drawing. The drawing opens the story, so it is framed like a card and has
-   the same arrow. The card whose drawing is up wears its own colour. */
+/* On a tablet or a desktop a press on a card brings up its drawing, and the drawing is framed like a card, with the same arrow. The card whose drawing is up wears its own colour. */
 @media (min-width: 600px) and (min-height: 600px) {
   .scenes { --w: min(440px, 46vh); }
   .scene { padding: 28px 28px 20px; border: 1px solid var(--line); border-radius: 26px; transition: opacity 200ms, visibility 200ms, border-color 300ms; }

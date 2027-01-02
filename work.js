@@ -1,6 +1,6 @@
 // @ts-check
 // Shows the drawing that belongs to the card in view. On a tablet or a desktop a press on a card brings up its drawing, and the
-// arrow on the card or the drawing itself opens the story. On a phone the whole card opens it. work.css draws them.
+// arrow on the card or the drawing itself opens the story. On a phone the whole card opens it too. work.css draws them.
 
 const work = document.querySelector("#work");
 const row = document.querySelector(".cards");
