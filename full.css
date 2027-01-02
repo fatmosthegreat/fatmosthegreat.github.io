@@ -42,7 +42,7 @@
 
 /* On a phone the words cover more of the drawing, so it fades sooner and further behind them. */
 @media (max-width: 599px) {
-  .scene::after { inset: 32% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 30%, transparent) 18%, color-mix(in srgb, var(--bg) 92%, transparent) 40%, var(--bg) 58%); }
+  .scene::after { inset: 32% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 17%, transparent) 19%, color-mix(in srgb, var(--bg) 40%, transparent) 29%, color-mix(in srgb, var(--bg) 65%, transparent) 40%, color-mix(in srgb, var(--bg) 86%, transparent) 57%, var(--bg) 94%); }
   .scene svg.room { height: calc(100% - var(--foot) - 112px); } /* the door stays clear of them */
 }
 
