@@ -16,7 +16,18 @@ const show = (next) => {
   cards.forEach((card, i) => card.classList.toggle("up", i === current));
 };
 
+// A swipe along the row changes the drawing as it goes. When the row slides to a card that was pressed, the drawings it passes stay away.
+let sliding = 0;
+const slide = () => {
+  clearTimeout(sliding);
+  sliding = setTimeout(() => (sliding = 0), 150);
+};
+row?.addEventListener("pointerdown", () => (sliding = 0));
 row?.addEventListener("scroll", () => {
+  if (sliding !== 0) {
+    slide();
+    return;
+  }
   const room = row.scrollWidth - row.clientWidth;
   if (room > 0) show(Math.round((row.scrollLeft / room) * (cards.length - 1)));
 }, { passive: true });
@@ -24,6 +35,7 @@ row?.addEventListener("scroll", () => {
 /** @param {number} i */
 const pick = (i) => {
   show(i);
+  slide();
   if (row) row.scrollTo({ left: ((row.scrollWidth - row.clientWidth) * i) / (cards.length - 1), behavior: "smooth" });
 };
 const roomy = matchMedia("(min-width: 600px) and (min-height: 600px)"); // as in work.css
