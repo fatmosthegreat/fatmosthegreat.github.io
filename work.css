@@ -31,9 +31,10 @@
 }
 /* A deeper yellow is brown, so the honeypot keeps its bright one and fills the middle with it.
    Each ring ends up whole: pale where it had a piece already, bright where it learnt. */
-[data-theme="light"] .scene:has(.pooled) { --bg: #FFF6DC; --line: #E6CF8E; --muted: #8C7A4E; --drawn: #F0CF7C; --mark: #FFB000; }
-[data-theme="light"] .pooled { fill: var(--accent); }
-[data-theme="light"] :is(.own, .sent, .learnt) { stroke-width: calc(5 * var(--hair)); }
+[data-theme="light"] .scene:has(.pooled) { --bg: #FFF6DC; --line: #E6CF8E; --muted: #8C7A4E; --drawn: #F0CF7C; --mark: #FFAA00; }
+[data-theme="light"] .pooled { fill: color-mix(in oklab, var(--accent) 65%, var(--bg)); stroke-width: calc(8 * var(--hair)); }
+[data-theme="light"] :is(.own, .sent) { stroke-width: calc(3.5 * var(--hair)); }
+[data-theme="light"] :is(.back, .learnt) { stroke-width: calc(5 * var(--hair)); }
 [data-theme="light"] .scene p { color: #4A463E; }
 [data-theme="light"] .scene p b { color: #1B1A18; }
 [data-theme="light"] .scene::before, [data-theme="light"] .pulse[style="--k: 1"] { display: none; }
