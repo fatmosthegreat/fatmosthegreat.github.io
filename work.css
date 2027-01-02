@@ -1,12 +1,14 @@
 /* The drawing above the cards: one for each story, and only the one whose card is up. Hairlines, black and white.
    Each rests on its finished picture, so reduced motion shows that; the motion only plays how it got there. */
 .scenes { --w: min(82vw, 340px); align-self: stretch; contain: layout; display: grid; place-content: center; grid-template-columns: var(--w); align-items: center; }
-.scene { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 200ms; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.scene.on { visibility: visible; opacity: 1; transition: opacity 400ms 200ms, visibility 0s 200ms; }
+.scene { position: relative; isolation: isolate; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 200ms; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.scene.on { visibility: visible; opacity: 1; transition: none; }
 .scene svg { display: block; width: min(100%, 44vh); margin-inline: auto; overflow: visible; fill: none; stroke: var(--line); stroke-width: 1; }
 .scene p { margin-top: 28px; }
+.scene::before { content: ""; position: absolute; z-index: -1; inset: -8px; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }
 .lit { stroke: var(--fg); stroke-width: 1.5; }
+.sensor { stroke-width: 3; stroke-linecap: round; }
 
 /* Oracle: a flood of dates, no two columns alike, falls into staging and marches out in one format.
    The dates are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */
@@ -20,7 +22,7 @@
 .staging { display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-bottom-color: var(--fg); font-size: 12px; }
 
 /* Honeypot: every ring starts with a piece of the picture. They send it in, the middle one fills, and all of them end up whole. */
-.sent { opacity: 0; }
+.sent, .pulse { opacity: 0; }
 
 /* Meerkat: a preschool from above. Children are dots and adults are rings. One child stays by the door too long, the teacher feels
    it on her wrist, and walks over. The rest carry on. */
@@ -36,21 +38,38 @@
 
 @media (prefers-reduced-motion: no-preference) {
   #work.passing *, #work.passing *::after { animation-play-state: paused; }
+  /* First each one builds itself, the way a computer plots a model: a grid, then the lines from the ground up, then it comes alive. */
+  .on::before { animation: grid 2s 100ms; }
+  .on .plot { animation: plot 700ms calc(250ms + var(--k) * 45ms) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .on .slow { animation-duration: 1100ms; }
+  .on .sensor, .on .arrive { animation: arrive 200ms calc(250ms + var(--k) * 45ms) backwards; }
+  .on .arrive { animation-delay: calc(1250ms + var(--k) * 70ms); }
+  .on .own { animation: arrive 500ms 1100ms backwards; }
+  .on p { animation: arrive 600ms 1300ms backwards; }
+  .on .staging { animation: across-in 600ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .on .raw { animation: pour 700ms 700ms ease-in backwards; }
+  .on .clean { animation: pour 900ms 1300ms ease-out backwards; }
+  @keyframes grid { 0%, 100% { opacity: 0; } 15%, 55% { opacity: 1; } }
+  @keyframes plot { from { stroke-dasharray: 0 var(--len); } to { stroke-dasharray: var(--len) 0; } }
+  @keyframes arrive { from { opacity: 0; } }
+  @keyframes across-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes pour { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
   .on .raw i { animation: fall var(--s) linear infinite; }
   .on .clean i { animation: march 500ms linear infinite; }
   @keyframes fall { to { translate: 0 50%; } }
   @keyframes march { from { translate: 0 calc(-1 * var(--row)); } to { translate: 0; } }
 
-  .pulse { stroke-dasharray: 14 400; stroke-dashoffset: 14; }
-  .on .pulse { animation: pulse 3s calc(var(--k) * 1s) linear infinite backwards; }
+  .pulse { opacity: 1; stroke-dasharray: 14 400; stroke-dashoffset: 14; }
+  .on .pulse { animation: pulse 3s calc(1500ms + var(--k) * 1s) linear infinite backwards; }
   @keyframes pulse { to { stroke-dashoffset: -400; } }
 
   .sent { stroke-dasharray: 7 200; }
-  .on .sent { animation: give 7s linear infinite; }
+  .on .sent { animation: give 7s 1300ms linear infinite backwards; }
   .on .back { animation-name: take; }
-  .on .pooled { animation: pool 7s infinite; }
-  .on .learnt { animation: learn 7s infinite; }
-  @keyframes give { 0%, 6% { opacity: 1; stroke-dashoffset: 7; } 26% { opacity: 1; stroke-dashoffset: -90; } 27%, 100% { opacity: 0; stroke-dashoffset: -90; } }
+  .on .pooled { animation: pool 7s 1300ms infinite backwards; }
+  .on .learnt { animation: learn 7s 1300ms infinite backwards; }
+  @keyframes give { 0%, 5.9% { opacity: 0; stroke-dashoffset: 7; } 6% { opacity: 1; stroke-dashoffset: 7; } 26% { opacity: 1; stroke-dashoffset: -90; } 27%, 100% { opacity: 0; stroke-dashoffset: -90; } }
   @keyframes take { 0%, 44% { opacity: 0; stroke-dashoffset: -90; } 45% { opacity: 1; stroke-dashoffset: -90; } 65% { opacity: 1; stroke-dashoffset: 7; } 66%, 100% { opacity: 0; stroke-dashoffset: 7; } }
   @keyframes pool { 0%, 14% { stroke-dasharray: 0 1; opacity: 0; } 14.1% { opacity: 1; } 40%, 94% { stroke-dasharray: 1 0; opacity: 1; } 100% { stroke-dasharray: 1 0; opacity: 0; } }
   @keyframes learn { 0%, 56% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
@@ -58,11 +77,11 @@
   .on .roam { animation: var(--s) var(--d) ease-in-out infinite alternate; animation-name: across, along; animation-duration: var(--s), calc(var(--s) * 1.37); }
   @keyframes across { to { translate: var(--dx) 0; } }
   @keyframes along { to { transform: translateY(var(--dy)); } }
-  .on .child { animation: stray 12s linear infinite; }
-  .on .child circle:not(.dot) { animation: linger 12s linear infinite; }
-  .on .teacher { animation: fetch 12s linear infinite; }
-  .on .ripple { animation: buzz 12s infinite; }
-  .on .late { animation-delay: 300ms; }
+  .on .child { animation: stray 12s 1700ms linear infinite backwards; }
+  .on .child circle:not(.dot) { animation: linger 12s 1700ms linear infinite backwards; }
+  .on .teacher { animation: fetch 12s 1700ms linear infinite backwards; }
+  .on .ripple { animation: buzz 12s 1700ms infinite backwards; }
+  .on .late { animation-delay: 2000ms; }
   @keyframes stray {
     0% { translate: 150px 160px; animation-timing-function: ease-in; } 10% { translate: 212px 186px; } 17% { translate: 226px 250px; animation-timing-function: ease-out; }
     26%, 62% { translate: 286px 248px; } 62% { animation-timing-function: ease-in; } 72% { translate: 226px 254px; } 82% { translate: 214px 196px; animation-timing-function: ease-out; } 96%, 100% { translate: 150px 160px; }
