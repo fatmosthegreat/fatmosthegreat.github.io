@@ -1,0 +1,58 @@
+/* The drawing above the cards: one for each story, and only the one whose card is up. Hairlines, black and white.
+   Each rests on its finished picture, so reduced motion shows that; the motion only plays how it got there. */
+.scenes { --w: min(82vw, 340px); align-self: stretch; contain: layout; display: grid; place-content: center; grid-template-columns: var(--w); align-items: center; }
+.scene { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 200ms; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.scene.on { visibility: visible; opacity: 1; transition: opacity 400ms 200ms, visibility 0s 200ms; }
+.scene svg { display: block; width: min(100%, 44vh); margin-inline: auto; overflow: visible; fill: none; stroke: var(--line); stroke-width: 1; }
+.scene p { margin-top: 28px; }
+.scene b { color: var(--fg); font-weight: 400; }
+.lit { stroke: var(--fg); stroke-width: 1.5; }
+
+/* Oracle: a line sweeps down a list of dates, and each one it passes falls into the same format. */
+.dates { position: relative; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 17px; }
+.dates li { display: grid; padding-block: min(9px, 1.1vh); border-bottom: 1px solid var(--line); }
+.dates li > * { grid-area: 1 / 1; }
+.dates span { opacity: 0; margin-left: var(--x); }
+.dates::after { content: ""; position: absolute; inset: 0; border-top: 1px solid var(--fg); opacity: 0; }
+
+/* Honeypot: each ring starts with a third of the picture, and ends with all of it. */
+.third { stroke-dasharray: 0.96 2.04; stroke-dashoffset: calc(-1 * var(--t)); }
+.sent { fill: var(--fg); stroke: none; opacity: 0; }
+
+/* Meerkat: 33 teachers, 16 with the same answer. */
+.score { font-size: clamp(56px, 18vw, 76px); line-height: 1; letter-spacing: -0.05em; }
+.tally { --p: 8px; position: relative; width: calc(33 * var(--p)); height: 56px; margin-top: 24px; }
+.tally, .tally::after { background: repeating-linear-gradient(90deg, var(--tick, var(--line)) 0 2px, transparent 2px var(--p)); }
+.tally::after { --tick: var(--fg); content: ""; position: absolute; inset: 0 auto 0 0; width: calc(16 * var(--p)); }
+.scene .quote { margin-top: 32px; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg); }
+@media (min-width: 370px) { .tally { --p: 9px; } }
+@media (min-width: 415px) { .tally { --p: 10px; } }
+@media (max-height: 560px) { .scene p { margin-top: 14px; } .scene .quote { margin-top: 18px; } .tally { height: 32px; margin-top: 14px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  #work.passing *, #work.passing *::after { animation-play-state: paused; }
+  .on .dates span { animation: before 7s calc(var(--k) * 240ms) infinite backwards; }
+  .on .dates b { animation: after 7s calc(var(--k) * 240ms) infinite backwards; }
+  .on .dates::after { animation: sweep 7s linear infinite; }
+  @keyframes before { 0%, 15% { opacity: 1; } 18%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes after { 0%, 15% { opacity: 0; } 18%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes sweep { 0%, 14% { translate: 0; opacity: 0; } 15% { translate: 0; opacity: 1; } 38% { opacity: 1; } 39%, 100% { translate: 0 100%; opacity: 0; } }
+
+  .pulse { stroke-dasharray: 14 400; stroke-dashoffset: 14; }
+  .on .pulse { animation: pulse 3s calc(var(--k) * 1s) linear infinite backwards; }
+  @keyframes pulse { to { stroke-dashoffset: -400; } }
+
+  .on .sent { animation: give 8s infinite backwards; }
+  .on .back { animation-name: take; }
+  .on .hub .third { animation: pooled 8s infinite backwards; }
+  .on .new { animation: learnt 8s infinite backwards; }
+  @keyframes give { 0%, 8% { opacity: 0; translate: 0; } 11% { opacity: 1; } 26% { opacity: 1; translate: var(--dx) -80px; } 28%, 100% { opacity: 0; translate: var(--dx) -80px; } }
+  @keyframes take { 0%, 42% { opacity: 0; translate: var(--dx) -80px; } 45% { opacity: 1; translate: var(--dx) -80px; } 60% { opacity: 1; translate: 0; } 62%, 100% { opacity: 0; translate: 0; } }
+  @keyframes pooled { 0%, 27% { stroke-dasharray: 0 3; opacity: 0; } 27.1% { opacity: 1; } 38%, 94% { stroke-dasharray: 0.96 2.04; opacity: 1; } 100% { opacity: 0; } }
+  @keyframes learnt { 0%, 61% { stroke-dasharray: 0 3; opacity: 0; } 61.1% { opacity: 1; } 72%, 94% { stroke-dasharray: 0.96 2.04; opacity: 1; } 100% { opacity: 0; } }
+
+  .on .tally::after { animation: count 1100ms 500ms steps(16) backwards; }
+  .on .quote { animation: say 600ms 1900ms backwards; }
+  @keyframes count { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes say { from { opacity: 0; } }
+}

@@ -20,7 +20,7 @@ main { max-width: calc(34rem + 48px); padding-inline: 24px; margin-inline: auto;
    iPhones jump back from a link when it is the page that snaps. */
 body > .sheet { height: 100vh; height: 100dvh; overflow: hidden auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
 main, #work { scroll-snap-align: start; scroll-snap-stop: always; }
-#work { height: 100%; display: grid; align-items: end; padding-bottom: 28px; }
+#work { height: 100%; display: grid; grid-template-rows: 1fr auto; padding-bottom: 28px; }
 @media (prefers-reduced-motion: no-preference) { body > .sheet { scroll-behavior: smooth; } }
 
 /* The case studies. The next one always shows at the edge, as the only hint that they swipe. */
