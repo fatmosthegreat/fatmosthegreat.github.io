@@ -70,6 +70,11 @@ main, #work { scroll-snap-align: start; scroll-snap-stop: always; }
 @keyframes greet { from, to { translate: 0 100px; } 16%, 82% { translate: 0; } }
 @keyframes wave { 25% { rotate: 16deg; } 75% { rotate: -9deg; } }
 
+/* Once the hand is up, the way to more about me drops down from under the name. It stays after the hand has gone. */
+.about { position: absolute; right: -10px; top: 3.1rem; padding: 10px; color: var(--fg); text-decoration: none; visibility: hidden; opacity: 0; translate: 0 -14px; transition: 250ms; }
+.about :first-child { text-decoration: underline 1px var(--muted); text-underline-offset: 0.25em; }
+.met:not([data-race]) .about { visibility: visible; opacity: 1; translate: 0; transition: 500ms 650ms var(--ease); }
+
 /* On a fresh visit the page is written line by line, from the top down to the name, and then the arrow shows the way on.
    Each part is uncovered by a soft edge: downwards, so that the sentence keeps its own lines, and across the last one. */
 .new :is(.spec, .lede, .sign) { animation: write 550ms ease-out backwards; --veil: linear-gradient(#000 33%, transparent 66%) 0 / 100% 300%; }
@@ -83,10 +88,16 @@ main, #work { scroll-snap-align: start; scroll-snap-stop: always; }
 .new .grass path { animation: sprout 3000ms calc(1500ms + var(--k) * 40ms) ease-in-out; }
 [data-race] .grass { visibility: hidden; }
 @keyframes sprout { 0%, 100% { scale: 1 0; } 20%, 80% { scale: 1; rotate: 0deg; } 38% { rotate: 7deg; } 56% { rotate: -4deg; } 70% { rotate: 3deg; } }
-/* After the first race, once the words are back, a glimmer passes through the name: the whitest white, or black on a white page.
+/* After the first race, once the words are back, the name flashes twice, like a car being unlocked, with a spark at its corner: white
+   in the dark, and the orange of its indicators on a white page, where white light would not show.
    race.js adds "raced" and leaves it there, so it plays only once. */
-.raced .glint { background: linear-gradient(100deg, var(--muted) 42%, var(--pop) 50%, var(--muted) 58%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; animation: glint 1400ms 1400ms ease-in-out; }
-@keyframes glint { from { background-position: 100% 0; -webkit-text-fill-color: transparent; } to { background-position: 0 0; -webkit-text-fill-color: transparent; } }
+.glint { --flash: #fff; position: relative; display: inline-block; }
+[data-theme="light"] .glint { --flash: #F58A00; }
+.glint::after { content: ""; position: absolute; right: -9px; top: -5px; width: 15px; height: 15px; background: var(--flash); clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); scale: 0; }
+.raced .glint { animation: flash 1100ms 1400ms ease-out; }
+.raced .glint::after { animation: spark 1100ms 1400ms ease-out; }
+@keyframes flash { 10%, 46% { color: var(--flash); text-shadow: 0 0 14px color-mix(in srgb, var(--flash) 60%, transparent); scale: 1.08; } 32% { color: inherit; text-shadow: none; scale: 1; } }
+@keyframes spark { 10%, 46% { scale: 1; } 32% { scale: 0; } 100% { rotate: 60deg; } }
 @keyframes write { from { mask: var(--veil); mask-position: 100% 100%; } to { mask: var(--veil); mask-position: 0 0; } }
 @keyframes appear { from { opacity: 0; } to { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -62,7 +62,9 @@
 
   // Tap the name and a hand waves. style.css draws it.
   addEventListener("click", ({ target }) => {
-    if (target instanceof Element) target.closest(".name")?.parentElement?.classList.toggle("hi");
+    const sign = target instanceof Element ? target.closest(".name")?.parentElement : null;
+    sign?.classList.toggle("hi");
+    sign?.classList.add("met"); // the way to the about page drops down, and stays
   });
   addEventListener("animationend", ({ animationName }) => {
     if (animationName === "greet") document.querySelector(".hi")?.classList.remove("hi");
