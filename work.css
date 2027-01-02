@@ -82,12 +82,12 @@
 }
 
 /* Farm: fifty sensors along the ground, and one line up from them all. It is stretched to both edges, so its lines keep their own width.
-   The pulses set off from the ground, so where there is room that stays lit, and only the small words are shaded. */
+   The pulses set off from the ground, so where there is room nothing is shaded. */
 .scene .fan, .scene .room { height: calc(100% - var(--foot)); }
 .fan path { vector-effect: non-scaling-stroke; stroke-width: 1; }
 .fan .lit { stroke-width: 1.5; }
 .fan .sensor { stroke-width: 4; stroke-linecap: round; }
-@media (min-width: 600px) { .scene:has(.fan)::after { background: radial-gradient(26% 17% at 13% 36%, color-mix(in srgb, var(--bg) 85%, transparent) 40%, transparent); } }
+@media (min-width: 600px) { .scene:has(.fan)::after { content: none; } }
 
 /* Honeypot: every ring starts with a piece of the picture. They send it in, the middle one fills, and all of them end up whole. */
 .sent, .pulse { opacity: 0; }
