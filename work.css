@@ -7,9 +7,11 @@
 .cards { position: relative; grid-row: 2; z-index: 1; }
 .scenes, .scene, .scene::before, .scene svg { position: absolute; inset: 0; }
 .scenes { isolation: isolate; }
-.scene { --mark: var(--accent); z-index: 1; isolation: isolate; display: none; opacity: 0; transition: opacity 400ms, display 400ms allow-discrete; pointer-events: none; color: var(--muted); line-height: 1.4; font-variant-numeric: tabular-nums; text-decoration: none; }
-/* One that leaves goes on playing as it fades, over the next, and is only then taken away; so each starts from its beginning when it comes back. */
-.scene.on { z-index: 0; display: block; opacity: 1; transition: none; pointer-events: auto; }
+.scene { --mark: var(--accent); z-index: 1; isolation: isolate; visibility: hidden; opacity: 0; transition: opacity 400ms, visibility 400ms; pointer-events: none; color: var(--muted); line-height: 1.4; font-variant-numeric: tabular-nums; text-decoration: none; }
+/* One that leaves goes on playing as it fades, over the next. Only then does work.js take "live" away, and with it the animations, so each
+   starts from its beginning when it comes back. */
+.scene:not(.live), .scene:not(.live) *, .scene:not(.live)::before, .scene:not(.live) ::before { animation: none !important; }
+.scene.on { z-index: 0; visibility: visible; opacity: 1; transition: none; pointer-events: auto; }
 .scene svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--line); stroke-width: var(--hair); }
 .scene::before { content: ""; z-index: -1; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }

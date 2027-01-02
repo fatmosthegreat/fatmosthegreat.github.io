@@ -9,10 +9,20 @@ const scenes = [...document.querySelectorAll(".scene")];
 let seen = false;
 let current = 0;
 
+// A drawing that leaves stays "live" until it has faded. Without that class work.css takes its animations away, so that when it comes
+// back they start again from the beginning, in every browser.
+/** @param {Element} scene @param {boolean} on */
+const light = (scene, on) => {
+  if (scene.classList.contains("on") === on) return;
+  scene.classList.toggle("on", on);
+  if (on) scene.classList.add("live");
+  else setTimeout(() => scene.classList.toggle("live", scene.classList.contains("on")), 400);
+};
+
 /** @param {number} next */
 const show = (next) => {
   current = next;
-  scenes.forEach((scene, i) => scene.classList.toggle("on", seen && i === current));
+  scenes.forEach((scene, i) => light(scene, seen && i === current));
   cards.forEach((card, i) => card.classList.toggle("up", i === current));
 };
 
@@ -60,13 +70,14 @@ addEventListener("keydown", ({ key }) => {
 });
 
 // Each starts from its beginning when the screen arrives. It holds still until the screen has settled, and again as it leaves:
-// a drawing that moves during a swipe makes the browser snap back.
+// a drawing that moves during a swipe makes the browser snap back. After a quick swipe there and back the browser reports several
+// moments together, and only the last is still true.
 if (work) {
-  new IntersectionObserver(([entry]) => {
-    const ratio = entry?.intersectionRatio ?? 0;
-    work.classList.toggle("passing", ratio < 0.99);
+  new IntersectionObserver((moments) => {
+    const ratio = moments.at(-1)?.intersectionRatio ?? 0;
+    work.classList.toggle("passing", ratio < 0.95);
     if (seen === ratio > 0.5) return;
     seen = !seen;
     show(current);
-  }, { threshold: [0, 0.5, 0.99] }).observe(work);
+  }, { threshold: [0, 0.5, 0.95] }).observe(work);
 }
