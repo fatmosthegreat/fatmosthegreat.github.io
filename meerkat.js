@@ -3,10 +3,11 @@ import { all, clamp, find, moving, onScroll, play } from "./story.js";
 
 // Play the video in place. Without JavaScript, or opened in a new tab, it is a normal link.
 const film = find("a.screen");
+const player = document.querySelector("template");
 film.addEventListener("click", (event) => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.ctrlKey || event.metaKey || event.shiftKey || !player) return;
   event.preventDefault();
-  film.replaceWith(/** @type {HTMLTemplateElement} */ (find("template")).content);
+  film.replaceWith(player.content);
   find("iframe").focus();
 });
 
@@ -34,7 +35,7 @@ const arrive = (selector, arrival, at) =>
   });
 
 // How far the middle of an element has travelled between two heights on the screen, both ways.
-/** @param {HTMLElement} element @param {number} from @param {number} to */
+/** @param {import("./story.js").Drawn} element @param {number} from @param {number} to */
 const travelled = (element, from, to) => {
   const { top, height } = element.getBoundingClientRect();
   return clamp((from - (top + height / 2) / innerHeight) / (from - to));
@@ -50,19 +51,18 @@ const scrub = () => {
 };
 
 // The recordings play by themselves while on screen. If the phone won't have it, as in Low Power Mode, the play button returns.
-const roll = new IntersectionObserver((seen) => seen.forEach(({ target, isIntersecting }) => {
-  const clip = /** @type {HTMLVideoElement} */ (target);
+/** @param {HTMLVideoElement} clip */
+const roll = (clip) => new IntersectionObserver((seen) => {
   clip.controls = false;
-  if (isIntersecting) clip.play().catch(() => { clip.controls = clip.paused; });
+  if (seen.at(-1)?.isIntersecting) clip.play().catch(() => { clip.controls = clip.paused; });
   else clip.pause();
-}), { threshold: 0.35 });
+}, { threshold: 0.35 }).observe(clip);
 
 if (moving) {
-  all(".clip video").forEach((clip) => roll.observe(clip));
-  const worded = all("h1, h2, .loud, .big");
-  worded.forEach((text) => {
+  document.querySelectorAll("video").forEach(roll);
+  all("h1, h2, .loud, .big").forEach((text) => {
     split(text);
-    text.querySelectorAll(".w").forEach((word, w) => /** @type {HTMLElement} */ (word).style.setProperty("--w", String(w)));
+    all(".w", text).forEach((word, w) => word.style.setProperty("--w", String(w)));
   });
   arrive("h1, h2, .loud, .quote, .noon .big", "rise", 0.86);
   arrive(".learnt .big", "light", 0.88);

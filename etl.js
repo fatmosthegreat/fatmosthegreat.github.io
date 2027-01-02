@@ -30,7 +30,7 @@ const weave = () => {
 };
 
 // Characters flip like an old airport board until they land on the tidy date.
-/** @param {HTMLElement} chip @param {string} date */
+/** @param {import("./story.js").Drawn} chip @param {string} date */
 const flip = async (chip, date) => {
   for (let n = 0; n < 12; n++) {
     chip.textContent = [...date].map((mark, i) => (n > 2 + i * 0.7 ? mark : "0123456789-/."[(n * 5 + i * 3) % 13])).join("");
@@ -39,7 +39,7 @@ const flip = async (chip, date) => {
 };
 
 // Each date goes through the gate, is tidied there, and lands on the stack.
-/** @param {HTMLElement} chip @param {string} date */
+/** @param {import("./story.js").Drawn} chip @param {string} date */
 const pass = async (chip, date) => {
   chip.classList.add("gate");
   await wait(140);

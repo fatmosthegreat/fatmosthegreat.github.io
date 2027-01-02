@@ -4,13 +4,16 @@
 
 export const moving = document.documentElement.classList.contains("js");
 
-/** @param {string} selector @returns {HTMLElement[]} */
-export const all = (selector) => [...document.querySelectorAll(selector)].map((found) => /** @type {HTMLElement} */ (found));
+/** @typedef {HTMLElement | SVGElement} Drawn */
+
+/** @param {string} selector @param {ParentNode} within */
+export const all = (selector, within = document) =>
+  [...within.querySelectorAll(selector)].filter((found) => found instanceof HTMLElement || found instanceof SVGElement);
 
 /** @param {string} selector */
 export const find = (selector) => {
-  const [found] = all(selector);
-  if (!found) throw new Error(`Nothing matches ${selector}`);
+  const found = document.querySelector(selector);
+  if (!(found instanceof HTMLElement)) throw new Error(`Nothing matches ${selector}`);
   return found;
 };
 
@@ -26,7 +29,7 @@ export const onScroll = (draw) => {
   draw();
 };
 
-/** @param {HTMLElement} element @returns {Promise<void>} */
+/** @param {Drawn} element @returns {Promise<void>} */
 export const reached = (element) =>
   new Promise((done) => {
     const check = () => {
@@ -39,7 +42,7 @@ export const reached = (element) =>
     onScroll(check);
   });
 
-/** @param {HTMLElement} element */
+/** @param {Drawn} element */
 export const play = async (element) => {
   await reached(element);
   element.classList.add("on");
