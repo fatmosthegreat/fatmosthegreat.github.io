@@ -22,15 +22,17 @@
 /* Honeypot: every ring starts with a piece of the picture. They send it in, the middle one fills, and all of them end up whole. */
 .sent { opacity: 0; }
 
-/* Meerkat: 33 teachers, 16 with the same answer. */
-.score { font-size: clamp(56px, 18vw, 76px); line-height: 1; letter-spacing: -0.05em; }
-.tally { --p: 8px; position: relative; width: calc(33 * var(--p)); height: 56px; margin-top: 24px; }
-.tally, .tally::after { background: repeating-linear-gradient(90deg, var(--tick, var(--line)) 0 2px, transparent 2px var(--p)); }
-.tally::after { --tick: var(--fg); content: ""; position: absolute; inset: 0 auto 0 0; width: calc(16 * var(--p)); }
-.scene .quote { margin-top: 32px; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg); }
-@media (min-width: 370px) { .tally { --p: 9px; } }
-@media (min-width: 415px) { .tally { --p: 10px; } }
-@media (max-height: 560px) { .scene p { margin-top: 14px; } .scene .quote { margin-top: 18px; } .tally { height: 32px; margin-top: 14px; } }
+/* Meerkat: a preschool from above. Children are dots and adults are rings. One child stays by the door too long, the teacher feels
+   it on her wrist, and walks over. The rest carry on. */
+.wall { stroke: var(--muted); }
+.kids { fill: var(--muted); stroke: none; }
+.adult { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.dot { fill: var(--fg); stroke: none; }
+.child { translate: 286px 248px; }
+.teacher { translate: 180px 226px; }
+.ripple { stroke: var(--fg); opacity: 0; vector-effect: non-scaling-stroke; }
+
+@media (max-height: 560px) { .scene p { margin-top: 14px; } }
 
 @media (prefers-reduced-motion: no-preference) {
   #work.passing *, #work.passing *::after { animation-play-state: paused; }
@@ -53,8 +55,22 @@
   @keyframes pool { 0%, 14% { stroke-dasharray: 0 1; opacity: 0; } 14.1% { opacity: 1; } 40%, 94% { stroke-dasharray: 1 0; opacity: 1; } 100% { stroke-dasharray: 1 0; opacity: 0; } }
   @keyframes learn { 0%, 56% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
 
-  .on .tally::after { animation: count 6s 300ms infinite backwards; }
-  .on .quote { animation: say 600ms 1900ms backwards; }
-  @keyframes count { 0% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(16); } 20%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-  @keyframes say { from { opacity: 0; } }
+  .on .roam { animation: var(--s) var(--d) ease-in-out infinite alternate; animation-name: across, along; animation-duration: var(--s), calc(var(--s) * 1.37); }
+  @keyframes across { to { translate: var(--dx) 0; } }
+  @keyframes along { to { transform: translateY(var(--dy)); } }
+  .on .child { animation: stray 12s linear infinite; }
+  .on .child circle:not(.dot) { animation: linger 12s linear infinite; }
+  .on .teacher { animation: fetch 12s linear infinite; }
+  .on .ripple { animation: buzz 12s infinite; }
+  .on .late { animation-delay: 300ms; }
+  @keyframes stray {
+    0% { translate: 150px 160px; animation-timing-function: ease-in; } 10% { translate: 212px 186px; } 17% { translate: 226px 250px; animation-timing-function: ease-out; }
+    26%, 62% { translate: 286px 248px; } 62% { animation-timing-function: ease-in; } 72% { translate: 226px 254px; } 82% { translate: 214px 196px; animation-timing-function: ease-out; } 96%, 100% { translate: 150px 160px; }
+  }
+  @keyframes linger { 0%, 26% { opacity: 0; stroke-dasharray: 0 1; } 28% { opacity: 1; stroke-dasharray: 0 1; } 44%, 60% { opacity: 1; stroke-dasharray: 1 0; } 63%, 100% { opacity: 0; stroke-dasharray: 1 0; } }
+  @keyframes buzz { 0%, 44% { opacity: 0; scale: 1; } 44.1% { opacity: 1; scale: 1; } 54%, 100% { opacity: 0; scale: 6; } }
+  @keyframes fetch {
+    0%, 48% { translate: 180px 226px; } 48% { animation-timing-function: ease-in; } 54% { translate: 224px 254px; animation-timing-function: ease-out; } 60%, 64% { translate: 270px 252px; }
+    64% { animation-timing-function: ease-in; } 76% { translate: 222px 262px; animation-timing-function: ease-out; } 86%, 100% { translate: 180px 226px; }
+  }
 }
