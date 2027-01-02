@@ -20,13 +20,10 @@ row?.addEventListener("scroll", () => {
   if (room > 0) show(Math.round((row.scrollLeft / room) * (cards.length - 1)));
 }, { passive: true });
 
-/** @param {Event} event */
-const point = ({ target }) => {
-  const at = cards.findIndex((card) => target instanceof Node && card.contains(target));
-  if (at >= 0) show(at);
-};
-row?.addEventListener("pointerover", point);
-row?.addEventListener("focusin", point);
+for (const [i, card] of cards.entries()) {
+  card.addEventListener("pointerover", () => show(i));
+  card.addEventListener("focusin", () => show(i));
+}
 
 // The arrows beside the drawing, or on the keyboard, go round all four.
 const steps = [...document.querySelectorAll(".step")];
