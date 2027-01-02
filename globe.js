@@ -27,16 +27,17 @@ const draw = (pen, facing) => {
   const mark = (place, size) => {
     const { x, y, near } = spot(place, facing);
     if (near < 0.04) return;
-    pen.globalAlpha = 0.25 + 0.75 * near;
     pen.beginPath();
-    pen.arc(half + x * half * 0.97, half + y * half * 0.97, size * half * (0.5 + 0.5 * near), 0, 7);
+    pen.arc(half + x * half * 0.97, half + y * half * 0.97, size * half * (0.55 + 0.45 * near), 0, 7);
     pen.fill();
   };
   pen.clearRect(0, 0, 2 * half, 2 * half);
-  pen.fillStyle = "#8E9195";
-  for (const dot of dots) mark(dot, 0.0088);
-  pen.fillStyle = "#FFB000";
-  mark(home, 0.028);
+  pen.fillStyle = "#82C98C";
+  for (const dot of dots) mark(dot, 0.042); // large enough to run together into land
+  pen.fillStyle = "#1B1A18";
+  mark(home, 0.05);
+  pen.fillStyle = "#FFC020";
+  mark(home, 0.036);
 };
 
 const pen = canvas instanceof HTMLCanvasElement ? canvas.getContext("2d") : null;
