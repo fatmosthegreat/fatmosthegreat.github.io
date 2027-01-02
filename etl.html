@@ -27,26 +27,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <script src="motion.js?v=3"></script>
 <link rel="stylesheet" href="story.css?v=2">
+<link rel="stylesheet" href="article.css?v=1">
 <style>
   :root { --own: var(--red); --red: #F2836B; }
 
-  /* A database that stacks itself up beside the title: inline on phones, in the margin on laptops */
-  .titled h1 { font-size: clamp(33px, 10.6vw, 76px); }
-  .stacked { flex: none; width: clamp(42px, 13.5vw, 92px); overflow: visible; }
+  /* A database that stacks itself up by the title */
+  .stacked { width: 48px; overflow: visible; }
   .disc { stroke: var(--bg); stroke-width: 2.5; stroke-linejoin: round; }
   .disc path { fill: #B9583F; } .disc ellipse { fill: var(--red); }
   .js .disc { animation: disc 750ms var(--out) both; } .js .d2 { animation-delay: 170ms; } .js .d3 { animation-delay: 340ms; }
   @keyframes disc { from { opacity: 0; transform: translateY(-22px); } }
 
   /* 1. The wall of notes: your own scrolling weaves it, and it slowly starts to make sense */
-  .wall { margin-top: 5rem; }
-  .rows { overflow: hidden; overflow: clip; }
-  .row { position: relative; left: 50%; width: max-content; transform: translateX(-50%); white-space: nowrap; font-size: clamp(21px, 5.6vw, 30px); line-height: 1.62; letter-spacing: -0.02em; font-weight: 500; will-change: translate; }
+  .row { position: relative; left: 50%; width: max-content; transform: translateX(-50%); white-space: nowrap; font-size: var(--text); line-height: 1.7; font-weight: 500; will-change: translate; }
   .row i { font-style: normal; color: var(--line); margin-right: 0.7em; }
   .row i.lit, html:not(.js) .row i { color: var(--red); }
   html:not(.js) .row:nth-child(n + 5) { display: none; }
-  .drift { padding: 3.5rem 24px 0; text-align: center; text-wrap: balance; }
-  .passed { padding-block: 10vh 0; text-align: center; font-size: clamp(60px, 18vw, 112px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 500; }
+  .passed { font-size: var(--title); line-height: 1.1; letter-spacing: -0.045em; font-weight: 500; }
   /* A slow breath out: it rises and settles, nothing more */
   .passed span { display: inline-block; transition: opacity 1400ms ease, transform 1400ms ease; } /* one length for both: with two, Safari can crash */
   .js .passed span:not(.on) { opacity: 0; transform: translateY(14px) scale(0.97); }
@@ -58,7 +55,7 @@
   @keyframes blink { 50% { opacity: 0; } }
 
   /* 2. Extract, transform, load */
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 14px; color: var(--fg); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: var(--small); color: var(--fg); }
   .steps li { padding-top: 8px; border-top: 2px solid var(--red); transition: color 300ms ease, border-color 300ms ease; }
   .js .elt:not(.on) .steps li:nth-child(1), .js .elt:not(:has(.gate)) .steps li:nth-child(2), .js .elt:not(:has(.landed)) .steps li:nth-child(3) { color: var(--muted); border-color: var(--line); }
   .stage { position: relative; height: 446px; margin-top: 18px; container-type: inline-size; }
@@ -68,8 +65,8 @@
   /* A cylinder: the usual way to draw a store of data */
   .house { position: absolute; left: 50%; width: 196px; margin-left: -98px; bottom: 26px; height: 210px; border: 1.5px solid var(--muted); border-radius: 50% / 15px; background: var(--panel); }
   .house::before { content: ""; position: absolute; inset: -1.5px -1.5px auto; height: 30px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--bg); }
-  .name { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font-size: 14px; line-height: 1.4; color: var(--muted); }
-  .chip { position: absolute; left: 50%; top: 0; z-index: 2; width: 9.5em; margin-left: -4.75em; text-align: center; font-size: 16px; line-height: 24px; white-space: pre; font-variant-numeric: tabular-nums; transform: translateY(calc(380px - var(--k) * 22px)); transition: transform 480ms var(--out), opacity 300ms ease; }
+  .name { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font-size: var(--small); line-height: 1.4; color: var(--muted); }
+  .chip { position: absolute; left: 50%; top: 0; z-index: 2; width: 9.5em; margin-left: -4.75em; text-align: center; font-size: 15px; line-height: 24px; white-space: pre; font-variant-numeric: tabular-nums; transform: translateY(calc(380px - var(--k) * 22px)); transition: transform 480ms var(--out), opacity 300ms ease; }
   /* Out of the sources in a jumble, one at a time through the gate, then down into a neat stack */
   .js .elt .chip:not(.landed) { transform: translateY(163px); transition: transform 280ms var(--inout); }
   .js .elt .chip:not(.gate) { transform: translate(calc(var(--lx) * 1cqw), calc(var(--y) * 1px)) rotate(var(--r)); transition: transform 650ms var(--out) calc(var(--k) * 60ms), opacity 300ms ease calc(var(--k) * 60ms); }
@@ -83,7 +80,7 @@
   .thought { display: flex; align-items: center; gap: 4px; transform: translateY(-9px); }
   .thought i { width: 5px; height: 5px; border-radius: 50%; background: var(--red); transform: translateY(10px); }
   .thought i + i { width: 8px; height: 8px; transform: translateY(5px); }
-  .thought b { font-weight: 400; font-size: 13px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 9px 11px; border: 1.5px solid var(--red); border-radius: 99px; }
+  .thought b { font-weight: 400; font-size: var(--small); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 9px 11px; border: 1.5px solid var(--red); border-radius: 99px; }
   .thought > * { transition: opacity 350ms ease, scale 600ms var(--out); }
   .thought i + i { transition-delay: 160ms; } .thought b { transition-delay: 340ms; transform-origin: 0 100%; }
   .js .hold:not(.on) .thought > * { opacity: 0; scale: 0.7; }
@@ -91,12 +88,11 @@
   @keyframes float { 50% { transform: translateY(-5px); } }
 
   /* Demo day: the jargon gets crossed out, and what it means takes its place */
-  .plain { margin-bottom: 0; }
   .plain div { padding-block: 16px; border-top: 1px solid var(--line); }
   .plain div:last-child { border-bottom: 1px solid var(--line); }
-  .plain dt { font-size: 15px; color: var(--muted); transition: color 400ms ease; }
+  .plain dt { font-size: var(--small); color: var(--muted); transition: color 400ms ease; }
   .plain dt span { background: linear-gradient(var(--red), var(--red)) no-repeat 0 55% / 100% 1.5px; transition: background-size 500ms var(--inout); }
-  .plain dd { margin: 2px 0 0; font-size: clamp(20px, 5.4vw, 24px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; transition: opacity 600ms ease, transform 700ms var(--out); }
+  .plain dd { margin: 2px 0 0; font-weight: 500; transition: opacity 600ms ease, transform 700ms var(--out); }
   .plain dt, .plain dt span { transition-delay: calc(300ms + var(--k) * 550ms); }
   .plain dd { transition-delay: calc(600ms + var(--k) * 550ms); }
   .js .plain:not(.on) dt { color: var(--fg); }
@@ -104,17 +100,14 @@
   .js .plain:not(.on) dd { opacity: 0; transform: translateY(8px); }
 
   /* 3. The warehouse, once more */
-  .again { display: grid; gap: 26px; }
+  .again { display: grid; gap: 1.1rem; align-items: center; }
   .again .stage { height: 188px; margin: 0; }
   .again .house { height: 162px; bottom: 26px; }
   .again .chip { transform: translateY(calc(38px + var(--k) * 22px)); transition: none; }
-  .ask { font-size: 20px; line-height: 1.4; }
-  @media (max-width: 899px) { .ask { justify-content: center; } }
+  .ask { justify-content: center; }
 
   @media (max-width: 370px) { .chip { font-size: 14px; } }
-  @media (min-width: 900px) {
-    .again { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
-  }
+  @media (min-width: 900px) { .again { grid-template-columns: 1fr 1fr; } }
 </style>
 <link rel="stylesheet" href="menu.css?v=26">
 </head>
@@ -122,95 +115,102 @@
 <button class="opener" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"></button>
 <div class="sheet">
 <main>
-  <div class="wide">
+  <header class="part">
     <a class="home" href="/"><span aria-hidden="true">←</span>&nbsp;Amos Ng</a>
-    <div class="hero titled">
-      <svg class="stacked" viewBox="0 0 64 76" aria-hidden="true"><g class="disc d1"><path d="M4 53v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="53" rx="28" ry="9"/></g><g class="disc d2"><path d="M4 32v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="32" rx="28" ry="9"/></g><g class="disc d3"><path d="M4 11v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="11" rx="28" ry="9"/></g></svg>
-      <h1>Making tech make sense</h1>
-    </div>
-    <p class="meta">Solutions Engineering Intern · Oracle&nbsp;·&nbsp;2022–2023</p>
+  </header>
+  <div class="part opening">
+    <svg class="stacked" viewBox="0 0 64 76" aria-hidden="true"><g class="disc d1"><path d="M4 53v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="53" rx="28" ry="9"/></g><g class="disc d2"><path d="M4 32v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="32" rx="28" ry="9"/></g><g class="disc d3"><path d="M4 11v11a28 9 0 0 0 56 0v-11Z"/><ellipse cx="32" cy="11" rx="28" ry="9"/></g></svg>
+    <h1>Making tech make sense</h1>
   </div>
 
-  <section class="col gap-m">
-    <p class="loud">In 2022 I joined Oracle as an intern, the newest person in the room, and the first thing they gave me was an exam.</p>
-    <p class="gap-s">It was the OCI Foundations certification, and until I passed it, I wasn't going near the project.</p>
-    <p>It was hard. I read a page, got to the bottom, and went back to the top.</p>
-  </section>
-
-  <section class="wall">
-    <div class="rows" aria-hidden="true"></div>
-    <p class="drift loud">Read&nbsp;it. Forget&nbsp;it. Read&nbsp;it&nbsp;again.</p>
-  </section>
-  <p class="passed"><span data-at="0.86">Passed.</span></p>
-
-  <section class="gap-l">
-    <h2 class="col">Nothing agreed on what day it was.</h2>
-    <p class="col gap-s">There was an old system that didn't have a mobile app, and we were building a PoC to show what it could be like on a phone. My part was the data behind it, which came from several places, each with its own format.</p>
-    <figure class="wide elt gap-m" data-at="0.55" aria-hidden="true">
-      <ol class="steps"><li>Extract</li><li>Transform</li><li>Load</li></ol>
-      <div class="stage">
-        <div class="src" style="left:17%"></div><div class="src" style="left:50%"></div><div class="src" style="left:83%"></div>
-        <div class="house"></div><div class="gateway"></div>
-        <div class="chip" data-raw="2022-04-03" style="--k:0;--sx:-33;--lx:-31;--y:46;--r:-9deg">03 04 2022</div>
-        <div class="chip" data-raw="Apr 3, 2022" style="--k:1;--sx:0;--lx:2;--y:44;--r:6deg">03 04 2022</div>
-        <div class="chip" data-raw="03.04.22" style="--k:2;--sx:33;--lx:32;--y:50;--r:-7deg">03 04 2022</div>
-        <div class="chip" data-raw="20220403" style="--k:3;--sx:-33;--lx:-20;--y:82;--r:8deg">03 04 2022</div>
-        <div class="chip" data-raw="03-APR-22" style="--k:4;--sx:0;--lx:17;--y:84;--r:-6deg">03 04 2022</div>
-        <div class="chip" data-raw="4/3/2022" style="--k:5;--sx:33;--lx:-31;--y:118;--r:5deg">03 04 2022</div>
-        <div class="chip" data-raw="Sun 3 Apr" style="--k:6;--sx:0;--lx:28;--y:120;--r:-9deg">03 04 2022</div>
-        <div class="name">Data warehouse</div>
-      </div>
-    </figure>
-    <div class="col gap-m">
-      <p>I got every date into day, month, year before it went in. It was very satisfying, and I never stopped to ask whether it was what the project needed.</p>
-      <div class="hold gap-m" data-at="0.65" data-loop><p class="loud">Hold that thought.</p><span class="thought" aria-hidden="true"><i></i><i></i><b>03 04 2022</b></span></div>
+  <section class="part">
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solutions Engineering Intern</dd></div>
+      <div><dt>Where</dt><dd>Oracle</dd></div>
+      <div><dt>When</dt><dd>2022–2023</dd></div>
+      <div><dt>Built with</dt><dd>Oracle Cloud Infrastructure, Oracle Data Integrator</dd></div>
+    </dl>
+    <div class="body">
+      <p class="loud">In 2022 I joined Oracle as an intern, the newest person in the room, and the first thing they gave me was an exam.</p>
+      <p>It was the OCI Foundations certification, and until I passed it, I wasn't going near the project.</p>
+      <p>It was hard. I read a page, got to the bottom, and went back to the top.</p>
+      <figure class="frame wall" aria-hidden="true"><div class="rows"></div></figure>
+      <p class="loud">Read&nbsp;it. Forget&nbsp;it. Read&nbsp;it&nbsp;again.</p>
+      <p class="passed"><span data-at="0.86">Passed.</span></p>
     </div>
   </section>
 
-  <section class="col gap-l">
+  <section class="part">
+    <h2>Nothing agreed on what day it was.</h2>
+    <div class="body">
+      <p>There was an old system that didn't have a mobile app, and we were building a PoC to show what it could be like on a phone. My part was the data behind it, which came from several places, each with its own format.</p>
+      <figure class="frame elt" data-at="0.55" aria-hidden="true">
+        <ol class="steps"><li>Extract</li><li>Transform</li><li>Load</li></ol>
+        <div class="stage">
+          <div class="src" style="left:17%"></div><div class="src" style="left:50%"></div><div class="src" style="left:83%"></div>
+          <div class="house"></div><div class="gateway"></div>
+          <div class="chip" data-raw="2022-04-03" style="--k:0;--sx:-33;--lx:-31;--y:46;--r:-9deg">03 04 2022</div>
+          <div class="chip" data-raw="Apr 3, 2022" style="--k:1;--sx:0;--lx:2;--y:44;--r:6deg">03 04 2022</div>
+          <div class="chip" data-raw="03.04.22" style="--k:2;--sx:33;--lx:32;--y:50;--r:-7deg">03 04 2022</div>
+          <div class="chip" data-raw="20220403" style="--k:3;--sx:-33;--lx:-20;--y:82;--r:8deg">03 04 2022</div>
+          <div class="chip" data-raw="03-APR-22" style="--k:4;--sx:0;--lx:17;--y:84;--r:-6deg">03 04 2022</div>
+          <div class="chip" data-raw="4/3/2022" style="--k:5;--sx:33;--lx:-31;--y:118;--r:5deg">03 04 2022</div>
+          <div class="chip" data-raw="Sun 3 Apr" style="--k:6;--sx:0;--lx:28;--y:120;--r:-9deg">03 04 2022</div>
+          <div class="name">Data warehouse</div>
+        </div>
+      </figure>
+      <p>I got every date into day, month, year before it went in. It was very satisfying, and I never stopped to ask whether it was what the project needed.</p>
+      <div class="hold" data-at="0.65" data-loop><p class="loud">Hold that thought.</p><span class="thought" aria-hidden="true"><i></i><i></i><b>03 04 2022</b></span></div>
+    </div>
+  </section>
+
+  <section class="part">
     <h2>Then someone new joined our team.</h2>
-    <p class="gap-s">We were halfway through, and they were overseas, so we met over Zoom. I started from the beginning: what we were building, why, and every decision we'd made so far. By the end, we were both seeing the same project.</p>
+    <div class="body">
+      <p>We were halfway through, and they were overseas, so we met over Zoom. I started from the beginning: what we were building, why, and every decision we'd made so far. By the end, we were both seeing the same project.</p>
+    </div>
   </section>
 
-  <section class="col gap-l">
+  <section class="part">
     <h2>On demo day, it was my turn to talk.</h2>
-    <p class="gap-s">My managers were there, and so was someone from my school. I had a working PoC and a pitch deck, and it would have been easy to walk them through how it was all built.</p>
-    <p>Instead, I left the technical terms out and talked about what it would do for the business.</p>
-    <dl class="plain gap-m" data-at="0.65">
-      <div style="--k:0"><dt><span>ETL pipeline</span></dt><dd>Everything arrives in one format.</dd></div>
-      <div style="--k:1"><dt><span>Data warehouse</span></dt><dd>One place to look for answers.</dd></div>
-      <div style="--k:2"><dt><span>Cloud infrastructure</span></dt><dd>Room to grow when you need it.</dd></div>
-    </dl>
-    <p class="gap-m">It went down well, and that was my taste of pre-sales. The job is to explain why the technology is worth having.</p>
-    <p class="learnt gap-m" data-at="0.8"><small>What I learnt</small>Sell what it solves, not how it works.</p>
+    <div class="body">
+      <p>My managers were there, and so was someone from my school. I had a working PoC and a pitch deck, and it would have been easy to walk them through how it was all built.</p>
+      <p>Instead, I left the technical terms out and talked about what it would do for the business.</p>
+      <dl class="plain" data-at="0.65">
+        <div style="--k:0"><dt><span>ETL pipeline</span></dt><dd>Everything arrives in one format.</dd></div>
+        <div style="--k:1"><dt><span>Data warehouse</span></dt><dd>One place to look for answers.</dd></div>
+        <div style="--k:2"><dt><span>Cloud infrastructure</span></dt><dd>Room to grow when you need it.</dd></div>
+      </dl>
+      <p>It went down well, and that was my taste of pre-sales. The job is to explain why the technology is worth having.</p>
+      <p class="learnt" data-at="0.8"><small>What I learnt</small>Sell what it solves, not how it works.</p>
+    </div>
   </section>
 
-  <section class="gap-l">
-    <h2 class="col">About those dates.</h2>
-    <figure class="wide again gap-m" data-at="0.55" data-loop aria-hidden="true">
-      <div class="stage">
-        <div class="house"></div>
-        <div class="chip" style="--k:0">03 04 2022</div><div class="chip" style="--k:1">03 04 2022</div><div class="chip" style="--k:2">03 04 2022</div><div class="chip" style="--k:3">03 04 2022</div><div class="chip" style="--k:4">03 04 2022</div>
-        <div class="name">Data warehouse</div>
-      </div>
-      <div class="ask stack"><span class="ghost">Is this the format we need?&nbsp;</span><span class="caret">Is this the format we need?</span></div>
-    </figure>
-    <div class="col gap-m">
+  <section class="part">
+    <h2>About those dates.</h2>
+    <div class="body">
+      <figure class="frame again" data-at="0.55" data-loop aria-hidden="true">
+        <div class="stage">
+          <div class="house"></div>
+          <div class="chip" style="--k:0">03 04 2022</div><div class="chip" style="--k:1">03 04 2022</div><div class="chip" style="--k:2">03 04 2022</div><div class="chip" style="--k:3">03 04 2022</div><div class="chip" style="--k:4">03 04 2022</div>
+          <div class="name">Data warehouse</div>
+        </div>
+        <div class="ask stack"><span class="ghost">Is this the format we need?&nbsp;</span><span class="caret">Is this the format we need?</span></div>
+      </figure>
       <p>I'd put the day first because that's how I write a date. But 03 04 2022 is 3 April to me and 4 March to someone else, and I hadn't checked which one they used.</p>
       <p>If I did it again, I'd ask before choosing.</p>
-      <p class="learnt gap-m" data-at="0.8"><small>What I learnt</small>Ask how the data will be used before choosing its format.</p>
-      <p class="loud gap-m">They tested me on the cloud at the start, but the part I kept was the talking.</p>
+      <p class="learnt" data-at="0.8"><small>What I learnt</small>Ask how the data will be used before choosing its format.</p>
+      <p class="loud">They tested me on the cloud at the start, but the part I kept was the talking.</p>
     </div>
   </section>
-</main>
 
-<footer class="col gap-l">
-  <p class="tools">Built with Oracle Cloud Infrastructure (OCI) and Oracle Data Integrator (ODI).</p>
-  <ul class="links gap-s">
-    <li><a href="/farm">Teaching a farm to talk<span aria-hidden="true">→</span></a></li>
-    <li><a class="prev" href="/"><span aria-hidden="true">←</span>Back to home</a></li>
-  </ul>
-</footer>
+  <footer class="part">
+    <ul class="links">
+      <li><a href="/farm">Teaching a farm to talk<span aria-hidden="true">→</span></a></li>
+      <li><a class="prev" href="/"><span aria-hidden="true">←</span>Back to home</a></li>
+    </ul>
+  </footer>
+</main>
 </div>
 
 <link rel="modulepreload" href="story.js">
