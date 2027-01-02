@@ -1,39 +1,31 @@
 /* The drawing above the cards: one for each story, and only the one whose card is up. Hairlines, black and white.
    Each rests on its finished picture, so reduced motion shows that; the motion only plays how it got there. */
-.scenes { --w: min(82vw, 340px); align-self: stretch; contain: layout; display: grid; place-content: center; grid-template-columns: var(--w); align-items: center; }
-.scene { position: relative; isolation: isolate; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 200ms; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.scene.on { visibility: visible; opacity: 1; transition: none; }
-.scene svg { display: block; width: min(100%, 44vh); margin-inline: auto; overflow: visible; fill: none; stroke: var(--line); stroke-width: 1; }
-.scene p { margin-top: 28px; text-wrap: balance; }
-.scene::before { content: ""; position: absolute; z-index: -1; inset: -8px; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
+.scenes { --pad: 20px; --w: min(82vw - 42px, 298px, 48vh); align-self: stretch; contain: layout; display: grid; place-content: center; grid-template-columns: calc(var(--w) + 2 * var(--pad) + 2px); align-items: center; }
+.scene { position: relative; isolation: isolate; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 200ms, border-color 300ms; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; text-decoration: none; padding: var(--pad); border: 1px solid var(--line); border-radius: 26px; }
+.scene.on { visibility: visible; opacity: 1; transition: border-color 300ms; }
+.scene svg { display: block; width: 100%; overflow: visible; fill: none; stroke: var(--line); stroke-width: 1; }
+.scene::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }
 .lit { stroke: var(--fg); stroke-width: 1.5; }
 .sensor { stroke-width: 3; stroke-linecap: round; }
 
-/* The drawing opens its story, wherever it is tapped. */
-.scene { text-decoration: none; }
-.scene.on:active { opacity: 0.6; }
-.step, .scene .go { display: none; }
+/* The drawing opens its story, wherever it is tapped, so it is framed like a card and has the same arrow. */
+.scene p { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; text-wrap: balance; }
+.go { transition: translate 300ms var(--ease); }
+.scene:is(:hover, :active, :focus-visible) { border-color: var(--muted); }
+.scene:is(:hover, :active, :focus-visible) .go { translate: 4px; }
+.card i { position: relative; }
+.card i::after { content: ""; position: absolute; inset: -14px -16px; } /* easier to hit */
 
-/* On a tablet or a desktop a press on a card brings up its drawing, and the drawing is framed like a card, with the same arrow. */
-@media (min-width: 600px) and (min-height: 600px) {
-  .scenes { --w: min(440px, 46vh); }
-  .scene { padding: 28px 28px 20px; border: 1px solid var(--line); border-radius: 26px; transition: opacity 200ms, visibility 200ms, border-color 300ms; }
-  .scene.on { transition: border-color 300ms; }
-  .scene::before { inset: 0; border-radius: inherit; }
-  .scene svg { width: 100%; }
-  .scene p { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
-  .scene .go { display: grid; transition: translate 300ms var(--ease); }
-  .scene:is(:hover, :active, :focus-visible) { border-color: var(--muted); }
-  .scene:is(:hover, :active, :focus-visible) .go { translate: 4px; }
-  .card i { position: relative; }
-  .card i::after { content: ""; position: absolute; inset: -14px -16px; } /* easier to hit */
-}
-
+/* A phone on its side has room for the drawing alone. */
+@media (max-height: 480px) { .scenes { --pad: 12px; --w: min(298px, 100vh - 176px); } .scene p { position: absolute; opacity: 0; } }
+/* On a tablet or a desktop there is room for larger drawings, and a press on a card brings up its drawing. */
+@media (min-width: 600px) and (min-height: 600px) { .scenes { --pad: 28px; --w: min(382px, 46vh); } }
 @media (min-width: 1100px) and (max-width: 1230px) { .card small { font-size: 12px; } } /* four fit, but only just */
 /* Where all four cards fit, an arrow either side. */
+.step { display: none; }
 @media (min-width: 1100px) {
-  .scenes { grid-template-columns: 48px calc(var(--w) + 58px) 48px; column-gap: 56px; }
+  .scenes { --w: min(440px, 46vh); grid-template-columns: 48px calc(var(--w) + 58px) 48px; column-gap: 56px; }
   .scene { grid-area: 1 / 2; }
   .step { grid-area: 1 / 1; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color 200ms, border-color 200ms; }
   .step + .step { grid-column: 3; }
@@ -73,8 +65,6 @@
 .child { translate: 286px 248px; }
 .teacher { translate: 180px 226px; }
 .ripple { stroke: var(--fg); opacity: 0; vector-effect: non-scaling-stroke; }
-
-@media (max-height: 560px) { .scene p { margin-top: 14px; } }
 
 @media (prefers-reduced-motion: no-preference) {
   #work.passing *, #work.passing *::after { animation-play-state: paused; }
