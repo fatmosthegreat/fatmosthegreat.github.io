@@ -73,13 +73,13 @@
   .on .own { animation: arrive 500ms 1100ms backwards; }
   .on p { animation: arrive 600ms 1300ms backwards; }
   .on .staging { animation: across-in 600ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-  .on .raw { animation: pour 700ms 700ms ease-in backwards; }
-  .on .clean { animation: pour 900ms 1300ms ease-out backwards; }
+  .on .raw { animation: cascade 700ms 700ms ease-in backwards; }
+  .on .clean { animation: cascade 900ms 1300ms ease-out backwards; }
   @keyframes grid { 0%, 100% { opacity: 0; } 15%, 55% { opacity: 1; } }
   @keyframes plot { from { stroke-dasharray: 0 var(--len); } to { stroke-dasharray: var(--len) 0; } }
   @keyframes arrive { from { opacity: 0; } }
   @keyframes across-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  @keyframes pour { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes cascade { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 
   .on .raw i { animation: fall var(--s) linear infinite; }
   .on .clean i { animation: march 500ms linear infinite; }

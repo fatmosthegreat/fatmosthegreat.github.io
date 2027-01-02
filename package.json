@@ -1,6 +1,6 @@
 {
   "private": true,
   "type": "module",
-  "scripts": { "check": "tsc && eslint . --max-warnings 0 && stylelint race/race.css --max-warnings 0" },
+  "scripts": { "check": "tsc && eslint . --max-warnings 0 && stylelint race/race.css --max-warnings 0 && ! grep -oh '@keyframes [a-z-]*' *.css race/*.css | sort | uniq -d | grep ." },
   "devDependencies": { "eslint": "^10.0.0", "stylelint": "^18.0.0", "typescript": "^6.0.0", "typescript-eslint": "^8.0.0" }
 }

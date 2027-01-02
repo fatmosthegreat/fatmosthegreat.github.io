@@ -70,10 +70,10 @@
 
   @media (max-width: 599px) {
     .on .staging { animation-name: across-in; }
-    .on .raw, .on .clean { animation-name: pour; }
+    .on .raw, .on .clean { animation-name: cascade; }
     .on .raw i { animation: drop calc(var(--s) / 5) linear infinite; }
-    .on .clean i { animation: settle 600ms linear infinite; }
+    .on .clean i { animation: march-down 600ms linear infinite; }
   }
   @keyframes drop { from { translate: 0 -50%; } to { translate: 0; } }
-  @keyframes settle { from { translate: 0 calc(-100% / 12); } to { translate: 0; } }
+  @keyframes march-down { from { translate: 0 calc(-100% / 12); } to { translate: 0; } }
 }
