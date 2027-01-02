@@ -73,9 +73,17 @@ addEventListener("keydown", ({ key }) => {
 // a drawing that moves during a swipe makes the browser snap back. After a quick swipe there and back the browser reports several
 // moments together, and only the last is still true.
 if (work) {
+  let ratio = 0;
+  let settling = 0;
+  const settle = () => {
+    work.classList.add("passing");
+    clearTimeout(settling);
+    settling = setTimeout(() => work.classList.toggle("passing", ratio < 0.95), 150);
+  };
+  document.querySelector(".sheet")?.addEventListener("scroll", settle, { passive: true });
   new IntersectionObserver((moments) => {
-    const ratio = moments.at(-1)?.intersectionRatio ?? 0;
-    work.classList.toggle("passing", ratio < 0.95);
+    ratio = moments.at(-1)?.intersectionRatio ?? 0;
+    settle();
     if (seen === ratio > 0.5) return;
     seen = !seen;
     show(current);
