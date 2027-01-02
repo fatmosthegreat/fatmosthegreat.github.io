@@ -19,8 +19,20 @@
 .clean { color: color-mix(in srgb, var(--fg) 75%, var(--bg)); }
 .raw i, .clean i { width: max-content; }
 .raw i::before, .raw i::after { display: inline; }
-.clean i::before { content: "03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     03 04 2022     "; }
-.staging { writing-mode: vertical-rl; justify-content: start; gap: 2em; padding: 24px 14px; border: 0; border-inline: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--fg); font-size: 14px; }
+.clean i::before { content: "03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     03\a0 04\a0 2022     "; }
+.staging { writing-mode: vertical-rl; justify-content: start; gap: 2em; padding: 24px 14px; white-space: nowrap; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--fg); font-size: 14px; }
+
+/* On a phone they fall from top to bottom instead: each row is made so narrow that it becomes a column, one date to a line. */
+@media (max-width: 599px) {
+  .etl { grid-template: 58fr auto 42fr / 100%; font-size: min(3.8vh, 6.6vw); }
+  .raw, .clean { grid-template: 100% / repeat(3, 40vw); align-items: start; padding-left: var(--edge-gap); line-height: 1.5; white-space: normal; }
+  .raw { mask-image: linear-gradient(transparent, #000 60%); }
+  .clean { mask-image: linear-gradient(#000 20%, transparent 75%); }
+  .raw i, .clean i { width: min-content; }
+  .raw i::before, .raw i::after { display: block; }
+  :is(.raw, .clean) i:nth-child(n + 4) { display: none; }
+  .staging { writing-mode: horizontal-tb; justify-content: space-between; padding: 14px var(--edge-gap); border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--fg); }
+}
 
 /* The last words of the caption are the picture's title. */
 .scene p { position: absolute; inset: auto var(--edge-gap) calc(var(--foot) + 16px); margin: 0; font-size: clamp(16px, 1.5vw, 22px); pointer-events: none; }
@@ -54,5 +66,14 @@
   @keyframes down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
   @keyframes stream { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes along-in { from { translate: -50%; } to { translate: 0; } }
-  @keyframes out { from { translate: -12.5%; } to { translate: 0; } }
+  @keyframes out { from { translate: calc(-100% / 12); } to { translate: 0; } }
+
+  @media (max-width: 599px) {
+    .on .staging { animation-name: across-in; }
+    .on .raw, .on .clean { animation-name: pour; }
+    .on .raw i { animation: drop calc(var(--s) / 5) linear infinite; }
+    .on .clean i { animation: settle 600ms linear infinite; }
+  }
+  @keyframes drop { from { translate: 0 -50%; } to { translate: 0; } }
+  @keyframes settle { from { translate: 0 calc(-100% / 12); } to { translate: 0; } }
 }
