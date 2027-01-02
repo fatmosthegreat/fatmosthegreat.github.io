@@ -5,7 +5,7 @@ I leave things working a little better than I found them.
 This is the source for my portfolio at **[amos-ng.com](https://amos-ng.com)**: a short look at the work I've done in cloud, distributed systems and data pipelines, told as stories about the decisions behind it.
 
 ## Inside
-- **Modernising a legacy system**: integrating many data sources onto Oracle Cloud for a proof of concept (Oracle, 2022)
+- **Making tech make sense**: integrating many data sources onto Oracle Cloud for a proof of concept (Oracle, 2022–2023)
 - **Teaching a farm to talk**: an IoT telemetry and control system for research greenhouses on Azure (Republic Polytechnic, 2023)
 - **Getting decoys to compare notes**: honeypots on AWS that learn from each other's attacks without sharing their logs (2026)
 - **Don't give them another screen**: a hackathon prototype that cues a busy preschool teacher on the wrist (HackRift, 2026). [Watch the video](https://www.youtube.com/watch?v=UH0OkfFuR4E) or [try the demo](https://meerkat-lemon.vercel.app/)

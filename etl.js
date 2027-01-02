@@ -29,22 +29,6 @@ const weave = () => {
   });
 };
 
-// Types each draft, after deleting the one before it.
-/** @param {HTMLElement} box @param {string[]} drafts */
-const type = async (box, drafts) => {
-  for (const draft of drafts) {
-    while (box.textContent) {
-      box.textContent = box.textContent.slice(0, -1);
-      await wait(15);
-    }
-    for (const letter of draft) {
-      box.textContent += letter;
-      await wait(48);
-    }
-    await wait(650);
-  }
-};
-
 // Characters flip like an old airport board until they land on the tidy date.
 /** @param {HTMLElement} chip @param {string} date */
 const flip = async (chip, date) => {
@@ -64,15 +48,6 @@ const pass = async (chip, date) => {
   chip.classList.add("landed");
 };
 
-// Both seats on the call hold the same drawing. The new supervisor's fills in with the scrolling, and stays filled.
-find(".theirs").innerHTML = find(".mine").innerHTML;
-const theirs = find(".theirs");
-const pieces = all(".theirs .pc");
-const explain = () => {
-  const told = (innerHeight * 0.78 - theirs.getBoundingClientRect().top) / (innerHeight * 0.42);
-  pieces.slice(0, Math.max(0, told * pieces.length)).forEach((piece) => piece.classList.add("in"));
-};
-
 const load = async () => {
   const chips = all(".elt .chip").map((chip) => ({ chip, date: chip.textContent }));
   chips.forEach(({ chip }) => (chip.textContent = chip.dataset.raw ?? ""));
@@ -84,18 +59,20 @@ const load = async () => {
   }
 };
 
-/** @param {string} scene @param {string[]} drafts */
-const typeIn = async (scene, drafts) => {
-  const box = find(`${scene} .caret`);
+// The question types itself out.
+const ask = async () => {
+  const box = find(".again .caret");
+  const question = box.textContent;
   box.textContent = "";
-  await reached(find(scene));
-  await type(box, drafts);
+  await reached(find(".again"));
+  for (const letter of question) {
+    box.textContent += letter;
+    await wait(48);
+  }
 };
 
 if (moving) {
   onScroll(weave);
-  onScroll(explain);
   void load();
-  void typeIn(".compose", ["Can you help me", "Hi, do you have a minute?", "Hi! Hope you're well. Whenever you're free, could I…"]);
-  void typeIn(".again", ["Is this the format we need?"]);
+  void ask();
 }

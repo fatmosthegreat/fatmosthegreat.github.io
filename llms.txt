@@ -10,7 +10,7 @@
 
 ## Work
 
-- [Modernising a legacy system](https://amos-ng.com/etl): Oracle Cloud proof of concept, data integration (Oracle, 2022)
+- [Making tech make sense](https://amos-ng.com/etl): Oracle Cloud proof of concept, data integration (Oracle, 2022–2023)
 - [Teaching a farm to talk](https://amos-ng.com/farm): IoT telemetry and control platform for research greenhouses on Azure (Republic Polytechnic, 2023)
 - [Getting decoys to compare notes](https://amos-ng.com/honeypot): honeypots and federated learning across three simulated organisations on AWS (2026)
 - [Don't give them another screen](https://amos-ng.com/meerkat): a hackathon prototype that cues a busy preschool teacher on the wrist (HackRift, 2026)
@@ -31,12 +31,12 @@
 
 ---
 
-## Case study: Modernising a legacy system
+## Case study: Making tech make sense
 
 An internship at Oracle: an exam, a PoC, and learning how to talk to people.
 
 - Role: Solutions Engineering Intern, Oracle
-- When: 2022
+- When: 2022–2023
 - Tools: Oracle Cloud Infrastructure (OCI), Oracle Data Integrator (ODI)
 
 In 2022 I joined Oracle as an intern, the newest person in the room, and the first thing they gave me was an exam.
@@ -49,31 +49,17 @@ Read it. Forget it. Read it again.
 
 Passed.
 
-What I learnt: Fundamentals come first. Knowing the platform properly is what lets you talk about it with confidence.
+### Nothing agreed on what day it was.
 
-### Nobody tests you on the next part.
-
-I knew what a subnet was. What I didn't know was how people in a big company ask each other for things.
-
-There's a way to share an idea, give an update or ask for help without sounding lost. I picked it up as I went.
-
-What I learnt: How you share an idea decides whether it moves forward.
-
-### Meanwhile, nothing agreed on what day it was.
-
-The challenge was to show how an old system could be modernised, and we were building a PoC to prove it. My part was the data, which came from several places, each with its own format.
+There was an old system that didn't have a mobile app, and we were building a PoC to show what it could be like on a phone. My part was the data behind it, which came from several places, each with its own format.
 
 I got every date into day, month, year before it went in. It was very satisfying, and I never stopped to ask whether it was what the project needed.
 
 Hold that thought.
 
-### Then my supervisor was transferred.
+### Then someone new joined our team.
 
-We were halfway through. The new one was overseas, so we met over Zoom, two people looking at the same project, and only one of us had seen it before.
-
-So I started from the beginning: what we were building, why, and every decision we'd made so far. By the end, we were both seeing the same project.
-
-What I learnt: People do their best work when they can see the whole picture, and it's worth being patient to get everyone there.
+We were halfway through, and they were overseas, so we met over Zoom. I started from the beginning: what we were building, why, and every decision we'd made so far. By the end, we were both seeing the same project.
 
 ### On demo day, it was my turn to talk.
 
