@@ -40,6 +40,12 @@
 .scene::after { content: ""; position: absolute; inset: 45% 0 0; z-index: 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 82%, transparent) 55%, var(--bg) 92%); pointer-events: none; }
 .scene p { z-index: 1; }
 
+/* On a phone the words cover more of the drawing, so it fades sooner and further behind them. */
+@media (max-width: 599px) {
+  .scene::after { inset: 32% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 30%, transparent) 18%, color-mix(in srgb, var(--bg) 92%, transparent) 40%, var(--bg) 58%); }
+  .scene svg.room { height: calc(100% - var(--foot) - 112px); } /* the door stays clear of them */
+}
+
 @media (min-width: 600px) { #work { --hair: 0.3; } }
 @media (min-width: 1100px) {
   #work { --hair: 0.24; }
