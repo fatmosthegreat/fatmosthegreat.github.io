@@ -5,10 +5,10 @@ import { all, clamp, find, moving, onScroll, reached, wait } from "./story.js";
 const terms = ["regions", "compartments", "subnets", "fault domains", "object storage", "route tables", "availability domains", "IAM policies", "block volumes", "security lists", "tenancy", "compute shapes", "load balancers", "internet gateways", "virtual cloud networks"];
 const wall = find(".wall");
 const words = Math.ceil((Math.max(screen.width, screen.height) * 1.7 + 400) / 125);
-const rows = Array.from({ length: 10 }, (_, r) => {
+const rows = Array.from(Array(10).keys(), (r) => {
   const row = document.createElement("div");
   row.className = "row";
-  row.append(...Array.from({ length: words }, (_, w) => {
+  row.append(...Array.from(Array(words).keys(), (w) => {
     const word = document.createElement("i");
     word.textContent = terms[(w * 4 + r * 7) % terms.length] ?? "";
     return word;

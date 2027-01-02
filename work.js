@@ -32,7 +32,7 @@ const step = (by) => show((current + by + cards.length) % cards.length);
 steps.forEach((button, i) => button.addEventListener("click", () => step(i ? 1 : -1)));
 addEventListener("keydown", ({ key }) => {
   const by = { ArrowLeft: -1, ArrowRight: 1 }[key];
-  if (by && seen && steps[0]?.checkVisibility()) step(by);
+  if (by !== undefined && seen && steps[0]?.checkVisibility() === true) step(by);
 });
 
 // Each starts from its beginning when the screen arrives. It holds still until the screen has settled, and again as it leaves:

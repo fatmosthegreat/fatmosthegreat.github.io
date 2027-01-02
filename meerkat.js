@@ -54,7 +54,7 @@ const scrub = () => {
 /** @param {HTMLVideoElement} clip */
 const roll = (clip) => new IntersectionObserver((seen) => {
   clip.controls = false;
-  if (seen.at(-1)?.isIntersecting) clip.play().catch(() => { clip.controls = clip.paused; });
+  if (seen.at(-1)?.isIntersecting === true) clip.play().catch(() => { clip.controls = clip.paused; });
   else clip.pause();
 }, { threshold: 0.35 }).observe(clip);
 

@@ -24,7 +24,7 @@ const paint = async (part, { number, pattern, face, socks, ...colours }) => {
 
 const race = async () => {
   const horse = order[races % order.length];
-  if (!horse || !(sign instanceof HTMLElement) || sign.dataset.race) return;
+  if (!horse || !(sign instanceof HTMLElement) || sign.dataset.race !== undefined) return;
   races += 1;
   const { name, won, ...looks } = horse;
   sign.querySelectorAll(".entry span").forEach((word, i) => { word.textContent = [name, won][i] ?? ""; });

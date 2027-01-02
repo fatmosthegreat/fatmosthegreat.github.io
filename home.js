@@ -3,11 +3,11 @@
 {
   // These stories once lived at hash links here; send old links to their own pages.
   const moved = new Map([["#farming", "/farm"], ["#legacy", "/etl"]]).get(location.hash);
-  if (moved) location.replace(moved);
+  if (moved !== undefined) location.replace(moved);
 
   // The arrival plays once in a tab, and again on a refresh. Anyone coming back from an article finds everything in place.
   const refreshed = performance.getEntriesByType("navigation").some((entry) => entry instanceof PerformanceNavigationTiming && entry.type === "reload");
-  document.documentElement.classList.toggle("new", refreshed || !sessionStorage.getItem("met"));
+  document.documentElement.classList.toggle("new", refreshed || sessionStorage.getItem("met") === null);
   sessionStorage.setItem("met", "yes");
 
   // A refresh always lands on home, even from the work screen.
@@ -24,7 +24,7 @@
   };
   const { connection } = /** @type {Navigator & { connection?: { saveData: boolean } }} */ (navigator);
   addEventListener("load", () => {
-    if (connection?.saveData) return;
+    if (connection?.saveData === true) return;
     for (const card of document.querySelectorAll(".card")) warm(card.getAttribute("href") ?? "/").catch(() => undefined); // offline: no harm done
   });
 
