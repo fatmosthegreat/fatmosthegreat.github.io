@@ -47,7 +47,9 @@
 .card, .card i { transition: border-color 300ms, background-color 300ms, color 300ms, box-shadow 300ms; }
 [data-theme="light"] .card.up { background: var(--accent); border-color: var(--accent); box-shadow: none; }
 [data-theme="light"] .card.up small { color: inherit; }
-[data-theme="light"] .card.up i { background: var(--fg); color: var(--bg); }
+[data-theme="light"] .card i { background: var(--accent); color: var(--fg); }
+[data-theme="light"] .card.up i { background: #fff; }
+[data-theme="light"] .go { border: 1px solid var(--line); background: #fff; color: var(--fg); }
 
 /* Oracle: a flood of dates, no two columns alike, falls into staging and marches out in one format.
    The dates are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */
