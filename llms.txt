@@ -187,7 +187,7 @@ That's the idea, and this is the system I designed for it on AWS.
 - Between VPCs, over AWS PrivateLink: only model weights go out, and the shared model comes back
 - Coordinator, in a separate VPC: aggregator (Flower on Amazon ECS) → shared model, sent back to everyone
 
-All traffic stays off the public internet. Because each site talks to the coordinator over a private link, their internal networks stay completely locked down.
+Model updates stay off the public internet. Because each site talks to the coordinator over a private link, their internal networks stay closed to everyone else.
 
 ### “Won't training an AI model be too troublesome?”
 
