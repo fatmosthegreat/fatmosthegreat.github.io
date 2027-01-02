@@ -75,6 +75,7 @@ main, #work { scroll-snap-align: start; scroll-snap-stop: always; }
 .new :is(.spec, .lede, .sign) { animation: write 900ms ease-out backwards; --veil: linear-gradient(#000 33%, transparent 66%) 0 / 100% 300%; }
 .new .lede { animation-duration: 1200ms; animation-delay: 450ms; }
 .new .sign { animation-duration: 1300ms; animation-delay: 1300ms; --veil: linear-gradient(90deg, #000 33%, transparent 66%) 0 / 300% 100%; }
+.new .opener { animation: appear 600ms 2500ms backwards; }
 .new .down { animation: appear 600ms 2500ms backwards, breathe 1800ms 3100ms ease-in-out infinite alternate; }
 @keyframes write { from { mask: var(--veil); mask-position: 100% 100%; } to { mask: var(--veil); mask-position: 0 0; } }
 @keyframes appear { from { opacity: 0; } to { opacity: 0.3; } }

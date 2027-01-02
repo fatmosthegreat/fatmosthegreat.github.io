@@ -34,6 +34,17 @@ html { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / 0.5) transparen
 [data-menu="open"] .sheet { translate: var(--menu-w); background: color-mix(in srgb, var(--bg, var(--burrow)), var(--pop) var(--lift, 2.6%)); }
 .sheet > * { opacity: var(--dim, 1); }
 
+/* For anyone who would not think to swipe, and for a keyboard. It rides along with the page, and there it closes the menu again. */
+.opener { display: none; }
+[data-menu] .opener {
+  position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); left: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; background: none; color: var(--muted, var(--menu-muted)); cursor: pointer; transition: translate var(--pace) var(--menu-ease);
+}
+[data-menu="open"] .opener { translate: var(--menu-w); }
+.opener::before { content: ""; width: 20px; height: 16px; border: 1.5px solid; border-radius: 4px; background: linear-gradient(currentcolor, currentcolor) 5px 0 / 1.5px 100% no-repeat; }
+.opener:focus-visible { outline: 2px solid; outline-offset: -4px; border-radius: 8px; }
+@media (max-width: 999px) { .home { margin-left: 36px; } }
+
 /* An empty pane over the page, whose shadow fills the corners to round them. */
 [data-menu] body::after { content: ""; position: fixed; inset: -1px; z-index: 2; clip-path: inset(0); pointer-events: none; border: 1px solid transparent; box-shadow: 0 0 0 36px var(--menu-bg); }
 [data-menu="open"] body::after {
@@ -127,12 +138,13 @@ html:has(.poured) { --menu-bg: var(--flood); transition: --menu-bg 80ms 160ms; }
   .ln:hover { color: var(--ink, var(--accent)); background-size: 100% 1px; background-position: 0 100%; }
   .ln:hover .g { width: 1em; margin-left: 0.2em; opacity: 1; translate: 0; }
   .menu :is(.icon, p a):hover { color: var(--pop); }
+  .opener:hover { color: var(--fg, var(--pop)); }
   .list:has(.ln:hover) .ln:not(:hover) { opacity: 0.42; }
 }
 /* A finger gets its answer at once: the next page would cut any animation short. */
 @media (any-hover: none) { .ln { transition: none; } }
 @media (min-width: 900px) { :root { --peek: min(10vw, 140px); } .menu { padding-left: 40px; } }
-@media (prefers-reduced-motion: reduce) { .sheet, .sheet > *, body::after, .menu, .menu *, .ln { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet > *, .opener, body::after, .menu, .menu *, .ln { transition: none !important; animation: none !important; } }
 
 /* From one page to another: one fades out, then the other in. The row of cards sinks a little as it goes, and rises as it comes back. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: page; } }

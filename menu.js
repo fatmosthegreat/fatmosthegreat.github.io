@@ -11,6 +11,7 @@ if (!document.getElementById("menu")) {
 document.querySelector(`#menu a[href="${location.pathname}"]`)?.setAttribute("aria-current", "page");
 
 const root = document.documentElement;
+const opener = document.querySelector(".opener");
 const text = document.querySelector(".lede, .col, .in");
 /** @type {Menu} */
 let menu = { kind: "closed" };
@@ -25,6 +26,7 @@ const show = (next) => {
   root.dataset.menu = next.kind;
   if (next.kind === "parting") root.style.setProperty("--parted", `${next.by}px`);
   document.querySelector(".sheet")?.toggleAttribute("inert", next.kind === "open");
+  opener?.setAttribute("aria-expanded", String(next.kind === "open"));
 };
 const close = () => show({ kind: "closed" });
 close();
@@ -88,7 +90,15 @@ document.addEventListener("visibilitychange", () => {
   flood(null);
 });
 
+// A mouse on its way to the button may have opened the menu already. While the button is still sliding, a press means "open" all the same.
+/** @param {Event} event */
+const opens = (event) => hit(event, ".opener") !== null && (menu.kind !== "open" || (opener?.getAnimations().length ?? 0) > 0);
+
 addEventListener("click", (event) => {
+  if (opens(event)) {
+    show({ kind: "open" });
+    return;
+  }
   if (hit(event, "[aria-current]")) event.preventDefault();
   else if (hit(event, "#menu") && !hit(event, '[href="/#work"]')) return; // from home that only moves down the page
   close();
