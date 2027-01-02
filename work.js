@@ -1,5 +1,5 @@
 // @ts-check
-// Shows the drawing that belongs to the card in view, or the card under the cursor where all four fit. work.css draws them.
+// Shows the drawing that belongs to the card in view. Where all four fit, the arrows and the cursor choose it. work.css draws them.
 
 const work = document.querySelector("#work");
 const row = document.querySelector(".cards");
@@ -12,6 +12,7 @@ let current = 0;
 const show = (next) => {
   current = next;
   scenes.forEach((scene, i) => scene.classList.toggle("on", seen && i === current));
+  cards.forEach((card, i) => card.classList.toggle("up", i === current));
 };
 
 row?.addEventListener("scroll", () => {
@@ -26,6 +27,16 @@ const point = ({ target }) => {
 };
 row?.addEventListener("pointerover", point);
 row?.addEventListener("focusin", point);
+
+// The arrows beside the drawing, or on the keyboard, go round all four.
+const steps = [...document.querySelectorAll(".step")];
+/** @param {number} by */
+const step = (by) => show((current + by + cards.length) % cards.length);
+steps.forEach((button, i) => button.addEventListener("click", () => step(i ? 1 : -1)));
+addEventListener("keydown", ({ key }) => {
+  const by = { ArrowLeft: -1, ArrowRight: 1 }[key];
+  if (by && seen && steps[0]?.checkVisibility()) step(by);
+});
 
 // Each starts from its beginning when the screen arrives. It holds still until the screen has settled, and again as it leaves:
 // a drawing that moves during a swipe makes the browser snap back.
