@@ -9,11 +9,9 @@
 .lit { stroke: var(--fg); stroke-width: 1.5; }
 .sensor { stroke-width: 3; stroke-linecap: round; }
 
-/* The drawing opens its story, wherever it is tapped, so it is framed like a card and has the same arrow. */
-.scene p { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; text-wrap: balance; }
-.go { transition: translate 300ms var(--ease); }
+/* The drawing opens its story, wherever it is tapped, so it is framed like a card. */
+.scene p { margin-top: 20px; text-wrap: balance; }
 .scene:is(:hover, :active, :focus-visible) { border-color: var(--muted); }
-.scene:is(:hover, :active, :focus-visible) .go { translate: 4px; }
 .card i { position: relative; }
 .card i::after { content: ""; position: absolute; inset: -14px -16px; } /* easier to hit */
 
@@ -39,7 +37,6 @@
 [data-theme="light"] .card.up small { color: inherit; }
 [data-theme="light"] .card i { background: var(--accent); color: var(--fg); }
 [data-theme="light"] .card.up i { background: #fff; }
-[data-theme="light"] .go { border: 1px solid var(--line); background: #fff; color: var(--fg); }
 
 /* Oracle: a flood of dates, no two columns alike, falls into staging and marches out in one format.
    The dates are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */

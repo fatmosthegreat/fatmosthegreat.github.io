@@ -45,7 +45,7 @@ main, #work { scroll-snap-align: start; scroll-snap-stop: always; }
 }
 .card strong { display: block; font-weight: 500; margin-bottom: 4px; }
 .card small { display: block; font-size: 13px; color: var(--muted); }
-.card i, .go { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--fg); color: var(--bg); font-style: normal; }
+.card i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--fg); color: var(--bg); font-style: normal; }
 
 @media (min-width: 900px) {
   :root { --gap: 2.75rem; --size: 22px; }
