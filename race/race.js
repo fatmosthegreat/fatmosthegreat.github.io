@@ -35,6 +35,9 @@ const race = async () => {
   sign.dataset.walk = horse.walk;
   sign.dataset.race = "go";
 };
-const end = () => sign?.removeAttribute("data-race");
+const end = () => {
+  sign?.removeAttribute("data-race");
+  sign?.classList.add("raced"); // style.css: a glimmer through the name, the first time only
+};
 document.querySelector(".line")?.addEventListener("click", () => void race().catch(end)); // offline, the line goes back up
 addEventListener("animationend", ({ animationName }) => animationName === "run" && end());
