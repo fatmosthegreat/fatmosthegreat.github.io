@@ -40,7 +40,6 @@ def foot(ph,duty,front,back,lift,fold):
         u=ph/duty;return front+(back-front)*u,0,math.radians(52-22*math.sin(math.pi*u)+ (30*max(0,u-.8)/.2))
     u=(ph-duty)/(1-duty);x=back+(front-back)*ss(u)**.9
     y=lift*math.sin(math.pi*u**.75)
-    a=82-fold*math.sin(math.pi*min(1,u*1.15))**1 if u<.87 else 82
     a=math.radians(82+ -30*ss(u)) + math.radians(fold)*math.sin(math.pi*u**.7)
     return x,y,a
 def mix(a,b,k):return tuple(x+(y-x)*k if isinstance(x,(int,float)) else mix(x,y,k) for x,y in zip(a,b))
@@ -105,7 +104,7 @@ def horse(t,g,ride=None):
       f'<path class="coat" d="{torso}{neck}{head}"/>'+lg[2]+lg[3]+
       f'<path class="coat" d="{ear(0)}"/><path class="shine" d="{sheen}"/><path class="tips" d="{muz}{eart}"/><path class="points" d="{mane}{fore}"/><path class="blaze" d="{bl}"/><path class="star" stroke-width="6" stroke-linecap="round" d="M{P(HD((24,4)))}h0"/>'
       f'<path class="cloth" d="{cloth}"/>{number}'
-      f'<path stroke="#140D0B" stroke-width="5" stroke-linecap="round" d="M{P(e)}h0"/><path class="nostril" stroke-width="3.500" stroke-linecap="round" d="M{P(n)}h0"/>'.replace('3.500','3.5')+jk)
+      f'<path stroke="#140D0B" stroke-width="5" stroke-linecap="round" d="M{P(e)}h0"/><path class="nostril" stroke-width="3.5" stroke-linecap="round" d="M{P(n)}h0"/>'+jk)
 PANT,PANT2,BOOT,SKIN='#F4F2EE','#B9BABD','#1D1D20','#E9B58C'
 # poses, in the horse's space: hip, shoulder, hand, head, foot, how hard he pushes
 POSE=dict(
