@@ -29,10 +29,11 @@
   --bg: color-mix(in oklab, var(--accent) 26%, #fff); --line: color-mix(in oklab, var(--accent) 62%, #fff); --muted: color-mix(in oklab, var(--accent) 70%, #555);
   --fg: color-mix(in oklab, var(--accent) 55%, #222); --mark: oklch(from var(--accent) calc(l - 0.2) calc(c + 0.05) h); background: var(--bg);
 }
-/* A deeper yellow is brown, so the honeypot keeps its bright one and fills the middle with it.
+/* A deeper yellow is brown, so the honeypot keeps its bright one and has a sun in the middle, inside the ring that fills.
    Each ring ends up whole: pale where it had a piece already, bright where it learnt. */
 [data-theme="light"] .scene:has(.pooled) { --bg: #FFF6DC; --line: #E6CF8E; --muted: #8C7A4E; --drawn: #F0CF7C; --mark: #FFAA00; }
-[data-theme="light"] .pooled { fill: color-mix(in oklab, var(--accent) 65%, var(--bg)); stroke-width: calc(8 * var(--hair)); }
+[data-theme="light"] .core { fill: var(--accent); }
+[data-theme="light"] .pooled { stroke-width: calc(6 * var(--hair)); }
 [data-theme="light"] :is(.own, .sent) { stroke-width: calc(3.5 * var(--hair)); }
 [data-theme="light"] :is(.back, .learnt) { stroke-width: calc(5 * var(--hair)); }
 [data-theme="light"] .scene p { color: #4A463E; }
@@ -97,6 +98,7 @@
 
 /* Honeypot: every ring starts with a piece of the picture. They send it in, the middle one fills, and all of them end up whole. */
 .sent, .pulse { opacity: 0; }
+.core { stroke: none; } /* only light mode colours it in */
 
 /* Meerkat: a preschool from above. Children are dots and adults are rings. One child stays by the door too long, the teacher feels
    it on her wrist, and walks over. The rest carry on. */
@@ -157,7 +159,9 @@
   .scene .learnt { animation: learn calc(7s * var(--pace)) 1300ms infinite backwards; }
   @keyframes give { 0%, 5.9% { opacity: 0; stroke-dashoffset: 7; } 6% { opacity: 1; stroke-dashoffset: 7; } 26% { opacity: 1; stroke-dashoffset: -90; } 27%, 100% { opacity: 0; stroke-dashoffset: -90; } }
   @keyframes take { 0%, 44% { opacity: 0; stroke-dashoffset: -90; } 45% { opacity: 1; stroke-dashoffset: -90; } 65% { opacity: 1; stroke-dashoffset: 7; } 66%, 100% { opacity: 0; stroke-dashoffset: 7; } }
-  @keyframes pool { 0%, 14% { stroke-dasharray: 0 1; fill-opacity: 0; opacity: 0; } 14.1% { opacity: 1; } 40%, 94% { stroke-dasharray: 1 0; fill-opacity: 1; opacity: 1; } 100% { stroke-dasharray: 1 0; opacity: 0; } }
+  @keyframes pool { 0%, 14% { stroke-dasharray: 0 1; opacity: 0; } 14.1% { opacity: 1; } 40%, 94% { stroke-dasharray: 1 0; opacity: 1; } 100% { stroke-dasharray: 1 0; opacity: 0; } }
+  .scene .core { animation: shine calc(7s * var(--pace)) 1300ms infinite backwards; }
+  @keyframes shine { 0%, 14% { opacity: 0; } 40%, 94% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes learn { 0%, 56% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
 
   .scene .roam { animation: across var(--d) ease-in-out infinite alternate; animation-name: across, along; animation-duration: calc(var(--s) * var(--pace)), calc(var(--s) * var(--pace) * 1.37); }
