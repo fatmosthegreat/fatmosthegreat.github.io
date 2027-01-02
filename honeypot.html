@@ -128,9 +128,7 @@
   .cross { position: relative; display: grid; grid-template-columns: 1fr 1fr; font-size: var(--small); }
   .cross .pipe { --c: var(--honey); color: var(--honey-ink); height: 104px; align-items: flex-start; padding-top: 8px; padding-left: calc(24px + 12px); } .cross .pipe::before { left: 24px; width: 2px; } .cross .pipe i { left: 21px; --go: translateY(104px); }
   .pipe.up i, .flow .pipe.back i { top: auto; bottom: -4px; } .cross .pipe.up i { --go: translateY(-104px); } .pipe.back i { --go: translateY(-38px); }
-  .node, .pipe { transition: opacity 600ms ease calc(var(--k) * 230ms), transform 700ms var(--out) calc(var(--k) * 230ms); }
-  .js .arch:not(.on) .node { opacity: 0; transform: translateY(8px); } .js .arch:not(.on) .pipe { opacity: 0; }
-  .arch.on .pipe i { animation: send 5.4s linear calc(2.4s + var(--k) * 520ms) infinite; }
+  .pipe i { animation: send 5.4s linear calc(var(--k) * 520ms) infinite; }
   @keyframes send { 0% { opacity: 0; transform: none; } 2% { opacity: 1; } 12% { opacity: 1; transform: var(--go); } 14%, 100% { opacity: 0; transform: var(--go); } }
   @media (min-width: 700px) {
     .flow { display: grid; grid-template-columns: 1fr 76px 1fr 76px 1fr; align-items: center; } .flow.pair { grid-template-columns: 1fr 130px 1fr; }
@@ -267,13 +265,13 @@
         </div>
       </div></figure>
       <p>That's the idea, and this is the system I designed for it on AWS.</p>
-      <figure role="img" aria-label="In each of three organisations, a honeypot on Amazon ECS sends logs to processing on AWS Lambda, which sends features to local training on AWS Fargate. Each organisation has its own VPC. Only model weights leave, crossing over AWS PrivateLink to the coordinator's separate VPC, where they reach an aggregator on Amazon ECS. The shared model comes back to every organisation."><div class="arch" data-at="0.7" data-loop>
+      <figure role="img" aria-label="In each of three organisations, a honeypot on Amazon ECS sends logs to processing on AWS Lambda, which sends features to local training on AWS Fargate. Each organisation has its own VPC. Only model weights leave, crossing over AWS PrivateLink to the coordinator's separate VPC, where they reach an aggregator on Amazon ECS. The shared model comes back to every organisation."><div class="arch" data-loop>
         <div class="zone"><p>Each organisation, in its own VPC. Three in all.</p><div class="flow">
-          <div class="node" style="--k:0"><b>Honeypot</b><span>Amazon ECS</span></div><div class="pipe " style="--k:1"><i></i><span>Logs</span></div><div class="node" style="--k:2"><b>Log processing</b><span>AWS Lambda</span></div><div class="pipe " style="--k:3"><i></i><span>Features</span></div><div class="node" style="--k:4"><b>Local training</b><span>AWS Fargate</span></div>
+          <div class="node"><b>Honeypot</b><span>Amazon ECS</span></div><div class="pipe " style="--k:1"><i></i><span>Logs</span></div><div class="node"><b>Log processing</b><span>AWS Lambda</span></div><div class="pipe " style="--k:3"><i></i><span>Features</span></div><div class="node"><b>Local training</b><span>AWS Fargate</span></div>
         </div></div>
         <div class="cross"><div class="pipe up" style="--k:8"><i></i><span>Shared model</span></div><div class="pipe down" style="--k:5"><i></i><span>Model weights only</span></div><p class="tunnel">VPC to VPC, over AWS PrivateLink</p></div>
         <div class="zone"><p>Coordinator, in a separate VPC</p><div class="flow pair">
-          <div class="node" style="--k:7"><b>Shared model</b><span>Sent back to everyone</span></div><div class="pipe back" style="--k:6"><i></i><span>Combined</span></div><div class="node" style="--k:6"><b>Aggregator</b><span>Flower on Amazon ECS</span></div>
+          <div class="node"><b>Shared model</b><span>Sent back to everyone</span></div><div class="pipe back" style="--k:6"><i></i><span>Combined</span></div><div class="node"><b>Aggregator</b><span>Flower on Amazon ECS</span></div>
         </div></div>
       </div></figure>
       <p>Model updates stay off the public internet. Because each site talks to the coordinator over a private link, their internal networks stay closed to everyone else.</p>
