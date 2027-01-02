@@ -1,9 +1,10 @@
 // @ts-check
-// Shows the drawing that belongs to the card in view. Where all four fit, the arrows and the cursor choose it. work.css draws them.
+// Shows the drawing that belongs to the card in view. On a tablet or a desktop a press on a card brings up its drawing, and the
+// arrow on the card or the drawing itself opens the story. On a phone the whole card opens it. work.css draws them.
 
 const work = document.querySelector("#work");
 const row = document.querySelector(".cards");
-const cards = [...document.querySelectorAll(".card")];
+const cards = [...document.querySelectorAll(".card")].filter((card) => card instanceof HTMLElement);
 const scenes = [...document.querySelectorAll(".scene")];
 let seen = false;
 let current = 0;
@@ -20,9 +21,20 @@ row?.addEventListener("scroll", () => {
   if (room > 0) show(Math.round((row.scrollLeft / room) * (cards.length - 1)));
 }, { passive: true });
 
+/** @param {number} i */
+const pick = (i) => {
+  show(i);
+  if (row) row.scrollTo({ left: ((row.scrollWidth - row.clientWidth) * i) / (cards.length - 1), behavior: "smooth" });
+};
+const roomy = matchMedia("(min-width: 600px) and (min-height: 600px)"); // as in work.css
 for (const [i, card] of cards.entries()) {
-  card.addEventListener("pointerover", () => show(i));
   card.addEventListener("focusin", () => show(i));
+  card.addEventListener("click", (event) => {
+    const fromKeyboard = event.detail === 0;
+    if (!roomy.matches || fromKeyboard || (event.target instanceof Element && event.target.closest("i"))) return;
+    event.preventDefault();
+    pick(i);
+  });
 }
 
 // The arrows beside the drawing, or on the keyboard, go round all four.

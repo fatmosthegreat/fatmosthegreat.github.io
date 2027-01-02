@@ -54,7 +54,7 @@
 
   // Coming back from a story finds the cards again, even where the browser forgot the place.
   addEventListener("click", ({ target }) => {
-    if (target instanceof Element && target.closest(".card")) history.replaceState(null, "", "#work");
+    if (target instanceof Element && target.closest(".card, .scene")) history.replaceState(null, "", "#work");
   });
   addEventListener("DOMContentLoaded", () => {
     if (location.hash === "#work") document.querySelector("#work")?.scrollIntoView({ behavior: "instant" });

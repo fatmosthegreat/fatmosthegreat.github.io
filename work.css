@@ -4,28 +4,50 @@
 .scene { position: relative; isolation: isolate; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 200ms; color: var(--muted); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .scene.on { visibility: visible; opacity: 1; transition: none; }
 .scene svg { display: block; width: min(100%, 44vh); margin-inline: auto; overflow: visible; fill: none; stroke: var(--line); stroke-width: 1; }
-.scene p { margin-top: 28px; }
+.scene p { margin-top: 28px; text-wrap: balance; }
 .scene::before { content: ""; position: absolute; z-index: -1; inset: -8px; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1px) 0 0 / 16px 16px; opacity: 0; }
 .scene b { color: var(--fg); font-weight: 400; }
 .lit { stroke: var(--fg); stroke-width: 1.5; }
 .sensor { stroke-width: 3; stroke-linecap: round; }
 
-/* On a desktop, where all four cards fit: larger drawings, an arrow either side, and the card whose drawing is up wears its own colour. */
-.step { display: none; }
-@media (min-width: 1100px) {
-  .scenes { --w: min(440px, 56vh); grid-template-columns: 48px var(--w) 48px; column-gap: 72px; }
-  .scene { grid-area: 1 / 2; }
+/* On a phone the card is what opens a story, and the drawing only goes with it. */
+.scene { text-decoration: none; }
+.step, .scene .go { display: none; }
+@media not ((min-width: 600px) and (min-height: 600px)) { .scene { pointer-events: none; } }
+
+/* On a tablet or a desktop a press on a card brings up its drawing. The drawing opens the story, so it is framed like a card and has
+   the same arrow. The card whose drawing is up wears its own colour. */
+@media (min-width: 600px) and (min-height: 600px) {
+  .scenes { --w: min(440px, 46vh); }
+  .scene { padding: 28px 28px 20px; border: 1px solid var(--line); border-radius: 26px; transition: opacity 200ms, visibility 200ms, border-color 300ms; }
+  .scene.on { transition: border-color 300ms; }
+  .scene::before { inset: 0; border-radius: inherit; }
   .scene svg { width: 100%; }
+  .scene p { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+  .scene .go { display: grid; transition: translate 300ms var(--ease); }
+  .scene:is(:hover, :active, :focus-visible) { border-color: var(--muted); }
+  .scene:is(:hover, :active, :focus-visible) .go { translate: 4px; }
+  .card i { position: relative; }
+  .card i::after { content: ""; position: absolute; inset: -14px -16px; } /* easier to hit */
+  .card.up { border-color: var(--accent); box-shadow: inset 0 0 40px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .card.up i { background: var(--accent); color: #1B1A18; }
+}
+
+@media (min-width: 1100px) and (max-width: 1230px) { .card small { font-size: 12px; } } /* four fit, but only just */
+/* Where all four cards fit, an arrow either side. */
+@media (min-width: 1100px) {
+  .scenes { grid-template-columns: 48px calc(var(--w) + 58px) 48px; column-gap: 56px; }
+  .scene { grid-area: 1 / 2; }
   .step { grid-area: 1 / 1; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color 200ms, border-color 200ms; }
   .step + .step { grid-column: 3; }
   .step:is(:hover, :focus-visible) { color: var(--fg); border-color: currentColor; }
-  .card, .card i { transition: border-color 300ms, background-color 300ms, color 300ms, box-shadow 300ms; }
-  .card.up { border-color: var(--accent); box-shadow: inset 0 0 40px color-mix(in srgb, var(--accent) 16%, transparent); }
-  .card.up i { background: var(--accent); color: #1B1A18; }
-  [data-theme="light"] .card.up { background: var(--accent); box-shadow: none; }
-  [data-theme="light"] .card.up small { color: inherit; }
-  [data-theme="light"] .card.up i { background: var(--fg); color: var(--bg); }
 }
+
+/* In light mode the card whose drawing is up is filled with its colour, on a phone too. */
+.card, .card i { transition: border-color 300ms, background-color 300ms, color 300ms, box-shadow 300ms; }
+[data-theme="light"] .card.up { background: var(--accent); border-color: var(--accent); box-shadow: none; }
+[data-theme="light"] .card.up small { color: inherit; }
+[data-theme="light"] .card.up i { background: var(--fg); color: var(--bg); }
 
 /* Oracle: a flood of dates, no two columns alike, falls into staging and marches out in one format.
    The dates are drawn as CSS content: an iPhone takes them for phone numbers in the page itself. */
