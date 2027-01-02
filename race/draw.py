@@ -135,7 +135,7 @@ def rider(p,t,g,body,HD):
     band=pa('tops',cap(kn,7.4,mix(kn,ft,.2),7))
     spots=pa('spots',''.join(cap(q,5.6,add(q,(.1,0)),5.6) for q in(mix(wa,sh,k) for k in(.06,.5,.94))))
     lean=math.atan2(sh[1]-wa[1],sh[0]-wa[0]);edge_of=lambda k,out:P(add(mix(wa,sh,k),rot((0,out),lean)))
-    pattern=spots+f'<path class="hoop" d="M{edge_of(.5,13.5)}L{edge_of(.5,-13.5)}"/><path class="sash" d="M{edge_of(.9,8)}L{edge_of(.1,-7)}"/>'
+    pattern=spots+f'<path class="belt" d="M{edge_of(.75,13.5)}Q{edge_of(.12,0)} {edge_of(.75,-13.5)}"/><path class="sash" d="M{edge_of(.9,8)}L{edge_of(.1,-7)}"/>'
     if turn:                                   # facing us: two shoulders, a face, one fist in the air
         beat=5*math.sin(2*math.pi*2*t)
         ns=add(sh,(-13*turn,0));e1=mix(el,add(ns,(-21,9+beat*.5)),lift);f1=mix(ha,add(ns,(-15,37+beat)),lift)
@@ -182,7 +182,7 @@ LV=[Q['crouch'],mix(Q['crouch'],c,.5),c,mix(c,d,.35),mix(c,d,.7),d,mix(d,u,.35),
 STYLE=('<style>.coat{fill:var(--coat)}.far{fill:var(--far,color-mix(in srgb,var(--coat) 69%,#000))}.shine{fill:var(--shine,color-mix(in srgb,var(--coat) 80%,#FFB58A))}'
   '.silk{fill:var(--silk)}.sleeves{fill:var(--sleeves,var(--silk))}.cap{fill:var(--cap,var(--silk))}.cloth{fill:var(--cloth,color-mix(in srgb,var(--silk) 70%,#000))}'
   '.points,.tips{fill:var(--points,#2A2120)}.points{stroke:#6B534B;stroke-width:2.4;paint-order:stroke}.nostril{stroke:#6B534B}'   # the edge keeps black points visible on a dark page
-  '.star{stroke:var(--star,none)}.blaze{fill:var(--blaze,none)}.sash{fill:none;stroke:var(--sash,none);stroke-width:10;stroke-linecap:round}.hoop{stroke:var(--hoop,none);stroke-width:9}.spots{fill:var(--spots,none)}.tops{fill:var(--tops,none)}#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}'
+  '.star{stroke:var(--star,none)}.blaze{fill:var(--blaze,none)}.sash{fill:none;stroke:var(--sash,none);stroke-width:10;stroke-linecap:round}.belt{fill:none;stroke:var(--belt,none);stroke-width:8}.spots{fill:var(--spots,none)}.tops{fill:var(--tops,none)}#number{font:bold var(--size) Arial,sans-serif;text-anchor:middle;fill:#fff}'
   +''.join(f'.{k}{{opacity:var(--{k},0)}}' for k in('near-hind','far-hind','near-fore','far-fore','tall'))+'</style>')
 def sheet(n,rows,extra=''):put(n,grid(rows).replace('">','">'+STYLE+extra,1))
 # the horse, one row each: walking in, settling in the gate (6), galloping without the jockey, walking in with stringhalt

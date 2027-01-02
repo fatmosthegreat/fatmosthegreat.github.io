@@ -11,6 +11,10 @@ main { max-width: calc(34rem + 48px); padding-inline: 24px; margin-inline: auto;
 .sign { padding-top: 0.9rem; border-top: 1px solid var(--line); position: relative; text-align: right; color: var(--muted); }
 .name { margin: -10px; padding: 10px; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; -webkit-user-select: none; user-select: none; transition: letter-spacing 600ms var(--ease); }
 .name:hover { letter-spacing: 0.04em; }
+.reach { position: absolute; left: 0; top: 0.9rem; display: flex; gap: 20px; }
+.reach a { margin: -10px; padding: 10px; color: inherit; text-decoration: none; }
+.entry :first-child { color: var(--fg); }
+.reach a:is(:hover, :active, :focus-visible) { color: var(--fg); }
 .spec { align-self: end; font-size: 14px; color: var(--muted); }
 .spec a { padding-block: 14px; color: inherit; text-decoration: none; cursor: default; } /* a secret: each word leads to the story behind it, and nothing gives it away */
 .lede .see { --accent: var(--pop); color: var(--pop); --rule: color-mix(in srgb, currentColor 35%, transparent); white-space: nowrap; }
