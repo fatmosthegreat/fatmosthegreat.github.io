@@ -1,7 +1,7 @@
 // @ts-check
 // The horses that race. To add one, copy a line and change it: a number, a coat and a silk are enough to start with.
 // Shades left out are worked out from those. Real names stay out of this public code.
-// A new pattern or pose means redrawing: `git show 63ba402:race/draw.py` is the script that drew horse.svg and jockey.svg.
+// A new pattern or pose means redrawing: change draw.py and run `python3 race/draw.py`.
 
 /**
  * @typedef {`#${string}`} Colour
